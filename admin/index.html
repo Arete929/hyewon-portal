@@ -215,6 +215,103 @@
   .vmiss span.ok { background: #E6F6EE; color: #12805B; border-color: #BFE4D3; } .vmiss em { font-style: normal; font-size: 11px; font-weight: 800; color: #B26A00; }
   .vrecent div { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #F1F5F3; font-size: 13px; } .vrecent span { color: #8A9894; }
   @media (max-width: 900px) { .vg, .vg2 { grid-template-columns: 1fr; } .vside { position: static; } .vtypes, .vkinds { grid-template-columns: 1fr; } .vf { grid-template-columns: 1fr; gap: 6px; } }
+  /* 📋 설문 (v79) */
+  .sv-wrap { --sv: #E8590C; --sv-bg: #FFF4EC; }
+  .btn.sv-bg, .sv-bg { background: #E8590C; }
+  .sv-new { color: #E8590C; border-color: #FDC9A8; background: #FFFAF6; }
+  .sv-ic { width: 44px; height: 44px; border-radius: 13px; background: #FFF4EC; display: grid; place-items: center; font-size: 22px; flex: none; }
+  .sv-tabs button.on { background: #E8590C; border-color: #E8590C; color: #fff; }
+  .sv-wrap .vstep i { background: #E8590C; }
+  .sv-wrap .vseg button.on { background: #FFF4EC; border-color: #FB923C; color: #C2410C; }
+  .sv-wrap .vtog input:checked + .vsw { background: #E8590C; }
+  .sv-wrap .vstp b { color: #E8590C; }
+  .sv-wrap .vkinds button.on { border-color: #E8590C; background: #FFF6EE; }
+  .sv-wrap .vst.o { background: #FFE8D6; color: #C2410C; }
+  .sv-wrap .vlink { color: #C2410C; }
+  .sv-wrap .vf textarea { min-height: 64px; resize: vertical; }
+  .card.sv-sum { background: linear-gradient(135deg, #E8590C, #F59E0B); }
+  .sv-q { border: 1.5px solid #E7EDEA; border-radius: 16px; padding: 14px; margin-top: 12px; background: #FCFDFC; }
+  .sv-q.on { border-color: #FB923C; box-shadow: 0 0 0 3px rgba(251,146,60,.14); background: #fff; }
+  .sv-qh { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sv-qh .qn { font-weight: 900; color: #E8590C; font-size: 14px; white-space: nowrap; }
+  .sv-qh input { flex: 1 1 240px; min-width: 0; border: 1.5px solid #DCE6E0; border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 14px; background: #fff; }
+  .sv-qh .x { border: 0; background: none; color: #8A9894; font-size: 15px; cursor: pointer; padding: 4px; } .sv-qh .x:disabled { opacity: .3; cursor: default; }
+  .sv-kind { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 10px 0 2px; }
+  .sv-kind button { padding: 6px 12px; border-radius: 999px; border: 1px solid #DCE6E0; font: inherit; font-size: 12.5px; font-weight: 800; background: #fff; color: #3B4A46; cursor: pointer; }
+  .sv-kind button.on { background: #E8590C; border-color: #E8590C; color: #fff; }
+  .sv-kind .req { margin-left: auto; }
+  .sv-qimgrow { margin-top: 8px; }
+  .sv-rows { margin-top: 10px; } .sv-orow input { flex: 1; min-width: 0; border: 1.5px solid #DCE6E0; border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 14px; background: #fff; }
+  .sv-orow > span:first-child { background: #FFF4EC; color: #E8590C; } .sv-orow button:disabled { opacity: .25; cursor: default; }
+  .sv-chip { display: inline-flex; align-items: center; gap: 6px; min-width: 30px; height: 30px; justify-content: center; border-radius: 9px; border: 1.5px dashed #F4B58C; background: #FFFAF6; color: #C2410C; font-size: 13px; font-weight: 800; cursor: pointer; outline: none; position: relative; flex: none; padding: 0 6px; }
+  .sv-chip small { font-size: 11px; color: #B98763; font-weight: 600; }
+  .sv-chip:focus, .sv-chip.drag { border-color: #E8590C; background: #FFF0E4; box-shadow: 0 0 0 3px rgba(232,89,12,.15); }
+  .sv-chip:focus::after { content: '지금 Ctrl+V'; position: absolute; bottom: calc(100% + 4px); right: 0; white-space: nowrap; background: #14231F; color: #fff; font-size: 11px; padding: 3px 7px; border-radius: 6px; }
+  .sv-chipw { padding: 0 10px; height: 32px; } .sv-chipw:focus::after { left: 0; right: auto; }
+  .sv-chip.busy::after { content: '올리는 중…'; position: absolute; inset: 0; background: rgba(255,255,255,.9); display: flex; align-items: center; justify-content: center; color: #E8590C; font-size: 11px; border-radius: 9px; }
+  .sv-opadd.sv-opadd-s { display: flex; justify-content: flex-start; align-items: center; gap: 8px; min-height: 0; padding: 10px 12px; border-radius: 12px; font-weight: 800; margin-top: 4px; position: relative; }
+  .sv-opadd-s small { font-weight: 600; }
+  .sv-ops { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
+  .sv-op { background: #F4F7F5; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; position: relative; min-width: 0; }
+  .sv-op input { border: 1.5px solid #DCE6E0; border-radius: 9px; padding: 7px 9px; font: inherit; font-size: 13px; background: #fff; min-width: 0; }
+  .sv-op .ox { position: absolute; top: -7px; left: -7px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 1px solid #E1E7EC; color: #8A9894; font-size: 11px; cursor: pointer; z-index: 1; padding: 0; }
+  .sv-mv { display: flex; justify-content: space-between; } .sv-mv button { border: 0; background: none; color: #8A9894; font-size: 15px; cursor: pointer; padding: 0 6px; } .sv-mv button:disabled { opacity: .25; cursor: default; }
+  .sv-img { position: relative; height: 92px; border-radius: 9px; border: 2px dashed #F4B58C; background: #FFFAF6; color: #9A5B2E; font-size: 12px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.45; overflow: hidden; cursor: pointer; outline: none; }
+  .sv-img small { font-weight: 600; color: #B98763; font-size: 11px; }
+  .sv-img:focus, .sv-img.drag, .sv-opadd:focus, .sv-opadd.drag { border-color: #E8590C; background: #FFF0E4; box-shadow: 0 0 0 3px rgba(232,89,12,.15); }
+  .sv-img:focus small::after { content: ' — 지금 붙여넣어요'; }
+  .sv-img.has { border: 0; background: #111; } .sv-img.has img { width: 100%; height: 100%; object-fit: cover; }
+  .sv-img .rm { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; cursor: pointer; padding: 0; }
+  .sv-img.busy::after, .sv-opadd.busy::after { content: '올리는 중…'; position: absolute; inset: 0; background: rgba(255,255,255,.88); display: flex; align-items: center; justify-content: center; color: #E8590C; font-weight: 800; }
+  .sv-img.sv-qimg { width: 220px; max-width: 100%; height: 84px; }
+  .sv-img.sv-qimg.has { height: 120px; } .sv-img.sv-qimg.has img { object-fit: contain; }
+  .sv-opadd { border: 2px dashed #F4B58C; background: #FFFAF6; color: #C2410C; align-items: center; justify-content: center; min-height: 140px; text-align: center; cursor: pointer; outline: none; font-size: 13px; }
+  .sv-opadd small { font-size: 11px; color: #B98763; font-weight: 600; }
+  .sv-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .sv-hint { display: inline-block; background: #FFF4EC; color: #C2410C; font-size: 11.5px; font-weight: 800; border-radius: 8px; padding: 3px 9px; }
+  .sv-text { border: 1.5px dashed #DCE6E0; border-radius: 12px; padding: 12px; color: #8A9894; font-size: 13px; margin-top: 10px; background: #fff; }
+  .sv-num { width: 80px; border: 1.5px solid #DCE6E0; border-radius: 9px; padding: 6px 8px; font: inherit; font-size: 13px; }
+  .sv-pick { margin: 10px 0 2px; font-size: 13px; font-weight: 800; color: #3B4A46; }
+  .sv-add { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+  .sv-add button { border: 1.5px dashed #F4B58C; background: #FFFAF6; color: #C2410C; border-radius: 12px; padding: 10px; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; }
+  .sv-pvtabs { display: flex; gap: 5px; justify-content: center; margin-bottom: 10px; flex-wrap: wrap; }
+  .sv-pvtabs button { border: 1px solid #DCE6E0; background: #fff; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 11.5px; font-weight: 800; color: #3B4A46; cursor: pointer; }
+  .sv-pvtabs button.on { background: #14231F; border-color: #14231F; color: #fff; }
+  .sv-phone { width: 290px; max-width: 100%; margin: 0 auto; border-radius: 34px; background: #14231F; padding: 9px; box-shadow: 0 18px 40px rgba(20,35,31,.22); }
+  .sv-scr { border-radius: 26px; overflow: hidden; background: #F3F7F5; height: 560px; display: flex; flex-direction: column; }
+  .sv-top { background: #0F3B34; color: #fff; padding: 14px 14px 12px; }
+  .sv-top .who { display: inline-block; font-size: 11px; font-weight: 800; background: rgba(255,255,255,.14); border-radius: 999px; padding: 2px 9px; }
+  .sv-top b { display: block; font-size: 15px; margin-top: 8px; } .sv-top small { display: block; font-size: 11px; opacity: .8; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sv-top .pg { height: 5px; background: rgba(255,255,255,.18); border-radius: 3px; margin-top: 10px; overflow: hidden; } .sv-top .pg i { display: block; height: 100%; background: #FFD84A; }
+  .sv-body { padding: 14px; flex: 1; overflow-y: auto; } .sv-body h4 { margin: 0 0 4px; font-size: 15px; line-height: 1.45; } .sv-body p { margin: 0 0 10px; font-size: 11.5px; color: #5F6F6B; }
+  .sv-opt { font-style: normal; font-size: 11px; color: #8A9894; font-weight: 600; }
+  .sv-pvq { width: 100%; max-height: 120px; object-fit: contain; border-radius: 10px; background: #fff; margin-bottom: 8px; display: block; }
+  .sv-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .sv-cards.txt { grid-template-columns: 1fr; }
+  .sv-card { background: #fff; border-radius: 12px; overflow: hidden; border: 2px solid transparent; box-shadow: 0 1px 3px rgba(0,0,0,.06); position: relative; padding: 0; font: inherit; text-align: left; cursor: pointer; color: #14231F; }
+  .sv-card img, .sv-card .noimg { width: 100%; height: 74px; object-fit: cover; display: grid; place-items: center; background: #F1F5F3; color: #8A9894; font-size: 20px; }
+  .sv-card span { display: block; font-size: 12px; font-weight: 800; padding: 6px 8px 8px; }
+  .sv-cards.txt .sv-card span { padding: 11px 12px; font-size: 13px; }
+  .sv-card.on { border-color: #E8590C; } .sv-card.on::after { content: '✓'; position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; background: #E8590C; color: #fff; font-size: 13px; font-weight: 900; display: grid; place-items: center; }
+  .sv-pvt { width: 100%; box-sizing: border-box; border: 1.5px solid #DCE6E0; border-radius: 10px; padding: 9px 10px; font: inherit; font-size: 13px; margin-top: 8px; background: #fff; }
+  .sv-donepv { text-align: center; padding-top: 70px; } .sv-donepv h4 { font-size: 18px; margin-top: 8px; }
+  .sv-foot { padding: 10px 14px 14px; display: flex; gap: 8px; }
+  .sv-foot button { flex: 1; border: 0; border-radius: 12px; padding: 11px; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; } .sv-foot button:disabled { opacity: .4; cursor: default; }
+  .sv-foot .b1 { background: #E3EBE6; color: #3B4A46; } .sv-foot .b2 { background: #E8590C; color: #fff; }
+  .sv-part { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+  .sv-pc { background: #F6F9F7; border: 1.5px solid transparent; border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 13px; font-weight: 800; text-align: left; cursor: pointer; color: #14231F; }
+  .sv-pc.on { border-color: #FB923C; background: #FFF8F2; }
+  .sv-pc big { display: block; font-size: 20px; font-weight: 900; } .sv-pc big small { font-size: 12px; color: #8A9894; }
+  .sv-pc .svm { display: block; height: 6px; background: #E3EBE6; border-radius: 3px; margin-top: 6px; overflow: hidden; } .sv-pc .svm i { display: block; height: 100%; background: #2E9E6B; }
+  .sv-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+  .sv-res .card { max-width: none; margin-bottom: 0; } .sv-res .sv-wide { grid-column: 1 / -1; }
+  .sv-bar { display: grid; grid-template-columns: 52px minmax(70px, 140px) 1fr 74px; gap: 10px; align-items: center; margin: 8px 0; font-size: 13px; }
+  .sv-bar.nt { grid-template-columns: minmax(70px, 160px) 1fr 74px; }
+  .sv-bar .th { width: 52px; height: 36px; border-radius: 8px; object-fit: cover; display: block; background: #F1F5F3; }
+  .sv-bar .nm { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sv-bar .tr { height: 14px; background: #F3EEE9; border-radius: 7px; overflow: hidden; } .sv-bar .tr i { display: block; height: 100%; background: #FB923C; border-radius: 7px; } .sv-bar .tr i.w { background: #E8590C; }
+  .sv-bar .v { text-align: right; font-weight: 900; font-variant-numeric: tabular-nums; } .sv-bar .v small { color: #8A9894; font-weight: 700; }
+  .sv-ans { border-top: 1px solid #F1F5F3; padding: 9px 0; font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; } .sv-ans small { color: #8A9894; font-weight: 700; margin-right: 8px; }
+  @media (max-width: 900px) { .sv-add { grid-template-columns: 1fr; } .sv-res { grid-template-columns: 1fr; } .sv-bar { grid-template-columns: 40px minmax(60px, 1fr) 1fr 64px; } .sv-bar .th { width: 40px; height: 30px; } }
   /* 학생 알림 현황 */
   .ps-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
   .ps-top .dk2 { background: #fff; border: 1px solid #E3EBE6; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
@@ -947,13 +1044,13 @@ function bottomNavHtml_() {
     ['roster', '명단', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6"/><path d="M17 5.5a3 3 0 0 1 0 5.5M18.5 14.2c2 .7 3 2.5 3 5.8"/>'],
     ['more', '더보기', '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>']
   ];
-  const moreOn = state.nav === 'notice' || state.nav === 'settings' || state.nav === 'inquiry' || state.nav === 'pushstat' || state.nav === 'votes';
+  const moreOn = state.nav === 'notice' || state.nav === 'settings' || state.nav === 'inquiry' || state.nav === 'pushstat' || state.nav === 'votes' || state.nav === 'survey';
   return '<nav class="bnav">' + it.map(function (x) {
     const on = x[0] === 'more' ? moreOn : state.nav === x[0];
     return '<button data-bn="' + x[0] + '"' + (on ? ' class="on"' : '') + '>' + svg(x[2]) + x[1] + '</button>';
   }).join('') + '</nav>' +
   '<div class="sheetbg" id="sheetBg"></div><div class="sheet" id="moreSheet">' +
-    '<button data-bn="inquiry">💬 학생 문의<b class="inq-badge" data-inqb></b></button><button data-bn="votes">🗳 투표 · 추천</button><button data-bn="notice">공지 보내기</button><button data-bn="pushstat">🔔 학생 알림 현황</button><button data-bn="settings">설정</button>' +
+    '<button data-bn="inquiry">💬 학생 문의<b class="inq-badge" data-inqb></b></button><button data-bn="votes">🏅 선발 · 추천</button><button data-bn="survey">📋 설문</button><button data-bn="notice">공지 보내기</button><button data-bn="pushstat">🔔 학생 알림 현황</button><button data-bn="settings">설정</button>' +
     '<button class="installBtn" type="button" style="display:none;">📲 관리자 앱으로 설치</button>' +
     '<a href="../report/" id="sheetStu" target="_blank" rel="noopener">학생 화면 보기</a><button id="sheetOut">로그아웃</button></div>';
 }
@@ -968,7 +1065,7 @@ function wireBottomNav_() {
       if (k === 'more') { sheet.classList.toggle('open'); bg.classList.toggle('open'); return; }
       close();
       if (k === 'home') renderPortal(); else if (k === 'tasks') renderDashboard();
-      else if (k === 'roster') renderRosterImport(); else if (k === 'notice') renderNotice(); else if (k === 'inquiry') renderInquiries(); else if (k === 'pushstat') renderPushStatus(); else if (k === 'votes') renderVotes(); else renderSettings();
+      else if (k === 'roster') renderRosterImport(); else if (k === 'notice') renderNotice(); else if (k === 'inquiry') renderInquiries(); else if (k === 'pushstat') renderPushStatus(); else if (k === 'votes') renderVotes(); else if (k === 'survey') renderSurveys(); else renderSettings();
     };
   });
   document.getElementById('sheetStu').onclick = function (e) { close(); openStudentPreview(e); };
@@ -981,11 +1078,12 @@ function render(inner) {
     return;
   }
   // 메뉴 아이콘 칸 색 = 로고 조각 색 (현황 청록 · 과제 노랑 · 명단 파랑 · 공지 빨강 · 설정 회색)
-  const tint = { votes: ['rgba(167,139,250,.24)', '#C4B5FD'], pushstat: ['rgba(52,211,153,.2)', '#6EE7B7'], inquiry: ['rgba(167,139,250,.22)', '#C4B5FD'], home: ['#35D3C8', '#0B2C27'], tasks: ['rgba(255,216,74,.18)', '#FFD84A'], roster: ['rgba(61,139,242,.22)', '#6FA9FF'], notice: ['rgba(255,107,107,.2)', '#FF8A8A'], settings: ['rgba(255,255,255,.08)', '#CFE3DC'] };
+  const tint = { votes: ['rgba(167,139,250,.24)', '#C4B5FD'], survey: ['rgba(251,146,60,.22)', '#FDBA74'], pushstat: ['rgba(52,211,153,.2)', '#6EE7B7'], inquiry: ['rgba(167,139,250,.22)', '#C4B5FD'], home: ['#35D3C8', '#0B2C27'], tasks: ['rgba(255,216,74,.18)', '#FFD84A'], roster: ['rgba(61,139,242,.22)', '#6FA9FF'], notice: ['rgba(255,107,107,.2)', '#FF8A8A'], settings: ['rgba(255,255,255,.08)', '#CFE3DC'] };
   const items = [
     ['home', '현황', '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>'],
     ['tasks', '과제', '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>'],
-    ['votes', '투표', '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V5h8v6"/><path d="M10.5 8l1.2 1.2 2.3-2.4"/><path d="M8 15h8"/>'],
+    ['votes', '선발', '<circle cx="12" cy="9" r="5"/><path d="M8.5 13.2L7 21l5-2.6L17 21l-1.5-7.8"/><path d="M10.2 9l1.2 1.2 2.4-2.4"/>'],
+    ['survey', '설문', '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.2 1.2 2.3-2.4M14 10h2M8.5 15.5l1.2 1.2 2.3-2.4M14 15.5h2"/>'],
     ['roster', '명단', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6"/><path d="M17 5.5a3 3 0 0 1 0 5.5M18.5 14.2c2 .7 3 2.5 3 5.8"/>'],
     ['notice', '공지', '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'],
     ['inquiry', '문의', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'],
@@ -1016,7 +1114,7 @@ function render(inner) {
     b.onclick = function () {
       const k = b.getAttribute('data-nav');
       if (k === 'home') renderPortal(); else if (k === 'tasks') renderDashboard();
-      else if (k === 'roster') renderRosterImport(); else if (k === 'notice') renderNotice(); else if (k === 'inquiry') renderInquiries(); else if (k === 'pushstat') renderPushStatus(); else if (k === 'votes') renderVotes(); else renderSettings();
+      else if (k === 'roster') renderRosterImport(); else if (k === 'notice') renderNotice(); else if (k === 'inquiry') renderInquiries(); else if (k === 'pushstat') renderPushStatus(); else if (k === 'votes') renderVotes(); else if (k === 'survey') renderSurveys(); else renderSettings();
     };
   });
   paintInqBadge_();
@@ -1172,7 +1270,7 @@ const SAVE_LABELS = {
   regenerateStudentCode: '학생코드', publishSharePage: '썸네일 페이지', notifyTask: '과제 알림 발송', ensureShortCode: '짧은 주소',
   deleteTab: '과제 삭제', addTab: '새 과제', addRosterStudent: '명단 학생 추가', changePassword: '비밀번호',
   setUploadFolder: '저장 위치', createUploadFolder: '새 저장 폴더', setPerTaskFolders: '과제별 폴더', updateHeaders: '과제 항목',
-  renameTab: '과제 이름', setScoreSource: '성적 시트 연결', setTaskIcon: '과제 이모지', addIcon: '이모지 올리기', deleteIcon: '이모지 삭제', setTestStudent: '테스트 계정', setLateOk: '늦은 제출', setScoreMax: '점수 만점', setOpenMode: 'QR 제출자', saveTargetGroup: '대상 묶음', deleteTargetGroup: '대상 묶음 삭제'
+  renameTab: '과제 이름', setScoreSource: '성적 시트 연결', setTaskIcon: '과제 이모지', addIcon: '이모지 올리기', deleteIcon: '이모지 삭제', setTestStudent: '테스트 계정', setLateOk: '늦은 제출', setScoreMax: '점수 만점', setOpenMode: 'QR 제출자', saveTargetGroup: '대상 묶음', deleteTargetGroup: '대상 묶음 삭제', saveSurvey: '설문', setSurveyStatus: '설문 상태', deleteSurvey: '설문 삭제'
 };
 const SAVED_KEY = 'hyewon_admin_saved';
 function stampNow_() {
@@ -3405,7 +3503,7 @@ function portalStatsHtml_(st) {
     '</div>';
 }
 // 웹 화면이 기대하는 서버 버전 — 서버 배포(GitHub Actions)가 실패해 서버가 뒤처지면 현황 맨 위에 알려요
-const WEB_EXPECTS_SERVER = 78;
+const WEB_EXPECTS_SERVER = 79;
 function serverBehindHtml_(v) {
   v = Number(v) || 0;
   if (!v || v >= WEB_EXPECTS_SERVER) return '';
@@ -3530,9 +3628,495 @@ function vMatch_(targets, sid) {
 function vClsKey_(sid) { sid = String(sid); return sid.charAt(0) + '-' + sid.charAt(1); }
 function vClsLabel_(k) { return k === 'all' ? '전체' : /^\d$/.test(k) ? k + '학년' : k.replace('-', '학년 ') + '반'; }
 
+// ===== 📋 설문 (v79) =====
+// 목록 → 설문 하나(✏️ 만들기 · 📊 결과 · 📢 안내문·링크). 문항은 하나 고르기·여러 개 고르기·글로 답하기.
+// 보기 그림: 그림 칸을 누르고 Ctrl+V · 끌어다 놓기 · 두 번 눌러 파일. «＋ 그림으로 보기 추가» 칸에 붙여 넣으면 보기가 새로 생겨요.
+// 그림은 줄여서(JPG) «안내 이미지» 폴더에 올리고(uploadGuideImage) 설문에는 파일 ID만 적어요.
+const SV_KIND = { one: '● 하나 고르기', multi: '☑ 여러 개 고르기', text: '✎ 글로 답하기' };
+const SV_OTHER = '__o';
+const SVIMG = {};   // 그림 ID → data URL
+function svUid_(p) { return p + Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 6); }
+function svBlank_() {
+  return { title: '', desc: '', targets: [], openAt: '', closeAt: '', anonymous: false, allowEdit: true, showResult: false, notifyOpen: true,
+    qs: [svNewQ_('one')] };
+}
+function svNewQ_(kind) {
+  const q = { id: svUid_('q'), kind: kind, text: '', img: '', req: true };
+  if (kind === 'text') { q.lines = 'multi'; q.max = 300; }
+  else { q.ops = [{ id: svUid_('o'), label: '', img: '' }, { id: svUid_('o'), label: '', img: '' }]; q.other = false; if (kind === 'multi') { q.pick = 2; q.pickExact = false; } }
+  return q;
+}
+function svSt_(s) { return { draft: ['만드는 중', 'd'], wait: ['열기 전', 'w'], open: ['진행 중', 'o'], closed: ['끝남', 'c'] }[s] || ['만드는 중', 'd']; }
+async function renderSurveys() {
+  state.nav = 'survey';
+  render('<div class="wrap wide"><h1 class="serif">📋 설문</h1><p class="lead">문항을 만들고 기간을 정하면 학생이 혜원포털에서 학생코드로 로그인해 답해요. 보기에 그림을 붙여 넣을 수 있어요.</p><div id="svList">' + (state.surveys ? '' : '<div class="loading">불러오는 중…</div>') + '</div></div>');
+  if (state.surveys) svPaintList_();
+  let r; try { r = await api('listSurveys'); } catch (e) { r = null; }
+  if (state.nav !== 'survey' || !document.getElementById('svList')) return;
+  if (!r || !r.success) { if (!state.surveys) document.getElementById('svList').innerHTML = '<div class="msg error">' + escapeHtml(r && r.error === 'unknown_action' ? '서버가 예전 버전이에요(설문은 v79부터). 서버 배포 후 다시 열어 주세요.' : ((r && r.message) || '불러오지 못했어요.')) + '</div>'; return; }
+  state.surveys = r.surveys || [];
+  svPaintList_();
+}
+function svPaintList_() {
+  const box = document.getElementById('svList'); if (!box) return;
+  box.innerHTML = '<div class="vrounds"><button type="button" class="card vnew sv-new" id="svNew">＋ 새 설문 만들기</button>' + state.surveys.map(function (v) {
+    const st = svSt_(v.state), p = v.total ? Math.round(v.done / v.total * 100) : 0;
+    return '<div class="card vrd" data-svid="' + escapeHtml(v.id) + '"><span class="sv-ic">📋</span><div class="t"><span class="vst ' + st[1] + '">' + (v.state === 'open' ? '● ' : '') + st[0] + '</span>' +
+      '<b>' + escapeHtml(v.title) + '</b><small>' + escapeHtml(v.targetsLabel || '') + ' · 문항 ' + (v.qs || []).length + '개' + (v.closeAt ? ' · ' + escapeHtml(vWhen_(v.closeAt)) + ' 마감' : '') + (v.anonymous ? ' · 익명' : '') +
+      '<br>참여 ' + v.done + ' / ' + v.total + '명' + (v.total ? ' (' + p + '%)' : '') + '</small></div></div>';
+  }).join('') + '</div>' + (state.surveys.length ? '' : '<p class="hint" style="margin-top:10px;">아직 만든 설문이 없어요. «＋ 새 설문 만들기»로 시작해요.</p>');
+  box.querySelectorAll('[data-svid]').forEach(function (el) {
+    el.onclick = function () { const x = state.surveys.find(function (y) { return y.id === el.getAttribute('data-svid'); }); renderSurveyDetail(el.getAttribute('data-svid'), x && x.done ? 'result' : 'edit'); };
+  });
+  document.getElementById('svNew').onclick = function () { renderSurveyDetail(null, 'edit'); };
+}
+function svReplace_(nv) {
+  if (!nv) return;
+  state.surveys = state.surveys || [];
+  const i = state.surveys.findIndex(function (x) { return x.id === nv.id; });
+  const old = i >= 0 ? state.surveys[i] : {};
+  nv.total = old.total || 0; nv.done = old.done || 0;
+  if (i >= 0) state.surveys[i] = nv; else state.surveys.unshift(nv);
+}
+async function renderSurveyDetail(id, tab) {
+  state.nav = 'survey';
+  if (!state.surveys) { try { const r = await api('listSurveys'); if (r && r.success) state.surveys = r.surveys || []; } catch (e) {} }
+  const v = id ? (state.surveys || []).find(function (x) { return x.id === id; }) : null;
+  if (id && !v) return renderSurveys();
+  if (!state.svEdit || state.svEdit._for !== (id || 'new') || !state.svDirty) {
+    state.svEdit = v ? Object.assign(svBlank_(), JSON.parse(JSON.stringify(v))) : svBlank_();
+    state.svEdit._for = id || 'new'; state.svDirty = false; state.svPv = 0; state.svRes = null;
+  }
+  state.svTab = v ? (tab || state.svTab || 'edit') : 'edit';
+  const st = svSt_(v ? v.state : 'draft');
+  const tabs = [['edit', '✏️ 만들기'], ['result', '📊 결과'], ['notice', '📢 안내문·링크']];
+  render('<div class="wrap wide sv-wrap"><a href="#" class="hint" id="svBack">← 설문 목록</a>' +
+    '<div class="vhead"><h1 class="serif" style="margin:6px 0 0;">📋 ' + escapeHtml(v ? v.title : '새 설문 만들기') + '</h1>' + (v ? '<span class="vst ' + st[1] + '">' + st[0] + '</span>' : '') +
+      '<span style="flex:1"></span>' +
+      (v ? (v.status === 'draft' ? '<button type="button" class="btn btn-sm sv-bg" data-svs="live">▶ 열기(예약)</button>' : '') +
+        (v.status === 'live' ? '<button type="button" class="btn-outline btn-sm" data-svs="closed">■ 지금 닫기</button>' : '') +
+        (v.status === 'closed' ? '<button type="button" class="btn-outline btn-sm" data-svs="live">↺ 다시 열기</button>' : '') +
+        '<button type="button" class="btn-outline btn-sm" id="svDel" style="color:#C22B2B;">🗑 삭제</button>' : '') + '</div>' +
+    '<div class="vtabs sv-tabs">' + tabs.map(function (t) { return '<button type="button" class="' + (state.svTab === t[0] ? 'on' : '') + '" data-svt="' + t[0] + '"' + (!v && t[0] !== 'edit' ? ' disabled' : '') + '>' + t[1] + '</button>'; }).join('') + '</div>' +
+    '<div id="svBody"></div></div>');
+  document.getElementById('svBack').onclick = async function (e) {
+    e.preventDefault();
+    if (state.svDirty && !confirm('저장하지 않은 변경이 있어요. 버리고 목록으로 갈까요?')) return;
+    state.svDirty = false; renderSurveys();
+  };
+  document.querySelectorAll('[data-svt]').forEach(function (b) { b.onclick = function () { if (b.disabled) return; state.svTab = b.getAttribute('data-svt'); renderSurveyDetail(id, state.svTab); }; });
+  document.querySelectorAll('[data-svs]').forEach(function (b) {
+    b.onclick = async function () {
+      const to = b.getAttribute('data-svs');
+      if (state.svDirty) return alert('먼저 아래 «저장»을 눌러 고친 내용을 저장해 주세요.');
+      if (to === 'closed' && !confirm('지금 닫을까요? 학생은 더 답할 수 없어요.')) return;
+      if (to === 'live' && !confirm(v.openAt && Date.parse(v.openAt + ':00+09:00') > Date.now() ? '«' + vWhen_(v.openAt) + '»에 열리도록 예약할까요?' : '지금 열까요? 대상 학생에게 바로 보여요.')) return;
+      let r; try { r = await api('setSurveyStatus', { id: id, status: to }); } catch (e) { r = null; }
+      if (!r || !r.success) return alert((r && r.message) || '바꾸지 못했어요.');
+      svReplace_(r.survey); state.svDirty = false; state.svEdit = null; renderSurveyDetail(id, state.svTab);
+    };
+  });
+  const del = document.getElementById('svDel');
+  if (del) del.onclick = async function () {
+    if (!confirm('«' + v.title + '» 설문을 지울까요? 학생들이 낸 답도 함께 지워져요.')) return;
+    let r; try { r = await api('deleteSurvey', { id: id }); } catch (e) { r = null; }
+    if (!r || !r.success) return alert((r && r.message) || '지우지 못했어요.');
+    state.surveys = (state.surveys || []).filter(function (x) { return x.id !== id; }); state.svEdit = null; state.svDirty = false; renderSurveys();
+  };
+  const body = document.getElementById('svBody');
+  if (state.svTab === 'result') return svResult_(body, v);
+  if (state.svTab === 'notice') return svNotice_(body, v);
+  return svEdit_(body, v);
+}
+
+// ---- ✏️ 만들기 ----
+function svTouch_() { state.svDirty = true; const n = document.getElementById('svDirty'); if (n) n.textContent = '● 저장하지 않은 변경이 있어요'; svPvSoon_(); svSummary_(); }
+let svPvTimer = 0;
+function svPvSoon_() { clearTimeout(svPvTimer); svPvTimer = setTimeout(svPreview_, 120); }
+async function svEdit_(body, v) {
+  const d = state.svEdit;
+  const tog = function (key, label, sub) { return '<label class="vtog"><input type="checkbox" data-svtog="' + key + '"' + (d[key] ? ' checked' : '') + '><span class="vsw"></span>' + label + (sub ? ' <small>' + sub + '</small>' : '') + '</label>'; };
+  body.innerHTML = '<div class="vg"><div>' +
+    '<div class="card vcard"><div class="vstep"><i>1</i>어떤 설문인가요?</div>' +
+      '<div class="vf"><label>설문 이름</label><input id="svTitle" type="text" maxlength="80" value="' + escapeHtml(d.title) + '" placeholder="예) 3학년 졸업여행 설문"></div>' +
+      '<div class="vf"><label>설명</label><textarea id="svDesc" rows="2" maxlength="600" placeholder="학생 화면 맨 위에 보여요 (안 써도 돼요)">' + escapeHtml(d.desc) + '</textarea></div>' +
+      '<div class="vf"><label>기간</label><div class="vrow"><input type="datetime-local" id="svOpen" value="' + escapeHtml(d.openAt) + '" title="비우면 «열기»를 누를 때 바로 열려요"><span>~</span><input type="datetime-local" id="svClose" value="' + escapeHtml(d.closeAt) + '" title="비우면 «지금 닫기»를 누를 때까지 열려 있어요"></div></div>' +
+      '<div class="vf"><label></label><span class="hint">여는 시각을 비우면 «열기»를 누르는 순간 열리고, 닫는 시각을 비우면 «지금 닫기»를 누를 때까지 열려 있어요.</span></div></div>' +
+    '<div class="card vcard"><div class="vstep"><i>2</i>누가 답하나요?<small id="svTCount"></small></div><div id="svTargets"></div>' +
+      '<div class="vf" style="margin-top:8px;"><label>이름</label><div class="vseg" id="svAnon"><button type="button" data-val="0" class="' + (!d.anonymous ? 'on' : '') + '">이름 보이기 <small>누가 뭐라고 답했는지 봐요</small></button><button type="button" data-val="1" class="' + (d.anonymous ? 'on' : '') + '">익명 <small>결과만 봐요</small></button></div></div>' +
+      '<div class="vf vf-top"><label>그 밖에</label><div class="vtogs">' + tog('allowEdit', '기간 안에는 다시 들어와 고칠 수 있어요') + tog('showResult', '끝나면 학생도 결과 보기', '고르기 문항만') + tog('notifyOpen', '열릴 때 학생에게 알림', '알림을 켠 학생만') + '</div></div></div>' +
+    '<div class="card vcard"><div class="vstep"><i>3</i>무엇을 물어볼까요?<small id="svQCount"></small></div><div id="svQs"></div>' +
+      '<div class="sv-add"><button type="button" data-svaddq="one">＋ 하나 고르기</button><button type="button" data-svaddq="multi">＋ 여러 개 고르기</button><button type="button" data-svaddq="text">＋ 글로 답하기</button></div></div>' +
+    '</div><div class="vside">' +
+      '<div class="card"><div class="vstep" style="margin-bottom:10px;">👁 학생 화면 미리보기<small>고치면 바로 바뀌어요 · 저장 안 됨</small></div><div class="sv-pvtabs" id="svPvTabs"></div><div id="svPhone"></div></div>' +
+      '<div class="card vsum sv-sum"><h3>요약</h3><p id="svSum"></p></div>' +
+      (v && v.done ? '<p class="hint" style="margin:0 0 10px;">⚠️ 이미 ' + v.done + '명이 답했어요. 보기를 지우면 그 보기를 고른 답은 결과에서 빠져요.</p>' : '') +
+      '<div class="vbtns"><button type="button" class="btn-outline" id="svSave">저장</button>' + (!v || v.status === 'draft' ? '<button type="button" class="btn sv-bg" id="svSaveLive">저장하고 열기</button>' : '') + '</div>' +
+      '<div class="hint" id="svDirty" style="color:#B26A00;margin-top:6px;text-align:right;">' + (state.svDirty ? '● 저장하지 않은 변경이 있어요' : '') + '</div><div class="msg error" id="svErr" style="display:none;margin-top:8px;"></div>' +
+    '</div></div>';
+  document.getElementById('svTitle').oninput = function () { d.title = this.value; svTouch_(); };
+  document.getElementById('svDesc').oninput = function () { d.desc = this.value; svTouch_(); };
+  document.getElementById('svOpen').onchange = function () { d.openAt = this.value; svTouch_(); };
+  document.getElementById('svClose').onchange = function () { d.closeAt = this.value; svTouch_(); };
+  document.querySelectorAll('#svAnon button').forEach(function (b) { b.onclick = function () { d.anonymous = b.getAttribute('data-val') === '1'; document.querySelectorAll('#svAnon button').forEach(function (x) { x.classList.toggle('on', x === b); }); svTouch_(); }; });
+  body.querySelectorAll('[data-svtog]').forEach(function (c) { c.onchange = function () { d[c.getAttribute('data-svtog')] = c.checked; svTouch_(); }; });
+  body.querySelectorAll('[data-svaddq]').forEach(function (b) { b.onclick = function () { d.qs.push(svNewQ_(b.getAttribute('data-svaddq'))); state.svPv = d.qs.length - 1; svTouch_(); svQs_(); setTimeout(function () { const ins = document.querySelectorAll('[data-svqt]'); if (ins.length) ins[ins.length - 1].focus(); }, 30); }; });
+  document.getElementById('svSave').onclick = function () { svSave_(v, ''); };
+  const sl = document.getElementById('svSaveLive'); if (sl) sl.onclick = function () { svSave_(v, 'live'); };
+  svQs_(); svPreview_();
+  const students = await loadSourceStudents_();
+  state.svStudents = students;
+  mountTargetPicker_('svTargets', d.targets, function (t) { d.targets = t || []; svTouch_(); });
+  svSummary_();
+}
+function svSummary_() {
+  const d = state.svEdit, box = document.getElementById('svSum'); if (!d || !box) return;
+  const n = (state.svStudents || []).filter(function (x) { return vMatch_(d.targets, x.studentId); }).length;
+  const tc = document.getElementById('svTCount'); if (tc) tc.textContent = '대상 ' + n + '명';
+  const qc = document.getElementById('svQCount'); if (qc) qc.textContent = '문항 ' + d.qs.length + '개';
+  const who = d.targets && d.targets.length ? d.targets.map(function (t) { return /^\d$/.test(t) ? t + '학년' : t; }).join(' · ') : '전체 학생';
+  box.innerHTML = '<b>' + escapeHtml(who) + ' ' + n + '명</b>이 ' + (d.openAt || d.closeAt ? '<b>' + escapeHtml((d.openAt ? vWhen_(d.openAt) : '열 때') + ' ~ ' + (d.closeAt ? vWhen_(d.closeAt) : '닫을 때')) + '</b> 동안 ' : '') +
+    '답해요. 문항 ' + d.qs.length + '개 · ' + (d.anonymous ? '익명' : '이름 보이기') + (d.allowEdit ? ' · 고치기 됨' : ' · 한 번만');
+}
+function svQs_() {
+  const d = state.svEdit, box = document.getElementById('svQs'); if (!box) return;
+  box.innerHTML = d.qs.map(function (q, qi) {
+    const kinds = ['one', 'multi', 'text'].map(function (k) { return '<button type="button" data-svkind="' + k + '" class="' + (q.kind === k ? 'on' : '') + '">' + SV_KIND[k] + '</button>'; }).join('');
+    let inner = '';
+    if (q.kind === 'text') {
+      inner = '<div class="sv-row"><div class="vseg"><button type="button" data-svlines="one" class="' + (q.lines === 'one' ? 'on' : '') + '">한 줄</button><button type="button" data-svlines="multi" class="' + (q.lines !== 'one' ? 'on' : '') + '">여러 줄</button></div>' +
+        '<span class="hint">최대</span><input type="number" class="sv-num" data-svmax min="10" max="2000" step="10" value="' + (q.max || 300) + '"><span class="hint">자</span></div><div class="sv-text">학생이 여기에 글로 적어요</div>';
+    } else {
+      inner = (q.kind === 'multi' ? '<div class="vrow sv-pick">고르는 수 <span class="vstp"><button type="button" data-svpick="-1">−</button><b>' + q.pick + '</b><button type="button" data-svpick="1">＋</button></span>' +
+          '<div class="vseg"><button type="button" data-svexact="0" class="' + (!q.pickExact ? 'on' : '') + '">최대 ' + q.pick + '개까지</button><button type="button" data-svexact="1" class="' + (q.pickExact ? 'on' : '') + '">꼭 ' + q.pick + '개</button></div></div>' : '') +
+        (q.ops.some(function (o) { return o.img; })
+          ? '<div class="sv-ops">' + q.ops.map(function (o, oi) {
+          return '<div class="sv-op" data-svop="' + oi + '">' + (q.ops.length > 1 ? '<button type="button" class="ox" data-svopdel="' + oi + '" title="보기 지우기">✕</button>' : '') +
+            '<div class="sv-img' + (o.img ? ' has' : '') + '" tabindex="0" data-svimg="op" data-oi="' + oi + '" title="누르고 Ctrl+V · 끌어다 놓기 · 두 번 눌러 파일">' +
+              (o.img ? '<img alt="" data-svsrc="' + escapeHtml(o.img) + '"><button type="button" class="rm" data-svimgrm="' + oi + '" title="그림 빼기">✕</button>' : '📋 그림 붙여넣기<small>누르고 Ctrl+V</small>') + '</div>' +
+            '<input type="text" maxlength="80" data-svopl="' + oi + '" value="' + escapeHtml(o.label) + '" placeholder="' + (o.img ? '그림 설명 (예: 놀이공원)' : '보기 ' + (oi + 1)) + '">' +
+            '<div class="sv-mv"><button type="button" data-svopmv="-1" data-oi="' + oi + '"' + (oi ? '' : ' disabled') + ' title="앞으로">‹</button><button type="button" data-svopmv="1" data-oi="' + oi + '"' + (oi < q.ops.length - 1 ? '' : ' disabled') + ' title="뒤로">›</button></div></div>';
+        }).join('') +
+        (q.ops.length < 30 ? '<div class="sv-op sv-opadd" tabindex="0" data-svimg="add" title="누르고 Ctrl+V 하면 그림 보기가 생겨요 · 그림 여러 개를 끌어다 놓아도 돼요"><b>＋ 그림으로 보기 추가</b><small>누르고 Ctrl+V · 끌어다 놓기</small></div>' : '') + '</div>'
+          : '<div class="sv-rows">' + q.ops.map(function (o, oi) {
+          return '<div class="vopt sv-orow" data-svop="' + oi + '"><span>' + (oi + 1) + '</span><input type="text" maxlength="80" data-svopl="' + oi + '" value="' + escapeHtml(o.label) + '" placeholder="보기 ' + (oi + 1) + '">' +
+            '<span class="sv-chip" tabindex="0" data-svimg="op" data-oi="' + oi + '" title="이 보기에 그림 넣기 — 누르고 Ctrl+V · 두 번 눌러 파일">🖼</span>' +
+            '<button type="button" data-svopmv="-1" data-oi="' + oi + '"' + (oi ? '' : ' disabled') + ' title="위로">↑</button><button type="button" data-svopmv="1" data-oi="' + oi + '"' + (oi < q.ops.length - 1 ? '' : ' disabled') + ' title="아래로">↓</button>' +
+            (q.ops.length > 1 ? '<button type="button" data-svopdel="' + oi + '" title="보기 지우기">✕</button>' : '') + '</div>';
+        }).join('') + (q.ops.length < 30 ? '<div class="sv-opadd sv-opadd-s" tabindex="0" data-svimg="add" title="누르고 Ctrl+V 하면 그림 보기가 생겨요">📋 그림을 붙여 넣어 보기 만들기 <small>여기를 누르고 Ctrl+V · 끌어다 놓기</small></div>' : '') + '</div>') +
+        '<div class="sv-row"><button type="button" class="btn-outline btn-sm" data-svopadd' + (q.ops.length >= 30 ? ' disabled' : '') + '>＋ 글 보기 추가</button><span class="sv-hint">그림: 칸을 누르고 Ctrl+V · 끌어다 놓기 · 두 번 눌러 파일 고르기</span><span style="flex:1"></span>' +
+          '<label class="vtog"><input type="checkbox" data-svother' + (q.other ? ' checked' : '') + '><span class="vsw"></span>«기타(직접 쓰기)» 보기 넣기</label></div>';
+    }
+    return '<div class="sv-q' + (state.svPv === qi ? ' on' : '') + '" data-svq="' + qi + '"><div class="sv-qh"><span class="qn">문항 ' + (qi + 1) + '</span>' +
+        '<input type="text" maxlength="300" data-svqt value="' + escapeHtml(q.text) + '" placeholder="물어볼 내용 (예: 졸업여행으로 가고 싶은 곳은?)">' +
+        '<button type="button" class="x" data-svqmv="-1"' + (qi ? '' : ' disabled') + ' title="위로">↑</button><button type="button" class="x" data-svqmv="1"' + (qi < d.qs.length - 1 ? '' : ' disabled') + ' title="아래로">↓</button>' +
+        (d.qs.length > 1 ? '<button type="button" class="x" data-svqdel title="이 문항 지우기">✕</button>' : '') + '</div>' +
+      '<div class="sv-kind">' + kinds + '<span class="req"><label class="vtog"><input type="checkbox" data-svreq' + (q.req ? ' checked' : '') + '><span class="vsw"></span>꼭 답하기</label></span></div>' +
+      (q.img ? '<div class="sv-qimgrow"><div class="sv-img sv-qimg has" tabindex="0" data-svimg="q" title="다른 그림으로 바꾸려면 누르고 Ctrl+V"><img alt="" data-svsrc="' + escapeHtml(q.img) + '"><button type="button" class="rm" data-svqimgrm title="그림 빼기">✕</button></div></div>'
+        : '<div class="sv-qimgrow"><span class="sv-chip sv-chipw" tabindex="0" data-svimg="q" title="문항에 그림 넣기 — 누르고 Ctrl+V · 두 번 눌러 파일">🖼 문항 그림 넣기 <small>누르고 Ctrl+V</small></span></div>') +
+      inner + '</div>';
+  }).join('');
+  box.querySelectorAll('img[data-svsrc]').forEach(function (im) { svImgLoad_(im.getAttribute('data-svsrc'), im); });
+  box.querySelectorAll('[data-svq]').forEach(function (qel) {
+    const qi = +qel.getAttribute('data-svq'), q = d.qs[qi];
+    const rerender = function () { svTouch_(); svQs_(); };
+    qel.addEventListener('focusin', function () { if (state.svPv !== qi) { state.svPv = qi; box.querySelectorAll('.sv-q').forEach(function (x) { x.classList.toggle('on', x === qel); }); svPreview_(); } });
+    qel.querySelector('[data-svqt]').oninput = function () { q.text = this.value; svTouch_(); };
+    qel.querySelectorAll('[data-svkind]').forEach(function (b) { b.onclick = function () {
+      const k = b.getAttribute('data-svkind'); if (k === q.kind) return;
+      if (k === 'text') { q.lines = q.lines || 'multi'; q.max = q.max || 300; }
+      else { if (!q.ops || !q.ops.length) q.ops = [{ id: svUid_('o'), label: '', img: '' }, { id: svUid_('o'), label: '', img: '' }]; if (k === 'multi' && !q.pick) { q.pick = 2; q.pickExact = false; } }
+      q.kind = k; rerender();
+    }; });
+    qel.querySelector('[data-svreq]').onchange = function () { q.req = this.checked; svTouch_(); };
+    qel.querySelectorAll('[data-svqmv]').forEach(function (b) { b.onclick = function () { const j = qi + +b.getAttribute('data-svqmv'); if (j < 0 || j >= d.qs.length) return; d.qs.splice(j, 0, d.qs.splice(qi, 1)[0]); state.svPv = j; rerender(); }; });
+    const qdel = qel.querySelector('[data-svqdel]'); if (qdel) qdel.onclick = function () { if ((q.text || (q.ops || []).some(function (o) { return o.label || o.img; })) && !confirm('문항 ' + (qi + 1) + '을 지울까요?')) return; d.qs.splice(qi, 1); state.svPv = Math.min(state.svPv, d.qs.length - 1); rerender(); };
+    const qrm = qel.querySelector('[data-svqimgrm]'); if (qrm) qrm.onclick = function (e) { e.stopPropagation(); q.img = ''; rerender(); };
+    svImgSlot_(qel.querySelector('[data-svimg="q"]'), function (ids) { q.img = ids[0]; rerender(); });
+    if (q.kind === 'text') {
+      qel.querySelectorAll('[data-svlines]').forEach(function (b) { b.onclick = function () { q.lines = b.getAttribute('data-svlines'); rerender(); }; });
+      qel.querySelector('[data-svmax]').onchange = function () { q.max = Math.max(10, Math.min(2000, Math.round(+this.value || 300))); this.value = q.max; svTouch_(); };
+      return;
+    }
+    qel.querySelectorAll('[data-svpick]').forEach(function (b) { b.onclick = function () { q.pick = Math.max(1, Math.min(Math.max(1, q.ops.length + (q.other ? 1 : 0)), q.pick + +b.getAttribute('data-svpick'))); rerender(); }; });
+    qel.querySelectorAll('[data-svexact]').forEach(function (b) { b.onclick = function () { q.pickExact = b.getAttribute('data-svexact') === '1'; rerender(); }; });
+    qel.querySelectorAll('[data-svopl]').forEach(function (inp) { inp.oninput = function () { q.ops[+inp.getAttribute('data-svopl')].label = inp.value; svTouch_(); }; });
+    qel.querySelectorAll('[data-svopdel]').forEach(function (b) { b.onclick = function () { q.ops.splice(+b.getAttribute('data-svopdel'), 1); rerender(); }; });
+    qel.querySelectorAll('[data-svopmv]').forEach(function (b) { b.onclick = function () { const i = +b.getAttribute('data-oi'), j = i + +b.getAttribute('data-svopmv'); if (j < 0 || j >= q.ops.length) return; q.ops.splice(j, 0, q.ops.splice(i, 1)[0]); rerender(); }; });
+    qel.querySelectorAll('[data-svimgrm]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); q.ops[+b.getAttribute('data-svimgrm')].img = ''; rerender(); }; });
+    qel.querySelectorAll('[data-svimg="op"]').forEach(function (el) { const oi = +el.getAttribute('data-oi'); svImgSlot_(el, function (ids) {
+      q.ops[oi].img = ids[0];
+      ids.slice(1).forEach(function (id2, k) { if (q.ops.length < 30) q.ops.splice(oi + 1 + k, 0, { id: svUid_('o'), label: '', img: id2 }); });
+      rerender();
+    }, true); });
+    const add = qel.querySelector('[data-svimg="add"]'); if (add) svImgSlot_(add, function (ids) { ids.forEach(function (id2) { if (q.ops.length < 30) q.ops.push({ id: svUid_('o'), label: '', img: id2 }); }); rerender(); }, true);
+    qel.querySelector('[data-svopadd]').onclick = function () { q.ops.push({ id: svUid_('o'), label: '', img: '' }); rerender(); setTimeout(function () { const ins = document.querySelectorAll('[data-svq="' + qi + '"] [data-svopl]'); if (ins.length) ins[ins.length - 1].focus(); }, 30); };
+    qel.querySelector('[data-svother]').onchange = function () { q.other = this.checked; svTouch_(); };
+  });
+}
+// 그림 칸: 누르고 Ctrl+V · 끌어다 놓기 · 두 번 눌러 파일. many=true면 그림 여러 개를 한 번에(보기 여러 개)
+function svImgSlot_(el, onIds, many) {
+  if (!el) return;
+  const run = async function (files) {
+    files = files.filter(function (f) { return f && /^image\//.test(f.type); }).slice(0, many ? 12 : 1);
+    if (!files.length) return svToast_('붙여넣을 그림이 없어요. 그림을 복사(캡처)한 뒤 다시 Ctrl+V 해 주세요.');
+    el.classList.add('busy');
+    const ids = [];
+    for (const f of files) { const id = await svUpload_(f); if (id) ids.push(id); }
+    el.classList.remove('busy');
+    if (ids.length) onIds(ids);
+  };
+  el.addEventListener('click', function (e) { if (e.target.closest('.rm')) return; el.focus(); });
+  el.addEventListener('dblclick', function () { const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.multiple = !!many; f.onchange = function () { run(Array.from(f.files || [])); }; f.click(); });
+  el.addEventListener('dragover', function (e) { e.preventDefault(); el.classList.add('drag'); });
+  el.addEventListener('dragleave', function () { el.classList.remove('drag'); });
+  el.addEventListener('drop', function (e) { e.preventDefault(); el.classList.remove('drag'); run(Array.from((e.dataTransfer && e.dataTransfer.files) || [])); });
+  el.addEventListener('paste', function (e) {
+    const items = Array.from((e.clipboardData && e.clipboardData.items) || []).filter(function (it) { return it.kind === 'file'; }).map(function (it) { return it.getAsFile(); });
+    e.preventDefault(); run(items);
+  });
+  el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.dispatchEvent(new MouseEvent('dblclick')); } });
+}
+function svToast_(msg) {
+  let t = document.getElementById('saveToast');
+  if (!t) { t = document.createElement('div'); t.id = 'saveToast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 3500);
+}
+// 그림을 줄여(가로·세로 900px 이하 JPG, 약 70KB 이하) 올려요 — 학생 휴대폰에서도 빨리 떠요
+async function svUpload_(file) {
+  const url = await new Promise(function (resolve) {
+    const rd = new FileReader();
+    rd.onload = function () {
+      const im = new Image();
+      im.onload = function () {
+        const shrink = function (max, q) {
+          const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+          const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(im.naturalWidth * k)); cv.height = Math.max(1, Math.round(im.naturalHeight * k));
+          const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0, cv.width, cv.height);
+          return cv.toDataURL('image/jpeg', q);
+        };
+        let u = shrink(900, 0.82);
+        [[760, 0.74], [620, 0.68], [480, 0.62], [380, 0.58]].forEach(function (s) { if (u.length > 92000) u = shrink(s[0], s[1]); });
+        resolve(u);
+      };
+      im.onerror = function () { resolve(''); };
+      im.src = rd.result;
+    };
+    rd.onerror = function () { resolve(''); };
+    rd.readAsDataURL(file);
+  });
+  if (!url) { svToast_('그림을 읽지 못했어요.'); return ''; }
+  let r; try { r = await api('uploadGuideImage', { tabName: '설문', name: file.name || '붙여넣은 그림.jpg', mimeType: 'image/jpeg', base64: url.split(',')[1] }); } catch (e) { r = null; }
+  if (!r || !r.success || !r.id) { svToast_((r && r.message) || '그림을 올리지 못했어요. 다시 해 주세요.'); return ''; }
+  SVIMG[r.id] = url;
+  return r.id;
+}
+function svImgLoad_(id, img) {
+  if (!id) return;
+  if (SVIMG[id]) { img.src = SVIMG[id]; return; }
+  api('guideImage', { id: id }).then(function (r) {
+    if (r && r.success) { SVIMG[id] = 'data:' + r.mime + ';base64,' + r.data; document.querySelectorAll('img[data-svsrc="' + id + '"]').forEach(function (x) { x.src = SVIMG[id]; }); }
+  }).catch(function () {});
+}
+async function svSave_(v, status) {
+  const d = state.svEdit, err = document.getElementById('svErr');
+  const show = function (m) { if (err) { err.style.display = m ? '' : 'none'; err.textContent = m || ''; } };
+  show('');
+  if (!String(d.title || '').trim()) return show('설문 이름을 적어 주세요.');
+  if (status === 'live' || (v && v.status !== 'draft')) {
+    const bad = svCheck_(d); if (bad) return show(bad);
+  }
+  const btns = document.querySelectorAll('#svSave, #svSaveLive'); btns.forEach(function (b) { b.disabled = true; });
+  const payload = JSON.parse(JSON.stringify(d)); delete payload._for; delete payload.state; delete payload.total; delete payload.done; delete payload.targetsLabel;
+  if (status) payload.status = status;
+  if (status === 'live' && !confirm(d.openAt && Date.parse(d.openAt + ':00+09:00') > Date.now() ? '저장하고 «' + vWhen_(d.openAt) + '»에 열리도록 예약할까요?' : '저장하고 지금 열까요? 대상 학생에게 바로 보여요.')) { btns.forEach(function (b) { b.disabled = false; }); return; }
+  let r; try { r = await api('saveSurvey', { survey: payload }); } catch (e) { r = null; }
+  btns.forEach(function (b) { b.disabled = false; });
+  if (!r || !r.success) return show((r && r.message) || '저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.');
+  svReplace_(r.survey); state.svDirty = false; state.svEdit = null;
+  renderSurveyDetail(r.survey.id, 'edit');
+}
+function svCheck_(d) {
+  const qs = d.qs.filter(function (q) { return String(q.text || '').trim() || q.img; });
+  if (!qs.length) return '문항을 하나 이상 적어 주세요.';
+  for (let i = 0; i < d.qs.length; i++) {
+    const q = d.qs[i]; if (!String(q.text || '').trim() && !q.img) return '문항 ' + (i + 1) + '에 물어볼 내용을 적어 주세요.';
+    if (q.kind !== 'text') {
+      const n = q.ops.filter(function (o) { return String(o.label || '').trim() || o.img; }).length + (q.other ? 1 : 0);
+      if (n < 2) return '문항 ' + (i + 1) + '에 보기를 두 개 이상 넣어 주세요.';
+    }
+  }
+  if (d.openAt && d.closeAt && d.closeAt <= d.openAt) return '닫는 시각이 여는 시각보다 뒤여야 해요.';
+  return '';
+}
+// 미리보기: 학생 휴대폰 화면 그대로(고른 것은 저장 안 됨)
+function svPreview_() {
+  const d = state.svEdit, box = document.getElementById('svPhone'), tabs = document.getElementById('svPvTabs'); if (!d || !box) return;
+  const n = d.qs.length; if (state.svPv == null || state.svPv > n) state.svPv = 0;
+  const pv = state.svPv, P = state.svPvAns = state.svPvAns || {};
+  tabs.innerHTML = d.qs.map(function (q, i) { return '<button type="button" data-svpv="' + i + '" class="' + (pv === i ? 'on' : '') + '">문항 ' + (i + 1) + '</button>'; }).join('') + '<button type="button" data-svpv="' + n + '" class="' + (pv === n ? 'on' : '') + '">답 완료</button>';
+  tabs.querySelectorAll('[data-svpv]').forEach(function (b) { b.onclick = function () { state.svPv = +b.getAttribute('data-svpv'); svPreview_(); }; });
+  const top = '<div class="sv-top"><span class="who">미리보기 학생</span><b>' + escapeHtml(d.title || '설문 이름') + '</b>' + (d.desc ? '<small>' + escapeHtml(d.desc) + '</small>' : '') + '<div class="pg"><i style="width:' + (n ? Math.round(Math.min(pv + 1, n) / n * 100) : 0) + '%"></i></div></div>';
+  let mid;
+  if (pv >= n) mid = '<div class="sv-body sv-donepv"><div style="font-size:44px">✅</div><h4>답했어요!</h4><p>참여해 줘서 고마워요.' + (d.allowEdit ? '<br>기간 안에는 다시 들어와 고칠 수 있어요.' : '') + '</p></div>';
+  else {
+    const q = d.qs[pv], a = P[q.id] = P[q.id] || { p: [], t: '' };
+    const rule = q.kind === 'one' ? '하나만 골라요' : q.kind === 'multi' ? (q.pickExact ? '꼭 ' : '최대 ') + q.pick + '개 골라요' : '글로 적어요';
+    mid = '<div class="sv-body"><h4>' + (pv + 1) + '. ' + escapeHtml(q.text || '물어볼 내용') + (q.req ? '' : ' <em class="sv-opt">(안 해도 돼요)</em>') + '</h4><p>' + rule + ' · ' + (pv + 1) + '/' + n + '</p>' +
+      (q.img ? '<img class="sv-pvq" alt="" data-svsrc="' + escapeHtml(q.img) + '">' : '');
+    if (q.kind === 'text') mid += q.lines === 'one' ? '<input class="sv-pvt" placeholder="여기에 적어요">' : '<textarea class="sv-pvt" rows="4" placeholder="여기에 적어요"></textarea>';
+    else {
+      const ops = q.ops.filter(function (o) { return o.label || o.img; }).concat(q.other ? [{ id: SV_OTHER, label: '기타 (직접 쓰기)' }] : []);
+      const anyImg = ops.some(function (o) { return o.img; });
+      mid += '<div class="sv-cards' + (anyImg ? '' : ' txt') + '">' + ops.map(function (o) {
+        return '<button type="button" class="sv-card' + (a.p.indexOf(o.id) >= 0 ? ' on' : '') + '" data-svpvp="' + escapeHtml(o.id) + '">' + (anyImg ? (o.img ? '<img alt="" data-svsrc="' + escapeHtml(o.img) + '">' : '<span class="noimg">' + (o.id === SV_OTHER ? '✎' : '') + '</span>') : '') + '<span>' + escapeHtml(o.label || ' ') + '</span></button>';
+      }).join('') + '</div>' + (a.p.indexOf(SV_OTHER) >= 0 ? '<input class="sv-pvt" placeholder="기타 — 직접 적어요">' : '');
+    }
+    mid += '</div>';
+  }
+  box.innerHTML = '<div class="sv-phone"><div class="sv-scr">' + top + mid + '<div class="sv-foot"><button type="button" class="b1" data-svpvgo="-1"' + (pv ? '' : ' disabled') + '>‹ 이전</button><button type="button" class="b2" data-svpvgo="1"' + (pv >= n ? ' disabled' : '') + '>' + (pv === n - 1 ? '답 내기' : '다음 ›') + '</button></div></div></div>';
+  box.querySelectorAll('img[data-svsrc]').forEach(function (im) { svImgLoad_(im.getAttribute('data-svsrc'), im); });
+  box.querySelectorAll('[data-svpvgo]').forEach(function (b) { b.onclick = function () { state.svPv = Math.max(0, Math.min(n, pv + +b.getAttribute('data-svpvgo'))); svPreview_(); }; });
+  box.querySelectorAll('[data-svpvp]').forEach(function (b) { b.onclick = function () {
+    const q = d.qs[pv], a = P[q.id], id = b.getAttribute('data-svpvp'), i = a.p.indexOf(id);
+    if (q.kind === 'one') a.p = i >= 0 ? [] : [id];
+    else if (i >= 0) a.p.splice(i, 1); else if (a.p.length < q.pick) a.p.push(id);
+    svPreview_();
+  }; });
+}
+
+// ---- 📊 결과 ----
+async function svLoadRes_(v, force) {
+  if (!force && state.svRes && state.svRes.id === v.id) return state.svRes.r;
+  let r; try { r = await api('getSurveyResult', { id: v.id }); } catch (e) { r = null; }
+  if (r && r.success) state.svRes = { id: v.id, r: r };
+  return r;
+}
+function svTally_(sv, r) {
+  return sv.qs.map(function (q) {
+    const out = { q: q, n: 0, counts: {}, others: [], texts: [] };
+    r.answers.forEach(function (x) {
+      const a = x.ans[q.id]; if (!a) return;
+      out.n++;
+      if (q.kind === 'text') out.texts.push({ who: x.name ? x.cls + ' ' + x.name : x.cls, t: a.t });
+      else { (a.p || []).forEach(function (p) { out.counts[p] = (out.counts[p] || 0) + 1; }); if (a.o) out.others.push({ who: x.name ? x.cls + ' ' + x.name : x.cls, t: a.o }); }
+    });
+    return out;
+  });
+}
+async function svResult_(body, v) {
+  if (!state.svRes || state.svRes.id !== v.id) body.innerHTML = '<div class="loading">불러오는 중…</div>';
+  const r = await svLoadRes_(v, true);
+  if (!document.getElementById('svBody')) return;
+  if (!r || !r.success) { body.innerHTML = '<div class="msg error">' + escapeHtml((r && r.message) || '불러오지 못했어요.') + '</div>'; return; }
+  const sv = r.survey, done = {}; r.doneIds.forEach(function (id) { done[String(id)] = 1; });
+  const byCls = {}; r.roster.forEach(function (x) { (byCls[x.cls] = byCls[x.cls] || []).push(x); });
+  const nDone = r.roster.filter(function (x) { return done[x.id]; }).length;
+  const openCls = state.svOpenCls || '';
+  const part = Object.keys(byCls).sort().map(function (c) {
+    const all = byCls[c], k = all.filter(function (x) { return done[x.id]; }).length;
+    return '<button type="button" class="sv-pc' + (openCls === c ? ' on' : '') + '" data-svcls="' + escapeHtml(c) + '">' + escapeHtml(c) + '<big>' + k + '<small>/' + all.length + '명</small></big><span class="svm"><i style="width:' + (all.length ? Math.round(k / all.length * 100) : 0) + '%"></i></span></button>';
+  }).join('');
+  const missList = openCls && byCls[openCls] ? byCls[openCls].filter(function (x) { return !done[x.id]; }) : [];
+  const miss = openCls && byCls[openCls] ? '<div class="vsub">' + escapeHtml(openCls) + ' 안 한 학생 ' + missList.length + '명</div>' + (missList.length ? '<div class="vmiss">' + missList.map(function (x) { return '<span>' + escapeHtml(String(x.id).slice(2) + ' ' + x.name) + '</span>'; }).join('') + '</div>' : '<p class="hint" style="margin:0;">모두 답했어요 🎉</p>') : '';
+  const tal = svTally_(sv, r);
+  const bar = function (img, name, n, tot, top) {
+    return '<div class="sv-bar' + (img ? '' : ' nt') + '">' + (img ? '<img class="th" alt="" data-svsrc="' + escapeHtml(img) + '">' : '') + '<span class="nm" title="' + escapeHtml(name) + '">' + escapeHtml(name) + '</span><span class="tr"><i class="' + (top ? 'w' : '') + '" style="width:' + (tot ? Math.round(n / tot * 100) : 0) + '%"></i></span><span class="v">' + n + '명 <small>' + (tot ? Math.round(n / tot * 100) : 0) + '%</small></span></div>';
+  };
+  const cards = tal.map(function (t, i) {
+    const q = t.q, head = '<div class="vstep" style="margin-bottom:6px;">' + (i + 1) + '. ' + escapeHtml(q.text || '(그림 문항)') + '<small>' + SV_KIND[q.kind].slice(2) + ' · ' + t.n + '명</small></div>';
+    if (q.kind === 'text') {
+      const lim = state.svMore && state.svMore[q.id] ? t.texts.length : 8;
+      return '<div class="card sv-rc sv-wide">' + head + (t.texts.length ? t.texts.slice(0, lim).map(function (x) { return '<div class="sv-ans">' + (sv.anonymous ? '' : '<small>' + escapeHtml(x.who) + '</small>') + escapeHtml(x.t) + '</div>'; }).join('') +
+        (t.texts.length > lim ? '<button type="button" class="btn-outline btn-sm" data-svmore="' + escapeHtml(q.id) + '" style="margin-top:8px;">' + (t.texts.length - lim) + '개 더 보기</button>' : '') : '<p class="hint">아직 답이 없어요.</p>') + '</div>';
+    }
+    const ops = q.ops.concat(q.other ? [{ id: SV_OTHER, label: '기타', img: '' }] : []);
+    const max = Math.max.apply(null, ops.map(function (o) { return t.counts[o.id] || 0; }).concat([0]));
+    return '<div class="card sv-rc">' + head + ops.map(function (o) { const c = t.counts[o.id] || 0; return bar(o.img, o.label || '(그림)', c, t.n, c && c === max); }).join('') +
+      (t.others.length ? '<div class="hint" style="margin-top:6px;">기타: ' + t.others.map(function (x) { return escapeHtml(x.t) + (sv.anonymous ? '' : ' <span style="color:#B4BFBB">(' + escapeHtml(x.who) + ')</span>'); }).join(' · ') + '</div>' : '') + '</div>';
+  }).join('');
+  body.innerHTML = '<div class="vhead" style="margin-bottom:10px;"><span class="hint">' + (sv.anonymous ? '🔒 익명 설문이라 이름 없이 보여요.' : '') + ' 화면을 열어 둔 동안 30초마다 새로 받아요.</span><span style="flex:1"></span>' +
+      '<button type="button" class="btn-outline btn-sm" id="svCsv">📥 엑셀(CSV)로 받기</button>' + (sv.state === 'open' ? '<button type="button" class="btn-outline btn-sm" id="svRemind">🔔 안 한 학생 알림</button>' : '') + '</div>' +
+    '<div class="card" style="max-width:none;"><div class="vstep" style="margin-bottom:10px;">참여<small>' + nDone + ' / ' + r.roster.length + '명 · ' + (r.roster.length ? Math.round(nDone / r.roster.length * 100) : 0) + '%</small></div><div class="sv-part">' + part + '</div>' +
+      (miss || '<p class="hint" style="margin:8px 0 0;">반을 누르면 안 한 학생이 보여요.</p>') + '</div>' +
+    '<div class="sv-res">' + cards + '</div>';
+  body.querySelectorAll('img[data-svsrc]').forEach(function (im) { svImgLoad_(im.getAttribute('data-svsrc'), im); });
+  body.querySelectorAll('[data-svcls]').forEach(function (b) { b.onclick = function () { const c = b.getAttribute('data-svcls'); state.svOpenCls = state.svOpenCls === c ? '' : c; svResult_(body, v); }; });
+  body.querySelectorAll('[data-svmore]').forEach(function (b) { b.onclick = function () { state.svMore = state.svMore || {}; state.svMore[b.getAttribute('data-svmore')] = 1; svResult_(body, v); }; });
+  document.getElementById('svCsv').onclick = function () { svCsv_(sv, r); };
+  const rm = document.getElementById('svRemind');
+  if (rm) rm.onclick = async function () {
+    if (!confirm('아직 답하지 않은 학생에게 알림을 보낼까요? (알림을 켠 학생만 받아요)')) return;
+    rm.disabled = true;
+    let x; try { x = await api('notifySurvey', { id: v.id, kind: 'remind' }); } catch (e) { x = null; }
+    rm.disabled = false;
+    alert(x && x.success ? (x.message || ('알림을 보냈어요. (받은 기기 ' + (x.sent || 0) + '대)')) : ((x && x.message) || '보내지 못했어요.'));
+  };
+  clearTimeout(state.svResTimer);
+  state.svResTimer = setTimeout(function () { if (state.nav === 'survey' && state.svTab === 'result' && document.getElementById('svBody') && !document.hidden) svResult_(document.getElementById('svBody'), v); }, 30000);
+}
+function svCsv_(sv, r) {
+  const cell = function (x) { x = String(x == null ? '' : x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+  const label = function (q, id) { if (id === SV_OTHER) return '기타'; const o = q.ops.find(function (y) { return y.id === id; }); return o ? (o.label || '(그림)') : id; };
+  const head = (sv.anonymous ? ['반'] : ['학번', '이름', '반', '낸 시각']).concat(sv.qs.map(function (q, i) { return (i + 1) + '. ' + (q.text || '(그림 문항)'); }));
+  const rows = r.answers.map(function (x) {
+    return (sv.anonymous ? [x.cls] : [x.sid, x.name, x.cls, x.at]).concat(sv.qs.map(function (q) {
+      const a = x.ans[q.id]; if (!a) return '';
+      if (q.kind === 'text') return a.t || '';
+      return (a.p || []).map(function (p) { return p === SV_OTHER ? '기타: ' + (a.o || '') : label(q, p); }).join(' / ');
+    }));
+  });
+  if (!sv.anonymous) rows.sort(function (a, b) { return String(a[0]).localeCompare(String(b[0])); });
+  const csv = '﻿' + [head].concat(rows).map(function (row) { return row.map(cell).join(','); }).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = '설문_' + String(sv.title).replace(/[\\/:*?"<>|]/g, '') + '.csv'; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+// ---- 📢 안내문·링크 ----
+async function svNotice_(body, v) {
+  const link = vLink_(v);
+  const kind = state.svNoteKind || 'start';
+  const when = v.closeAt ? vWhen_(v.closeAt) + '까지' : '';
+  const text = kind === 'start'
+    ? '📋 ' + v.title + '\n\n' + (v.desc ? v.desc + '\n\n' : '') + (when ? '⏰ ' + when + ' 답해 주세요.\n' : '') + '👉 ' + link + '\n\n혜원포털에 학번과 학생코드로 로그인하면 바로 설문이 열려요.' + (v.anonymous ? '\n🔒 이름 없이(익명) 모아요.' : '')
+    : '⏰ 아직 «' + v.title + '» 설문을 안 한 친구들은 ' + (when ? when + ' ' : '') + '꼭 답해 주세요!\n👉 ' + link;
+  body.innerHTML = '<div class="vg2"><div>' +
+    '<div class="card vcard"><div class="vstep" style="font-size:15px;">📢 안내문<small>단톡방·밴드·알림장에 붙여넣기</small></div>' +
+      '<div class="vkinds" style="grid-template-columns:repeat(2,minmax(0,1fr));"><button type="button" data-svnk="start" class="' + (kind === 'start' ? 'on' : '') + '"><b>📣 시작 안내</b><small>설문이 열렸어요</small></button><button type="button" data-svnk="remind" class="' + (kind === 'remind' ? 'on' : '') + '"><b>⏰ 다시 알림</b><small>안 한 학생에게</small></button></div>' +
+      '<div class="vprev" style="margin-top:10px;"><div class="vprev-who">' + escapeHtml((teacherInfo_().name || '선생님') + ' 선생님') + '</div><textarea id="svnText" class="vbub" rows="9">' + escapeHtml(text) + '</textarea></div>' +
+      '<div class="vbtns" style="margin-top:10px;"><button type="button" class="btn sv-bg" id="svnCopy">📋 안내문 복사</button><button type="button" class="btn-outline" id="svnLink">🔗 링크만 복사</button></div></div>' +
+    '<div class="card vcard"><div class="vstep" style="font-size:15px;">🔔 학생 앱 알림<small>알림을 켠 학생만 받아요</small></div>' +
+      (v.state === 'open' ? '<div class="vbtns"><button type="button" class="btn-outline" data-svpush="open">📣 대상 전원에게 알림</button><button type="button" class="btn-outline" data-svpush="remind">⏰ 안 한 학생에게 알림</button></div>' : '<p class="hint" style="margin:0;">진행 중일 때 보낼 수 있어요.' + (v.notifyOpen ? ' «열릴 때 학생에게 알림»이 켜져 있어서 열리면 한 번 자동으로 보내요.' : '') + '</p>') + '</div>' +
+    '</div><div><div class="card vcard"><div class="vstep" style="font-size:15px;">🔗 참여 링크 · QR<small>누르면 로그인 후 바로 설문</small></div>' +
+      (link ? '<div class="vqr"><div id="svQr" class="vqr-c"></div><div><div class="vlink">' + escapeHtml(link.replace(/^https?:\/\//, '')) + '</div><div class="hint">짧은 코드 <b>' + escapeHtml(v.shortCode) + '</b></div>' +
+        '<div class="vbtns" style="margin-top:8px;"><button type="button" class="btn-outline btn-sm" id="svQrBig">📱 QR 크게</button></div></div></div>' : '<p class="hint">저장하면 링크가 생겨요.</p>') +
+      (v.status === 'draft' ? '<p class="hint" style="margin:10px 0 0;color:#B26A00;">아직 «만드는 중»이라 링크를 열어도 설문이 안 보여요. 위의 «▶ 열기»를 눌러 주세요.</p>' : '') + '</div></div></div>';
+  body.querySelectorAll('[data-svnk]').forEach(function (b) { b.onclick = function () { state.svNoteKind = b.getAttribute('data-svnk'); svNotice_(body, v); }; });
+  const copy = async function (txt, btn, label) { try { await navigator.clipboard.writeText(txt); btn.textContent = '✅ 복사했어요'; } catch (e) { prompt('복사해서 쓰세요', txt); } setTimeout(function () { btn.textContent = label; }, 1600); };
+  document.getElementById('svnCopy').onclick = function () { copy(document.getElementById('svnText').value, this, '📋 안내문 복사'); };
+  document.getElementById('svnLink').onclick = function () { copy(link, this, '🔗 링크만 복사'); };
+  body.querySelectorAll('[data-svpush]').forEach(function (b) {
+    b.onclick = async function () {
+      const k = b.getAttribute('data-svpush');
+      if (!confirm(k === 'open' ? '대상 학생 모두에게 알림을 보낼까요?' : '아직 답하지 않은 학생에게 알림을 보낼까요?')) return;
+      b.disabled = true;
+      let x; try { x = await api('notifySurvey', { id: v.id, kind: k }); } catch (e) { x = null; }
+      b.disabled = false;
+      alert(x && x.success ? (x.message || ('알림을 보냈어요. (받은 기기 ' + (x.sent || 0) + '대)')) : ((x && x.message) || '보내지 못했어요.'));
+    };
+  });
+  if (link) loadQrLib_().then(function () {
+    const q = qrcode(0, 'M'); q.addData(link); q.make();
+    const box = document.getElementById('svQr'); if (box) box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 1, scalable: true });
+    const big = document.getElementById('svQrBig'); if (big) big.onclick = function () { showBigQr_(v.title, link); };
+  }).catch(function () {});
+}
+
 async function renderVotes() {
   state.nav = 'votes';
-  render('<div class="wrap wide"><h1 class="serif">🗳 투표 · 추천</h1><p class="lead">반 친구 추천·후보 선거·선택지 투표를 열고, 결과로 선정자를 정해요. 학생은 혜원포털 학생코드로 로그인해서 참여해요.</p><div id="vList">' + (state.votes ? '' : '<div class="loading">불러오는 중…</div>') + '</div></div>');
+  render('<div class="wrap wide"><h1 class="serif">🏅 선발 · 추천</h1><p class="lead">반 친구 추천·후보 선거·선택지 투표를 열고, 결과로 선정자를 정해요. 학생은 혜원포털 학생코드로 로그인해서 참여해요.</p><div id="vList">' + (state.votes ? '' : '<div class="loading">불러오는 중…</div>') + '</div></div>');
   if (state.votes) paintVoteList_();
   let r; try { r = await api('listVotes'); } catch (e) { r = null; }
   if (state.nav !== 'votes' || !document.getElementById('vList')) return;

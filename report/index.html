@@ -165,6 +165,40 @@
   .extras .hint { text-align: center; }
   .extras:empty { display: none; }
   /* 🗳 투표 */
+  /* 📋 설문 (v79) */
+  #surveyArea { padding: 4px 20px 0; display: flex; flex-direction: column; gap: 10px; }
+  #surveyArea:empty { display: none; }
+  .sv-card-h { position: relative; overflow: hidden; border-radius: 18px; padding: 16px; color: #fff; background: linear-gradient(135deg, #E8590C, #F59E0B); cursor: pointer; box-shadow: 0 8px 20px rgba(232,89,12,.25); }
+  .sv-card-h.done { background: linear-gradient(135deg, #C2410C, #D97706); }
+  .sv-card-h.wait { background: linear-gradient(135deg, #C9A48A, #D6B694); cursor: default; }
+  .sv-card-h h3 { margin: 4px 0 4px; font-size: 17px; line-height: 1.35; padding-right: 40px; } .sv-card-h p { margin: 0; font-size: 12.5px; opacity: .92; }
+  .sv-card-h .vc-go { color: #C2410C; }
+  .sv-prog { margin-bottom: 12px; } .sv-pgt { display: flex; align-items: baseline; gap: 4px; font-size: 13px; color: var(--text2); font-weight: 700; } .sv-pgt b { font-size: 18px; color: #E8590C; } .sv-pgt span { margin-left: auto; font-size: 12px; }
+  .sv-pgb { height: 6px; background: #EFE7E0; border-radius: 3px; overflow: hidden; margin-top: 6px; } .sv-pgb i { display: block; height: 100%; background: #E8590C; border-radius: 3px; transition: width .25s; }
+  .v-memo.sv-memo { background: #FFF6EE; border-color: #FCDCC4; color: #5A3B22; margin-bottom: 10px; }
+  .v-prev.sv-prev { background: #FFF6EE; border-color: #FCDCC4; color: #8A4B14; margin: 0 0 10px; }
+  .sv-qc h2 { margin: 0; font-size: 17px; line-height: 1.45; } .sv-qc h2 em { font-style: normal; font-size: 12px; color: var(--text3); font-weight: 600; }
+  .sv-qimg { width: 100%; max-height: 260px; object-fit: contain; border-radius: 12px; background: #F4F6F5; margin-bottom: 12px; display: block; }
+  .sv-ops { display: flex; flex-direction: column; gap: 8px; } .sv-ops.img { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sv-o { position: relative; display: flex; align-items: center; gap: 12px; text-align: left; background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px; font: inherit; font-size: 15px; font-weight: 700; color: var(--text); cursor: pointer; }
+  .sv-o .vo-c { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #D5DEDA; display: grid; place-items: center; font-size: 13px; font-weight: 900; color: #fff; flex: none; }
+  .sv-o.on { border-color: #E8590C; background: #FFF6EE; } .sv-o.on .vo-c { background: #E8590C; border-color: #E8590C; }
+  .sv-ops.img .sv-o { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; }
+  .sv-ops.img .sv-o img, .sv-ops.img .sv-noimg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: grid; place-items: center; background: #F1F5F3; color: #9AA8A4; font-size: 26px; }
+  .sv-ops.img .sv-ol { padding: 9px 10px 11px; font-size: 13.5px; line-height: 1.35; }
+  .sv-ops.img .sv-o.on::after { content: '✓'; position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; background: #E8590C; color: #fff; font-size: 14px; font-weight: 900; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+  .sv-in { width: 100%; box-sizing: border-box; border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; font: inherit; font-size: 16px; background: var(--surface); color: var(--text); }
+  textarea.sv-in { resize: vertical; min-height: 120px; line-height: 1.6; }
+  .sv-in:focus { outline: none; border-color: #E8590C; box-shadow: 0 0 0 3px rgba(232,89,12,.12); }
+  .sv-cnt { text-align: right; font-size: 12px; color: var(--text3); margin-top: 4px; }
+  .sv-nav { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 14px; } .sv-nav .btn-outline { margin: 0; } .sv-nav .btn-outline:disabled { opacity: .45; }
+  .btn.sv-next { background: #E8590C; box-shadow: 0 8px 18px rgba(232,89,12,.28); } .btn.sv-next:disabled { background: #EDBB9C; box-shadow: none; }
+  .sv-mine { text-align: left; margin-top: 16px; border-top: 1px solid var(--border); } .sv-mine div { padding: 9px 0; border-bottom: 1px solid #F1F5F3; } .sv-mine small { display: block; font-size: 12px; color: var(--text3); } .sv-mine b { font-size: 14px; white-space: pre-wrap; }
+  .sv-done .vd-ok { background: #FFF1E6; }
+  .sv-resc { margin-top: 12px; } .sv-resc h3 { margin: 0 0 6px; font-size: 16px; } .sv-resc h3 small { font-size: 12px; color: var(--text3); font-weight: 600; }
+  .sv-rq { padding: 10px 0; border-top: 1px solid #F1F5F3; } .sv-rq > b { display: block; font-size: 13.5px; margin-bottom: 6px; }
+  .sv-rb { display: grid; grid-template-columns: minmax(60px, 38%) 1fr 30px; gap: 8px; align-items: center; font-size: 12.5px; margin: 4px 0; } .sv-rb span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sv-rb small { text-align: right; font-weight: 800; }
+  .sv-rb i { height: 10px; background: #F3EEE9; border-radius: 5px; overflow: hidden; display: block; } .sv-rb em { display: block; height: 100%; background: #FBA46B; border-radius: 5px; } .sv-rb em.w { background: #E8590C; }
   #voteArea { padding: 4px 20px 0; display: flex; flex-direction: column; gap: 10px; }
   #voteArea:empty { display: none; }
   .vote-card { position: relative; overflow: hidden; border-radius: 18px; padding: 16px; color: #fff; background: linear-gradient(135deg, #6C4BD8, #8E44AD); cursor: pointer; box-shadow: 0 8px 20px rgba(108,75,216,.25); }
@@ -225,6 +259,13 @@
   html[data-theme="dark"] .v-st.on, html[data-theme="dark"] .v-opt.on { background: rgba(108,75,216,.22); }
   html[data-theme="dark"] .v-prev { background: rgba(242,169,59,.12); border-color: rgba(242,169,59,.35); color: #F5D59A; }
   html[data-theme="dark"] .vd-ok { background: rgba(108,75,216,.2); }
+  html[data-theme="dark"] .v-memo.sv-memo { background: rgba(232,89,12,.12); border-color: rgba(251,146,60,.3); color: #FBD9BF; }
+  html[data-theme="dark"] .v-prev.sv-prev { background: rgba(232,89,12,.12); border-color: rgba(251,146,60,.3); color: #FBD9BF; }
+  html[data-theme="dark"] .sv-o.on { background: rgba(232,89,12,.18); }
+  html[data-theme="dark"] .sv-done .vd-ok { background: rgba(232,89,12,.2); }
+  html[data-theme="dark"] .sv-pgb, html[data-theme="dark"] .sv-rb i { background: rgba(255,255,255,.1); }
+  html[data-theme="dark"] .sv-ops.img .sv-noimg, html[data-theme="dark"] .sv-qimg { background: rgba(255,255,255,.06); }
+  html[data-theme="dark"] .sv-mine div { border-color: rgba(255,255,255,.08); }
   .noti-card { display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #E6F7F0, #FFF8DC); border: 1px solid #CDEBDD; border-radius: 16px; padding: 12px 14px; }
   .noti-ic { font-size: 26px; }
   .noti-tx { flex: 1; display: flex; flex-direction: column; min-width: 0; }
@@ -608,7 +649,7 @@ function brandLabel() {
 
 // 서버가 잠깐 붐빌 때(한 번에 많은 학생이 낼 때 등) 학생에게 오류를 보이지 않고 조용히 다시 보내요.
 // 다시 보내도 괜찮은 요청만 — 제출(submit)은 제출 번호(subId)가 있어서 두 번 들어가지 않아요.
-const API_RETRY_ = ['getConfig', 'getStatus', 'getMySubmissions', 'getMySubmissionFile', 'getMyHistory', 'getNotices', 'getMyScores', 'qrRoster', 'guideImage', 'startUpload', 'submit', 'studentLogin'];
+const API_RETRY_ = ['getConfig', 'getMySurveys', 'getSurvey', 'getStatus', 'getMySubmissions', 'getMySubmissionFile', 'getMyHistory', 'getNotices', 'getMyScores', 'qrRoster', 'guideImage', 'startUpload', 'submit', 'studentLogin'];
 const API_WAITS_ = [1200, 2500, 4000, 6000, 8000, 10000, 12000, 15000];
 async function api(action, data, method) {
   if (API_RETRY_.indexOf(action) < 0) return apiOnce_(action, data, method);
@@ -709,7 +750,9 @@ async function boot() {
     const code = short[1].toLowerCase();
     const hit = (state.config.tabs || []).find(function (t) { return t.meta && t.meta.shortCode === code; });
     const voteId = state.config.voteCodes && state.config.voteCodes[code];
+    const surveyId = state.config.surveyCodes && state.config.surveyCodes[code];
     if (!hit && voteId) { state.openVoteId = voteId; }   // 투표 주소 → 로그인한 뒤 그 투표로
+    else if (!hit && surveyId) { state.openSurveyId = surveyId; }   // 설문 주소 → 로그인한 뒤 그 설문으로
     else if (!hit) return renderError('주소가 올바르지 않거나 없어진 과제예요. 선생님께 받은 주소를 다시 확인해 주세요.');
     else state.tab = hit.sheetName;
   }
@@ -1755,6 +1798,7 @@ function renderToday() {
   render(
     homeHeroHtml_() +
     '<div id="voteArea"></div>' +
+    '<div id="surveyArea"></div>' +
     '<div id="noticeArea" style="padding-top:4px;"></div>' +
     '<div class="extras" id="extras"></div>' +
     stepperHtml_() +
@@ -1777,7 +1821,9 @@ function renderToday() {
   paintExtras_();
   notiRefresh_();
   loadMyVotes_();
+  loadMySurveys_();
   if (state.openVoteId && state.login && state.login.code) { const vid = state.openVoteId; state.openVoteId = ''; renderVote_(vid); }
+  else if (state.openSurveyId && state.login && state.login.code) { const sid = state.openSurveyId; state.openSurveyId = ''; renderSurvey_(sid); }
 }
 
 
@@ -1999,6 +2045,160 @@ function renderVoteDone_(v) {
   const back = wireChrome_(); if (back) back.onclick = function (e) { e.preventDefault(); renderToday(); };
   document.getElementById('vEdit').onclick = function () { renderVote_(v.id); };
   document.getElementById('vHome').onclick = function () { renderToday(); };
+}
+
+// ---------- 📋 설문 (v79) ----------
+// 첫 화면 «진행 중인 설문» 카드 → 한 문항씩 답하고(이전·다음) 마지막에 «답 내기». 기간 안에는 다시 들어와 고칠 수 있어요(선생님이 막지 않았다면).
+const SV_OTHER = '__o';
+function canSurvey_() { return !!(state.login && state.login.code && Number(state.config && state.config.serverVersion) >= 79); }
+async function loadMySurveys_(force) {
+  const box = document.getElementById('surveyArea'); if (!box || !canSurvey_()) return;
+  if (state.mySurveys && !force) paintMySurveys_(box, state.mySurveys);
+  let r; try { r = await api('getMySurveys', { studentId: state.login.studentId, code: state.login.code }); } catch (e) { r = null; }
+  if (!r || !r.success) return;
+  state.mySurveys = r.surveys || [];
+  const b2 = document.getElementById('surveyArea'); if (b2) paintMySurveys_(b2, state.mySurveys);
+}
+function paintMySurveys_(box, list) {
+  const live = list.filter(function (v) { return v.state === 'open' || v.state === 'wait'; });
+  const past = list.filter(function (v) { return v.state === 'closed'; });
+  box.innerHTML = live.map(function (v) {
+    const wait = v.state === 'wait';
+    return '<div class="sv-card-h' + (v.done ? ' done' : '') + (wait ? ' wait' : '') + '" data-survey="' + escapeHtml(v.id) + '"><span class="vc-bal" aria-hidden="true">📋</span>' +
+      '<span class="vc-tm">' + (wait ? '⏳ ' + escapeHtml(voteWhen_(v.openAt)) + ' 시작' : v.closeAt ? '⏰ ' + escapeHtml(voteWhen_(v.closeAt)) + ' 마감' : '진행 중') + '</span>' +
+      '<div class="vc-k">' + (v.done ? '✅ 답했어요' : wait ? '📋 곧 열리는 설문' : '📋 진행 중인 설문') + '</div>' +
+      '<h3>' + escapeHtml(v.title) + '</h3><p>문항 ' + v.qn + '개' + (v.anonymous ? ' · 🔒 익명' : '') + '</p>' +
+      (wait ? '' : '<span class="vc-go">' + (v.done ? (v.allowEdit ? '고치기 ›' : '낸 답 보기 ›') : '답하러 가기 ›') + '</span>') + '</div>';
+  }).join('') + (past.length ? '<div class="vote-past">' + past.map(function (v) {
+    return '<button type="button" class="vp" data-survey="' + escapeHtml(v.id) + '">📋 ' + escapeHtml(v.title) + ' <span>' + (v.done ? '답함 · ' : '') + '끝남</span></button>';
+  }).join('') + '</div>' : '');
+  box.querySelectorAll('[data-survey]').forEach(function (el) {
+    el.onclick = function () { const v = list.find(function (x) { return x.id === el.getAttribute('data-survey'); }); if (v && v.state === 'wait') return; renderSurvey_(el.getAttribute('data-survey')); };
+  });
+}
+async function renderSurvey_(id) {
+  const shell = function (inner) { render(appbarHtml_('설문', true) + '<div class="main" style="padding-top:16px;">' + inner + '</div>' + footerHtml_() + bottombarHtml_('home')); const b = wireChrome_(); if (b) b.onclick = function (e) { e.preventDefault(); renderToday(); }; };
+  shell('<div class="loading">불러오는 중…</div>');
+  let r; try { r = await api('getSurvey', { studentId: state.login.studentId, code: state.login.code, surveyId: id }); } catch (e) { r = null; }
+  if (!r || !r.success) return shell('<div class="msg error">' + escapeHtml((r && r.message) || '설문을 불러오지 못했어요.') + '</div>');
+  const v = r.survey, ans = {};
+  (v.qs || []).forEach(function (q) { const m = (v.myAns || {})[q.id] || {}; ans[q.id] = { p: (m.p || []).slice(), o: m.o || '', t: m.t || '' }; });
+  state.survey = { v: v, ans: ans, i: 0 };
+  const locked = v.state !== 'open' || (v.doneAt && v.allowEdit === false);
+  if (locked) return renderSurveyDone_(v.doneAt ? 'view' : 'closed');
+  paintSurvey_();
+}
+function svRule_(q) { return q.kind === 'one' ? '하나만 골라요' : q.kind === 'multi' ? (q.pickExact ? '꼭 ' : '최대 ') + q.pick + '개 골라요' : '글로 적어요'; }
+function svAnswered_(q, a) {
+  if (q.kind === 'text') return !!String(a.t || '').trim();
+  if (!a.p.length) return false;
+  if (a.p.indexOf(SV_OTHER) >= 0 && !String(a.o || '').trim()) return false;
+  if (q.kind === 'multi' && q.pickExact && a.p.length !== q.pick) return false;
+  return true;
+}
+function svProblem_(q, a) {
+  if (q.kind !== 'text' && a.p.indexOf(SV_OTHER) >= 0 && !String(a.o || '').trim()) return '«기타»에 내용을 적어 주세요.';
+  if (q.kind === 'multi' && q.pickExact && a.p.length && a.p.length !== q.pick) return '꼭 ' + q.pick + '개를 골라 주세요. (지금 ' + a.p.length + '개)';
+  if (q.req && !svAnswered_(q, a)) return q.kind === 'text' ? '답을 적어 주세요.' : '하나 이상 골라 주세요.';
+  return '';
+}
+function paintSurvey_() {
+  const S = state.survey, v = S.v, n = v.qs.length, i = S.i, q = v.qs[i], a = S.ans[q.id], peek = isPeek_();
+  const img = function (id) { return id && v.imgs && v.imgs[id] ? v.imgs[id] : ''; };
+  const ops = q.kind === 'text' ? [] : q.ops.concat(q.other ? [{ id: SV_OTHER, label: '기타 (직접 쓰기)', img: '' }] : []);
+  const anyImg = ops.some(function (o) { return img(o.img); });
+  let field = '';
+  if (q.kind === 'text') {
+    field = q.lines === 'one' ? '<input type="text" class="sv-in" id="svT" maxlength="' + q.max + '" value="' + escapeHtml(a.t) + '" placeholder="여기에 적어요">'
+      : '<textarea class="sv-in" id="svT" rows="5" maxlength="' + q.max + '" placeholder="여기에 적어요">' + escapeHtml(a.t) + '</textarea>';
+    field += '<div class="sv-cnt"><span id="svCnt">' + a.t.length + '</span> / ' + q.max + '자</div>';
+  } else {
+    field = '<div class="sv-ops' + (anyImg ? ' img' : '') + '">' + ops.map(function (o) {
+      const on = a.p.indexOf(o.id) >= 0, src = img(o.img);
+      return '<button type="button" class="sv-o' + (on ? ' on' : '') + '" data-svp="' + escapeHtml(o.id) + '" aria-pressed="' + on + '">' +
+        (anyImg ? (src ? '<img alt="" src="' + escapeHtml(src) + '">' : '<span class="sv-noimg">' + (o.id === SV_OTHER ? '✎' : '') + '</span>') : '<span class="vo-c">' + (on ? '✓' : '') + '</span>') +
+        '<span class="sv-ol">' + escapeHtml(o.label || ' ') + '</span></button>';
+    }).join('') + '</div>' +
+    (a.p.indexOf(SV_OTHER) >= 0 ? '<input type="text" class="sv-in" id="svO" maxlength="100" value="' + escapeHtml(a.o) + '" placeholder="기타 — 직접 적어 주세요" style="margin-top:10px;">' : '');
+  }
+  const last = i === n - 1;
+  render(
+    appbarHtml_(v.title, true) +
+    '<div class="main sv-main" style="padding-top:14px;">' +
+      '<div class="sv-prog"><div class="sv-pgt"><b>' + (i + 1) + '</b> / ' + n + '<span>' + (v.closeAt ? '⏰ ' + escapeHtml(voteWhen_(v.closeAt)) + ' 마감' : '') + '</span></div><div class="sv-pgb"><i style="width:' + Math.round((i + 1) / n * 100) + '%"></i></div></div>' +
+      (i === 0 && v.desc ? '<div class="v-memo sv-memo">' + escapeHtml(v.desc) + '</div>' : '') +
+      (i === 0 && v.doneAt ? '<div class="v-prev sv-prev">✏️ ' + escapeHtml(String(v.doneAt).slice(5)) + '에 낸 답이에요. 고쳐서 다시 낼 수 있어요.</div>' : '') +
+      '<div class="card sv-qc"><h2>' + (i + 1) + '. ' + escapeHtml(q.text) + (q.req ? '' : ' <em>(안 해도 돼요)</em>') + '</h2><p class="hint" style="margin:2px 0 12px;">' + svRule_(q) + '</p>' +
+        (img(q.img) ? '<img class="sv-qimg" alt="" src="' + escapeHtml(img(q.img)) + '">' : '') + field + '</div>' +
+      '<div class="v-msg" id="svMsg"></div>' +
+      '<div class="sv-nav"><button type="button" class="btn-outline" id="svPrev"' + (i ? '' : ' disabled') + '>‹ 이전</button>' +
+        '<button type="button" class="btn sv-next" id="svNext"' + (last && peek ? ' disabled' : '') + '>' + (last ? (peek ? (state.login && state.login.preview ? '미리보기라 낼 수 없어요' : '마스터코드로는 볼 수만 있어요') : (v.doneAt ? '다시 내기' : '답 내기')) : '다음 ›') + '</button></div>' +
+      (v.anonymous ? '<p class="hint" style="text-align:center;margin:12px 0 0;">🔒 이름 없이(익명) 모아요.</p>' : '') +
+    '</div>' + footerHtml_() + bottombarHtml_('home')
+  );
+  const back = wireChrome_(); if (back) back.onclick = function (e) { e.preventDefault(); renderToday(); };
+  const msg = function (t) { const m = document.getElementById('svMsg'); m.textContent = t; m.classList.toggle('on', !!t); };
+  const repaint = function () { const y = window.scrollY; paintSurvey_(); window.scrollTo(0, y); };
+  document.querySelectorAll('[data-svp]').forEach(function (b) {
+    b.onclick = function () {
+      const id = b.getAttribute('data-svp'), k = a.p.indexOf(id);
+      if (q.kind === 'one') a.p = k >= 0 ? [] : [id];
+      else if (k >= 0) a.p.splice(k, 1);
+      else if (a.p.length >= q.pick) { msg(q.pick + '개까지 고를 수 있어요. 바꾸려면 고른 것을 한 번 더 눌러 빼 주세요.'); return; }
+      else a.p.push(id);
+      repaint();
+      if (id === SV_OTHER && a.p.indexOf(SV_OTHER) >= 0) { const o = document.getElementById('svO'); if (o) o.focus(); }
+    };
+  });
+  const t = document.getElementById('svT'); if (t) t.oninput = function () { a.t = t.value; document.getElementById('svCnt').textContent = t.value.length; };
+  const o = document.getElementById('svO'); if (o) o.oninput = function () { a.o = o.value; };
+  document.getElementById('svPrev').onclick = function () { if (S.i > 0) { S.i--; paintSurvey_(); window.scrollTo(0, 0); } };
+  document.getElementById('svNext').onclick = async function () {
+    const bad = svProblem_(q, a); if (bad) return msg(bad);
+    if (!last) { S.i++; paintSurvey_(); window.scrollTo(0, 0); return; }
+    for (let k = 0; k < n; k++) { const b2 = svProblem_(v.qs[k], S.ans[v.qs[k].id]); if (b2) { S.i = k; paintSurvey_(); window.scrollTo(0, 0); const m = document.getElementById('svMsg'); m.textContent = (k + 1) + '번: ' + b2; m.classList.add('on'); return; } }
+    const btn = this; btn.disabled = true; btn.innerHTML = '<span class="lspin"></span> 내는 중…';
+    const out = {};
+    v.qs.forEach(function (q2) { const x = S.ans[q2.id]; if (q2.kind === 'text') { if (String(x.t || '').trim()) out[q2.id] = { t: x.t }; } else if (x.p.length) { out[q2.id] = { p: x.p.slice() }; if (x.p.indexOf(SV_OTHER) >= 0) out[q2.id].o = x.o; } });
+    let r; try { r = await api('submitSurvey', { studentId: state.login.studentId, code: state.login.code, surveyId: v.id, answers: out }); } catch (e) { r = null; }
+    if (!r || !r.success) { btn.disabled = false; btn.textContent = '다시 내기'; msg((r && r.message) || '내지 못했어요. 잠시 뒤 다시 해 주세요.'); return; }
+    v.doneAt = r.at; v.myAns = out;
+    if (state.mySurveys) state.mySurveys.forEach(function (x) { if (x.id === v.id) { x.done = true; x.doneAt = r.at; } });
+    renderSurveyDone_('done');
+  };
+}
+// mode: done(방금 냄) · view(낸 답 보기 — 고칠 수 없음) · closed(끝난 설문)
+function renderSurveyDone_(mode) {
+  const S = state.survey, v = S.v;
+  const label = function (q, id) { if (id === SV_OTHER) return '기타'; const o = (q.ops || []).find(function (x) { return x.id === id; }); return o ? (o.label || '그림 ' + ((q.ops || []).indexOf(o) + 1)) : ''; };
+  const mine = v.myAns ? '<div class="sv-mine">' + v.qs.map(function (q, i) {
+    const a = v.myAns[q.id]; let t = '';
+    if (a) t = q.kind === 'text' ? a.t : (a.p || []).map(function (p) { return p === SV_OTHER ? '기타: ' + (a.o || '') : label(q, p); }).join(', ');
+    return '<div><small>' + (i + 1) + '. ' + escapeHtml(q.text) + '</small><b>' + escapeHtml(t || '—') + '</b></div>';
+  }).join('') + '</div>' : '';
+  let res = '';
+  if (v.result && v.result.n) {
+    res = '<div class="card sv-resc"><h3>📊 결과 <small>' + v.result.n + '명 참여</small></h3>' + v.qs.filter(function (q) { return q.kind !== 'text'; }).map(function (q) {
+      const c = v.result.counts[q.id] || {}, ops = q.ops.concat(q.other ? [{ id: SV_OTHER, label: '기타' }] : []);
+      const tot = ops.reduce(function (s, o) { return s + (c[o.id] || 0); }, 0) || 1, max = Math.max.apply(null, ops.map(function (o) { return c[o.id] || 0; }));
+      return '<div class="sv-rq"><b>' + escapeHtml(q.text) + '</b>' + ops.map(function (o) { const k = c[o.id] || 0; return '<div class="sv-rb"><span>' + escapeHtml(o.label || '그림') + '</span><i><em style="width:' + Math.round(k / tot * 100) + '%"' + (k && k === max ? ' class="w"' : '') + '></em></i><small>' + k + '</small></div>'; }).join('') + '</div>';
+    }).join('') + '</div>';
+  }
+  const canEdit = v.state === 'open' && v.allowEdit !== false;
+  const head = mode === 'done' ? '<div class="vd-ok"><svg viewBox="0 0 64 64" width="64" height="64"><circle class="lo-c" cx="32" cy="32" r="27" style="stroke:#E8590C"/><path class="lo-k" d="M20 33 l8 8 l16 -18" style="stroke:#E8590C"/></svg></div><h2>답했어요!</h2><p>' + escapeHtml(v.me.name) + ' 학생, 참여해 줘서 고마워요.' + (canEdit && v.closeAt ? '<br>' + escapeHtml(voteWhen_(v.closeAt)) + ' 마감 전까지 다시 들어와 고칠 수 있어요.' : '') + '</p>'
+    : mode === 'view' ? '<h2>📋 낸 답</h2><p>' + (v.state === 'open' ? '이 설문은 한 번만 낼 수 있어서 고칠 수 없어요.' : '끝난 설문이에요.') + '</p>'
+    : '<h2>📋 ' + (v.state === 'wait' ? '아직 열리기 전이에요' : '끝난 설문이에요') + '</h2><p>' + (v.state === 'wait' && v.openAt ? escapeHtml(voteWhen_(v.openAt)) + '에 열려요.' : '이제는 답할 수 없어요.') + '</p>';
+  render(
+    appbarHtml_(v.title, true) +
+    '<div class="main" style="padding-top:16px;"><div class="card v-done sv-done">' + head + mine +
+      (canEdit && mode === 'done' ? '<button type="button" class="btn-outline" id="svEdit" style="margin-top:14px;">고치기</button>' : '') +
+      '<button type="button" class="btn sv-next" id="svHome" style="margin-top:10px;">오늘의 과제로</button></div>' + res +
+    '</div>' + footerHtml_() + bottombarHtml_('home')
+  );
+  requestAnimationFrame(function () { const ok = document.querySelector('.v-done'); if (ok) ok.classList.add('on'); });
+  const back = wireChrome_(); if (back) back.onclick = function (e) { e.preventDefault(); renderToday(); };
+  const ed = document.getElementById('svEdit'); if (ed) ed.onclick = function () { S.i = 0; paintSurvey_(); window.scrollTo(0, 0); };
+  document.getElementById('svHome').onclick = function () { renderToday(); };
 }
 
 function openAssignment(entry) {
