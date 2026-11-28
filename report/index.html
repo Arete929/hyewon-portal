@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v79.3</title>
+<title>혜원포털 v79.4</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <meta name="description" content="혜원포털 · 과제를 확인하고 제출해요">
 <meta property="og:type" content="website">
@@ -54,7 +54,7 @@
   .task-ttl { font-family: 'BithumbGothicOriginal', 'Noto Sans KR', sans-serif !important; font-style: italic; font-weight: 700 !important; letter-spacing: -0.01em; }
   .gugi { font-family: 'Gugi', sans-serif; font-weight: 400; letter-spacing: 0.01em; }
   .dongle { font-family: 'Dongle', sans-serif; font-weight: 700; display: block; margin: 0; line-height: 1; }
-  #app { max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+  #app { max-width: 480px; margin: 0 auto; min-height: calc(100vh / var(--uiz, 1)); display: flex; flex-direction: column; }
   .topbar { padding: 18px 20px 0; display: flex; justify-content: space-between; align-items: center; }
   .topbar .brand { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--text2); }
   .pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
@@ -104,8 +104,8 @@
   .login-card { padding-top: 26px; box-shadow: 0 10px 30px rgba(24,58,53,.12); border-color: rgba(229,234,231,.8); background: rgba(255,255,255,.97); }
   @media (min-width: 640px) { .login-photo { height: 340px; } }
   /* 세로 화면: 세로 체육관 그림을 더 크게(위쪽 절반쯤) · 가로 화면: 가로 그림 */
-  @media (orientation: portrait) { .login-photo { height: 54vh; max-height: 640px; min-height: 270px; } .login-photo img { object-position: 30% 42%; } }
-  @media (orientation: landscape) and (min-width: 900px) { .login-photo { height: 46vh; min-height: 340px; } .login-photo img { object-position: 50% 40%; } }
+  @media (orientation: portrait) { .login-photo { height: calc(54vh / var(--uiz, 1)); max-height: 640px; min-height: 270px; } .login-photo img { object-position: 30% 42%; } }
+  @media (orientation: landscape) and (min-width: 900px) { .login-photo { height: calc(46vh / var(--uiz, 1)); min-height: 340px; } .login-photo img { object-position: 50% 40%; } }
   input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47,111,237,0.12); }
   .hint { font-size: 12px; color: var(--text3); }
   .btn { display: block; width: 100%; text-align: center; text-decoration: none; background: var(--hyewon-coral); color: #fff; font-size: 16px; font-weight: 600; padding: 14px; border-radius: 10px; border: none; cursor: pointer; font-family: inherit; }
@@ -155,7 +155,7 @@
   .grade-links { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
 
   /* 로그인 화면 */
-  .login-page { position: relative; min-height: 100vh; display: flex; flex-direction: column; }
+  .login-page { position: relative; min-height: calc(100vh / var(--uiz, 1)); display: flex; flex-direction: column; }
   .tagline { text-align: center; font-size: 12px; color: var(--text3); margin-top: 18px; }
 
   /* 상단 앱바 · 하단 탭바 (레퍼런스 반영) */
@@ -311,13 +311,14 @@
   .sporticon { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; overflow: hidden; display: flex; }
   .sporticon svg { display: block; }
   .assign-list { display: flex; flex-direction: column; gap: 10px; }
-  .assign-card { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 13px 14px; text-decoration: none; color: var(--text); box-shadow: 0 2px 8px rgba(24,58,53,.05); }
+  .assign-card { min-width: 0; max-width: 100%; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 13px 14px; text-decoration: none; color: var(--text); box-shadow: 0 2px 8px rgba(24,58,53,.05); }
   .assign-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex-grow: 1; }
   .assign-title { font-weight: 700; font-size: 15px; }
   .assign-sub { font-size: 12px; color: var(--text2); }
   .assign-time { font-size: 12px; color: var(--text3); }
   .assign-chev { flex-shrink: 0; color: var(--text3); }
-  .rpill { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; }
+  .rpill { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 12px; white-space: normal; flex-shrink: 1; max-width: 100%; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; line-height: 1.35; overflow-wrap: anywhere; }
+  .rpill > span:first-child { flex: none; }
   .rpill svg { flex-shrink: 0; }
   .rpill.none { color: var(--text2); background: #EFEDE7; }
   .rpill.pending { color: var(--warn-text); background: var(--warn-bg); }
@@ -490,7 +491,10 @@
   .home-hero:after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 32%, rgba(255,252,246,.72) 74%, var(--bg) 100%); }
   .hh-top { position: absolute; left: 0; right: 0; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
   .hh-top .logo { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,.35); background: #fff; }
-  .hh-top .gugi { color: #fff; font-size: 20px; text-shadow: 0 2px 8px rgba(0,0,0,.5); flex: 1; }
+  .hh-top .gugi { color: #fff; font-size: 20px; text-shadow: 0 2px 8px rgba(0,0,0,.5); flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hh-top .logo, .hh-top .ib { flex: none; }
+  @media (max-width: 420px) { .hh-top { gap: 7px; padding: 12px 12px; } .hh-top .gugi { font-size: 17px; } .hh-top .who-chip { max-width: 40vw; font-size: 12.5px; } }
+  @media (max-width: 350px) { .hh-top .gugi { display: none; } }
   .hh-top .ib { width: 36px; height: 36px; border-radius: 50%; border: none; padding: 0; cursor: pointer; background: rgba(255,255,255,.28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; }
   .hh-ttl { position: absolute; left: 20px; right: 20px; bottom: 16px; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; }
   .hh-ttl h1 { margin: 0; font-size: 24px; font-weight: 400; color: #14524A; font-family: 'Gugi', 'Noto Sans KR', sans-serif; letter-spacing: .01em; }
@@ -579,6 +583,12 @@ const state = {
   antiPaste: { pasteTries: 0, maxChunk: 0, chunks: 0, deletes: 0, startedAt: 0 }
 };
 
+// 화면 기본 배율 — 넓은 화면(900px 이상) 70%, 태블릿(600~899px) 85%, 휴대폰은 100%(그대로).
+// 휴대폰까지 줄이면 글자가 10px대로 작아져 읽기 어려워서 그대로 둬요. 창 크기를 바꾸면 바로 다시 맞춰요.
+function stuZoom_() { const w = window.innerWidth || 1024; return w >= 900 ? 0.7 : w >= 600 ? 0.85 : 1; }
+function applyStuZoom_() { const v = stuZoom_(); document.documentElement.style.zoom = v === 1 ? '' : String(v); document.documentElement.style.setProperty('--uiz', String(v)); }
+applyStuZoom_();
+window.addEventListener('resize', applyStuZoom_);
 const LOGIN_KEY = 'hyewon_report_login';   // 한 번 로그인하면 이 기기에서는 다시 묻지 않습니다(학번/학생코드만 저장).
 
 function qs(name) { return new URLSearchParams(location.search).get(name) || ''; }
