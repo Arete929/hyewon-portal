@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v79.8</title>
+<title>혜원포털 v79.9</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <meta name="description" content="혜원포털 · 과제를 확인하고 제출해요">
 <meta property="og:type" content="website">
@@ -1112,8 +1112,9 @@ async function saveAvatar_(img, msg) {
 }
 
 function reviewLabel_(entry) {
-  if (!entry.submitted) return '미제출';
-  if (entry.reviewStatus === '반려') return '반려 · 다시 제출해 주세요';
+  const closed = entry.status === 'closed';
+  if (!entry.submitted) return closed ? '미제출 · 마감됨' : '미제출';
+  if (entry.reviewStatus === '반려') return closed ? '반려 · 마감됨' : '반려 · 다시 제출해 주세요';
   return entry.reviewStatus === '검토완료' ? '검토 완료' : '검토 중';
 }
 function reviewClass_(entry) {
@@ -2364,6 +2365,7 @@ function renderSubmissionStatus(tab, entry) {
   const done = reviewClass_(entry) === 'done';
   const rejected = reviewClass_(entry) === 'rejected';
   const over = deadlineBlocked_(tab);
+  const closed = effStatus_(tab) === 'closed' || entry.status === 'closed';   // 선생님이 마감한 과제 — 다시 제출 안 돼요
   const locked = entry.canResubmit === false;   // 선생님이 «고른 학생만» 다시 받게 해 둔 과제
   const canWithdraw = !done && !over && effStatus_(tab) === 'open' && !isPeek_() && (entry.canWithdraw !== false);
   render(
@@ -2380,13 +2382,15 @@ function renderSubmissionStatus(tab, entry) {
       (entry.late && entry.late.days ? '<div class="msg warn" style="margin-bottom:12px;">⏰ 기한보다 늦게 냈어요 · <b>' + entry.late.days + '일 초과</b></div>' : '') +
       (done && entry.score ? '<div class="detail-card score-card"><div class="sec-head">🏅 점수</div><div class="score-big">' + escapeHtml(entry.score) +
           (/^\d+(\.\d+)?$/.test(entry.score) ? '<small>' + (entry.scoreMax ? ' / ' + entry.scoreMax + '점' : '점') + '</small>' : '') + '</div></div>' : '') +
-      (rejected ? '<div class="msg error" style="margin-bottom:12px;">' + (locked ? '선생님이 반려했어요. 아래 피드백을 확인해 주세요.' : '선생님이 반려했어요. 아래 피드백을 보고 고쳐서 다시 제출해 주세요.') + '</div>' : '') +
+      (rejected ? '<div class="msg error" style="margin-bottom:12px;">' + (closed ? '선생님이 반려했어요. 과제가 마감돼서 지금은 다시 낼 수 없어요. 아래 피드백을 확인해 주세요.' : locked ? '선생님이 반려했어요. 아래 피드백을 확인해 주세요.' : '선생님이 반려했어요. 아래 피드백을 보고 고쳐서 다시 제출해 주세요.') + '</div>' : '') +
       (hasFeedback
         ? '<div class="detail-card"><div class="sec-head">' + ic_('chat', 17, 'var(--text2)') + '선생님 피드백</div>' +
             '<div class="feedback-box"><p>' + linkifyHtml_(entry.feedback) + '</p>' + linkCardsHtml_(entry.feedback) + '</div></div>'
         : '') +
       (done
         ? '<div class="msg" style="margin-bottom:12px;background:var(--hyewon-mint);color:var(--hyewon-emerald);">✅ 선생님 검토가 끝나서 회수·다시 제출은 잠겼어요.</div>'
+        : closed
+        ? '<div class="msg" style="margin-bottom:12px;background:var(--surface-2, #F3F6F4);color:var(--text2);">⏹ 마감된 과제라 다시 제출할 수 없어요. 고칠 점이 있으면 «💬 선생님께 문의» 단추로 알려 주세요.</div>'
         : over
         ? '<div class="msg error" style="margin-bottom:12px;">제출 기한이 지나 수정 제출은 할 수 없어요.</div>'
         : locked
