@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v79.5</title>
+<title>혜원포털 v79.6</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -2731,6 +2731,9 @@ async function renderDetail(tabName, fresh) {
           '<button type="button" class="ms-l" data-oam="code">🔑 학생코드</button>' +
           '<button type="button" class="ms-tg" role="switch" aria-label="제출 방식: 켜면 QR코드" aria-checked="' + (openAcc ? 'true' : 'false') + '" data-oam="flip"><i></i></button>' +
           '<button type="button" class="ms-l" data-oam="qr">📱 QR코드</button></div>' +
+        (status === 'open' ? '<button type="button" class="pillbtn" id="quickStatus" data-to="closed" style="background:#5F6F6B;border-color:#5F6F6B;color:#fff;">⏹ 지금 마감</button>'
+          : status === 'closed' ? '<button type="button" class="pillbtn" id="quickStatus" data-to="open" style="background:#087A55;border-color:#087A55;color:#fff;">▶ 다시 열기 <small style="opacity:.8">마감됨</small></button>'
+          : '<button type="button" class="pillbtn" id="quickStatus" data-to="open" style="background:#087A55;border-color:#087A55;color:#fff;">▶ 진행중으로 공개 <small style="opacity:.8">대기</small></button>') +
         '<button type="button" class="pillbtn" id="previewBtn" style="background:#4B3BB5;border-color:#4B3BB5;color:#fff;">👀 학생 화면 미리보기 ↗</button>' +
         '<button type="button" class="pillbtn" id="exportBtn" style="background:#B45309;border-color:#B45309;color:#fff;">📁 폴더로 모으기</button>' +
       (tab.meta && tab.meta.shortCode ? '<button type="button" class="pillbtn" id="qrHeadBtn" style="background:#0F766E;border-color:#0F766E;color:#fff;">📱 QR 크게</button>' : '') +
@@ -2894,6 +2897,13 @@ async function renderDetail(tabName, fresh) {
   };
   paintSaveStamp_();
   document.getElementById('iconPick').onclick = function () { toggleIconPanel_(tabName, tab); };
+  const qs2 = document.getElementById('quickStatus');
+  if (qs2) qs2.onclick = function () {
+    const to = qs2.getAttribute('data-to');
+    if (to === 'closed' && !confirm('«' + tabName + '» 과제를 지금 마감할까요?\n학생은 더 낼 수 없고, 낸 것과 결과는 그대로 볼 수 있어요. 언제든 «다시 열기»로 되돌릴 수 있어요.')) return;
+    if (to === 'open' && !confirm('«' + tabName + '» 과제를 진행중으로 열까요? 학생이 다시 보고 낼 수 있어요.')) return;
+    qs2.disabled = true; doSetStatus(tabName, to);
+  };
   document.querySelectorAll('[data-status]').forEach(function (b) {
     if (b.getAttribute('data-status') === status) b.classList.add('on');
     b.onclick = function () { if (b.getAttribute('data-status') !== status) doSetStatus(tabName, b.getAttribute('data-status')); };
