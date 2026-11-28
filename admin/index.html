@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v79.4</title>
+<title>혜원포털 v79.5</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -33,6 +33,7 @@
   .side .brandbox img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.35); flex: none; background: #fff; }
   .side .brandbox .gugi { display: block; color: #fff; font-size: 22px; line-height: 1.1; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
   .gugi { font-family: 'Gugi', sans-serif; font-weight: 400; letter-spacing: .01em; }
+  .gugi.hwb { font-family: 'BithumbGothicOriginal', 'Noto Sans KR', sans-serif; font-weight: 700; font-style: italic; letter-spacing: -0.01em; }   /* 머리의 «혜원포털» 글자 = 빗썸고딕 오리지널 */
   .side .brandbox small { display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 700; color: #0F3B34; background: #FFD84A; border-radius: 999px; padding: 1px 9px; }
   .side button.nav { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; border: none; color: #CFE3DC; font-family: inherit; font-size: 15px; font-weight: 700; padding: 7px 10px; border-radius: 14px; cursor: pointer; margin-bottom: 4px; position: relative; }
   .side button.nav .ic { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; flex: none; }
@@ -1123,7 +1124,7 @@ function render(inner) {
   document.getElementById('app').innerHTML =
     '<div class="shell"><aside class="side">' +
       '<div class="photo" aria-hidden="true"></div>' +
-      '<div class="brandbox"><div><span class="gugi">혜원포털</span><small>관리자</small>' + sigHtml_() + '<em class="tline">' + tlineHtml_() + '</em></div></div>' +
+      '<div class="brandbox"><div><span class="gugi hwb">혜원포털</span><small>관리자</small>' + sigHtml_() + '<em class="tline">' + tlineHtml_() + '</em></div></div>' +
       nav +
       '<div class="zrow"><span>🔠 글자 크기</span>' + zoomCtlHtml_() + '</div>' +
       '<div class="spacer"></div>' +
@@ -1135,7 +1136,7 @@ function render(inner) {
       '<button class="sub" id="navLogout"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><path d="M21 12H9"/></svg>로그아웃</button>' +
       '<div class="verbox" id="verBox"></div>' +
     '</aside><main class="main">' +
-      '<div class="mhero"><div><span class="gugi">혜원포털</span><small>관리자</small>' + sigHtml_() + '<em class="tline">' + tlineHtml_() + '</em></div>' + zoomCtlHtml_() + '</div>' +
+      '<div class="mhero"><div><span class="gugi hwb">혜원포털</span><small>관리자</small>' + sigHtml_() + '<em class="tline">' + tlineHtml_() + '</em></div>' + zoomCtlHtml_() + '</div>' +
       inner + '<div class="verfoot" id="verFoot"></div></main></div>' + bottomNavHtml_();
   document.querySelectorAll('[data-nav]').forEach(function (b) {
     b.onclick = function () {
