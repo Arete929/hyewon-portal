@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v79.2 관리자</title>
+<title>혜원포털 v79.3</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -99,6 +99,8 @@
   .zctl button small { font-size: 12px; font-weight: 900; }
   .zctl button:hover { background: rgba(255,255,255,.08); color: #fff; } .zctl button:disabled { opacity: .3; cursor: default; background: none; }
   .zctl .zv { flex: 1.2; font-size: 12.5px; color: #FFD84A; border-left: 1px solid rgba(255,255,255,.1); border-right: 1px solid rgba(255,255,255,.1); align-items: center; }
+  .zrow { margin: 10px 2px 0; padding: 10px 8px 4px; border-top: 1px solid rgba(255,255,255,.08); }
+  .zrow > span { display: block; font-size: 12px; font-weight: 800; color: #9DBDB2; margin: 0 4px 2px; }
   .mhero .zctl small { display: inline; background: none; color: inherit; padding: 0; margin: 0; border-radius: 0; font-size: 12px; }
   .mhero .zctl { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: 12px; margin: 0; width: 132px; background: rgba(15,59,52,.55); backdrop-filter: blur(4px); }
   .uiz-pick button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 88px; padding: 10px 14px; border-radius: 14px; border: 1.5px solid #DCE6E0; background: #fff; font: inherit; font-weight: 800; color: #3B4A46; cursor: pointer; }
@@ -1115,11 +1117,11 @@ function render(inner) {
       '<div class="photo" aria-hidden="true"></div>' +
       '<div class="brandbox"><div><span class="gugi">혜원포털</span><small>관리자</small>' + sigHtml_() + '<em class="tline">' + tlineHtml_() + '</em></div></div>' +
       nav +
+      '<div class="zrow"><span>🔠 글자 크기</span>' + zoomCtlHtml_() + '</div>' +
       '<div class="spacer"></div>' +
       '<button class="sub installBtn" type="button" style="display:none;color:#FFD84A;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 21h14"/></svg>앱으로 설치</button>' +
       '<a class="sub" id="navStudentView" href="../report/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>학생 화면 보기</a>' +
       '<button class="sub" id="navLogout"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><path d="M21 12H9"/></svg>로그아웃</button>' +
-      zoomCtlHtml_() +
       '<div class="verbox" id="verBox"></div>' +
     '</aside><main class="main">' +
       '<div class="mhero"><div><span class="gugi">혜원포털</span><small>관리자</small>' + sigHtml_() + '<em class="tline">' + tlineHtml_() + '</em></div>' + zoomCtlHtml_() + '</div>' +
