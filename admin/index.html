@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v79.6</title>
+<title>혜원포털 v79.7</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -1409,9 +1409,9 @@ function taskMetaHtml_() {
 // ---------- 부팅 ----------
 
 // 🔠 관리자 화면 글자 크기 — 단추에 보이는 %는 «기준 크기» 대비예요.
-// 기준(100%) = 넓은 화면은 실제 70%, 휴대폰(900px 미만)은 실제 100%. 70%~150%를 5%씩. 이 기기에만 저장.
-const UIZ_KEY = 'hyewon_admin_uiz2';
-function uiBase_() { return window.innerWidth >= 900 ? 0.7 : 1; }
+// 기준(100%) = 넓은 화면(900px 이상) 실제 60%, 좁은 PC 창(761~899px) 75%, 휴대폰 100%. 70%~150%를 5%씩. 이 기기에만 저장.
+const UIZ_KEY = 'hyewon_admin_uiz3';   // 기준이 바뀌어서 새 이름(예전에 고른 값은 쓰지 않고 100%에서 시작)
+function uiBase_() { const w = window.innerWidth; return w >= 900 ? 0.6 : w >= 761 ? 0.75 : 1; }
 function uiRel_() {
   let v = NaN; try { v = parseFloat(localStorage.getItem(UIZ_KEY)); } catch (e) {}
   return (v >= 0.7 && v <= 1.5) ? v : 1;
