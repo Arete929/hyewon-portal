@@ -102,6 +102,9 @@
   .login-photo:after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(to bottom, rgba(255,252,246,0) 0%, rgba(255,252,246,.85) 70%, var(--bg) 100%); }
   .login-card { padding-top: 26px; box-shadow: 0 10px 30px rgba(24,58,53,.12); border-color: rgba(229,234,231,.8); background: rgba(255,255,255,.97); }
   @media (min-width: 640px) { .login-photo { height: 340px; } }
+  /* 세로 화면: 세로 체육관 그림을 더 크게(위쪽 절반쯤) · 가로 화면: 가로 그림 */
+  @media (orientation: portrait) { .login-photo { height: 54vh; max-height: 640px; min-height: 270px; } .login-photo img { object-position: 30% 42%; } }
+  @media (orientation: landscape) and (min-width: 900px) { .login-photo { height: 46vh; min-height: 340px; } .login-photo img { object-position: 50% 40%; } }
   input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47,111,237,0.12); }
   .hint { font-size: 12px; color: var(--text3); }
   .btn { display: block; width: 100%; text-align: center; text-decoration: none; background: var(--hyewon-coral); color: #fff; font-size: 16px; font-weight: 600; padding: 14px; border-radius: 10px; border: none; cursor: pointer; font-family: inherit; }
@@ -872,8 +875,10 @@ function renderGlobalLogin(errorMsg) {
   render(
     '<div class="login-page">' +
       '<div class="login-photo" aria-hidden="true"><picture>' +
-        '<source srcset="../assets/login-bg.webp" type="image/webp">' +
-        '<img src="../assets/login-bg.jpg" alt="" decoding="async"></picture></div>' +
+        '<source media="(orientation: portrait)" srcset="../assets/gym-port.webp" type="image/webp">' +
+        '<source media="(orientation: portrait)" srcset="../assets/gym-port.jpg">' +
+        '<source srcset="../assets/gym-land.webp" type="image/webp">' +
+        '<img src="../assets/gym-land.jpg" alt="" decoding="async"></picture></div>' +
       '<div style="flex-grow:1;display:flex;flex-direction:column;padding:0 22px 0;position:relative;z-index:1;margin-top:-64px;">' +
         '<div class="card login-card">' +
           '<h1 class="gugi" style="margin:0;font-size:28px;line-height:1.2;color:#0B6E76;text-align:center;">혜원포털</h1>' +
@@ -1021,7 +1026,7 @@ function themeIcon_() {
 }
 // 홈(오늘의 과제) 머리 — 응원 그림 위에 로고·테마 버튼·알림·로그아웃, 아래에 제목
 function homeHeroHtml_() {
-  return peekBarHtml_() + '<div class="home-hero"><picture><source srcset="../assets/login-bg.webp" type="image/webp"><img class="bg" src="../assets/login-bg.jpg" alt="" decoding="async"></picture>' +
+  return peekBarHtml_() + '<div class="home-hero"><picture><source srcset="../assets/gym-land.webp" type="image/webp"><img class="bg" src="../assets/gym-land.jpg" alt="" decoding="async"></picture>' +
     '<div class="hh-top"><img class="logo" src="../assets/logo.png" alt=""><span class="gugi">혜원포털</span>' + whoChipHtml_() +
       '<button class="ib" id="themeBtn2" type="button" aria-label="밝게/어둡게 바꾸기">' + themeIcon_() + '</button>' +
       '<button class="ib' + (state.myAvatar ? ' av' : '') + '" id="profileBtn2" type="button" aria-label="내 정보">' + (state.myAvatar ? '<img src="' + escapeHtml(state.myAvatar) + '" alt="">' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path></svg>') + '</button>' +
@@ -1828,7 +1833,7 @@ function renderToday() {
 
 
 // ---------- 과목별 머리 이미지 ----------
-// assets/hero/<과목>.webp (또는 .jpg)가 있으면 그 이미지를, 없으면 기본(login-bg)을 써요. 과목은 «설정 → 교사 정보».
+// assets/hero/<과목>.webp (또는 .jpg)가 있으면 그 이미지를, 없으면 기본(체육관 gym-land·gym-port)을 써요. 과목은 «설정 → 교사 정보».
 const HERO_SUBJECTS = ['체육', '국어', '영어', '수학', '과학', '사회', '역사', '도덕', '음악', '미술', '기술', '가정', '정보', '한문', '진로', '보건', '독서', '상담', '특수'];
 const HERO_KEY = 'hyewon_hero_v3';
 function heroBase_() { return new URL('../assets/', location.href).href; }
@@ -1845,14 +1850,14 @@ function heroFind_(subject) {
     return u;
   });
 }
-// 화면을 그린 뒤 머리 사진(login-bg)을 과목 이미지로 바꿔요
+// 화면을 그린 뒤 머리 사진(기본: 체육관 gym-land / 세로 화면 로그인은 gym-port)을 과목 이미지로 바꿔요
 state.heroUrl = null;
 function heroSwap_() {
   const subj = state.config && state.config.teacher && state.config.teacher.subject;
   const put = function (u) {
     if (!u) return;
-    document.querySelectorAll('picture source[srcset*="login-bg"]').forEach(function (x) { x.srcset = u; });
-    document.querySelectorAll('img[src*="login-bg"]').forEach(function (x) { x.src = u; });
+    document.querySelectorAll('picture source[srcset*="gym-"]').forEach(function (x) { x.srcset = u; });
+    document.querySelectorAll('img[src*="gym-"]').forEach(function (x) { x.src = u; });
   };
   if (state.heroUrl !== null) return put(state.heroUrl);
   heroFind_(subj).then(function (u) { state.heroUrl = u || ''; put(state.heroUrl); });
@@ -2811,7 +2816,7 @@ function renderForm(tab, notice) {
   render(
     peekBarHtml_() +
     // 과제 링크·QR 로 들어온 화면 — 홈과 같은 응원 그림 머리, 그 위에 과제 이름
-    '<div class="home-hero" style="height:190px;"><picture><source srcset="../assets/login-bg.webp" type="image/webp"><img class="bg" src="../assets/login-bg.jpg" alt="" decoding="async"></picture>' +
+    '<div class="home-hero" style="height:190px;"><picture><source srcset="../assets/gym-land.webp" type="image/webp"><img class="bg" src="../assets/gym-land.jpg" alt="" decoding="async"></picture>' +
       '<div class="hh-top"><img class="logo" src="../assets/logo.png" alt=""><span class="gugi">혜원포털</span>' + whoChipHtml_() +
         '<span class="pill ' + status + '" style="position:relative;z-index:2;">' + statusLabel(status) + '</span>' +
         '<button class="ib" id="themeBtn2" type="button" aria-label="밝게/어둡게 바꾸기">' + themeIcon_() + '</button></div>' +

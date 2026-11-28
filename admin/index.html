@@ -26,7 +26,7 @@
   #app { min-height: calc(100vh / var(--uiz, 1)); }
   .shell { display: flex; min-height: calc(100vh / var(--uiz, 1)); }
   .side { width: 232px; flex-shrink: 0; background: linear-gradient(180deg, #0F3B34 0%, #0B2C27 100%); color: #CFE3DC; padding: 0 14px 18px; display: flex; flex-direction: column; position: sticky; top: 0; height: calc(100vh / var(--uiz, 1)); overflow-y: auto; }
-  .side .photo { position: relative; height: 170px; margin: 0 -14px; flex: none; background: var(--hero, url(../assets/login-bg.webp)) 34% 22% / cover; }
+  .side .photo { position: relative; height: 170px; margin: 0 -14px; flex: none; background: var(--hero, url(../assets/gym-land.webp)) 34% 22% / cover; }
   .side .photo:after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,59,52,0) 30%, rgba(15,59,52,.75) 72%, #0F3B34 100%); }
   .side .brandbox { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; margin: -44px 4px 18px; }
   .side .brandbox img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.35); flex: none; background: #fff; }
@@ -609,6 +609,10 @@
     .sheet button, .sheet a { display: block; width: 100%; text-align: left; background: none; border: 0; font-family: inherit; font-size: 15px; font-weight: 600; color: var(--text); padding: 14px 16px; border-radius: 14px; text-decoration: none; cursor: pointer; }
     .sheet button:active, .sheet a:active { background: var(--bg); }
   }
+  /* 관리자 로그인 배경: 세로 화면은 세로 체육관 그림, 가로 화면은 가로 그림 */
+  .lg-bg { position: fixed; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(15,59,52,.15) 0%, rgba(15,59,52,.55) 100%), url(../assets/gym-land.webp) 50% 40% / cover no-repeat, #0F3B34; }
+  @media (orientation: portrait) { .lg-bg { background: linear-gradient(180deg, rgba(15,59,52,.1) 0%, rgba(15,59,52,.6) 100%), url(../assets/gym-port.webp) 30% 40% / cover no-repeat, #0F3B34; } }
+  .lg-pad { position: relative; z-index: 1; min-height: 100vh; align-items: center; } .lg-pad .card { width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
   .center-pad { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; padding: 0 20px; }
   h1 { font-size: 22px; font-weight: 700; margin: 0 0 4px; }
   h2 { font-size: 17px; font-weight: 700; margin: 0 0 12px; }
@@ -938,7 +942,7 @@
   .mhero { display: none; }
   @media (max-width: 760px) {
     .mhero { display: flex; align-items: flex-end; gap: 12px; position: relative; height: 150px; padding: 0 18px 16px; margin-bottom: 4px;
-      background: linear-gradient(180deg, rgba(15,59,52,0) 35%, rgba(15,59,52,.85) 100%), var(--hero, url(../assets/login-bg.webp)) 34% 22% / cover; border-radius: 0 0 26px 26px; }
+      background: linear-gradient(180deg, rgba(15,59,52,0) 35%, rgba(15,59,52,.85) 100%), var(--hero, url(../assets/gym-land.webp)) 34% 22% / cover; border-radius: 0 0 26px 26px; }
     .mhero .mh-logo { width: 58px; height: 58px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,.35); background: #fff; flex: none; }
     .mhero .gugi { display: block; color: #fff; font-size: 26px; line-height: 1.1; text-shadow: 0 2px 8px rgba(0,0,0,.45); }
     .mhero small { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 800; color: #0F3B34; background: #FFD84A; border-radius: 999px; padding: 2px 10px; }
@@ -1421,7 +1425,7 @@ function openStart_() {
 
 function renderLogin(errorMsg) {
   render(
-    '<div class="center-pad"><div class="card">' +
+    '<div class="lg-bg" aria-hidden="true"></div><div class="center-pad lg-pad"><div class="card">' +
       '<h1 class="serif">관리자 로그인</h1>' +
       (errorMsg ? '<div class="msg error">' + escapeHtml(errorMsg) + '</div>' : '') +
       '<div class="field"><label for="pw">비밀번호</label><input id="pw" type="password"></div>' +
@@ -3580,7 +3584,7 @@ function miniRing_(pct, color, label) {
 }
 
 // ---------- 과목별 머리 이미지 ----------
-// assets/hero/<과목>.webp (또는 .jpg)가 있으면 그 이미지를, 없으면 기본(login-bg)을 써요. 과목은 «설정 → 교사 정보».
+// assets/hero/<과목>.webp (또는 .jpg)가 있으면 그 이미지를, 없으면 기본(체육관 gym-land)을 써요. 과목은 «설정 → 교사 정보».
 const HERO_SUBJECTS = ['체육', '국어', '영어', '수학', '과학', '사회', '역사', '도덕', '음악', '미술', '기술', '가정', '정보', '한문', '진로', '보건', '독서', '상담', '특수'];
 const HERO_KEY = 'hyewon_hero_v3';
 function heroBase_() { return new URL('../assets/', location.href).href; }
@@ -6208,7 +6212,7 @@ async function renderSettings(notice) {
   const showHero = function (subj) {
     const box = document.getElementById('tpHero'), m = document.getElementById('tpHeroMsg'); if (!box) return;
     heroFind_(subj).then(function (u) {
-      box.style.backgroundImage = 'url("' + (u || heroBase_() + 'login-bg.webp') + '")';
+      box.style.backgroundImage = 'url("' + (u || heroBase_() + 'gym-land.webp') + '")';
       m.innerHTML = !subj ? '과목을 고르면 그 과목 머리 이미지가 보여요.' : u ? '«' + escapeHtml(subj) + '» 이미지를 써요. 저장하면 관리자·학생 화면 머리가 바뀌어요.'
         : '«' + escapeHtml(subj) + '» 이미지가 아직 없어서 기본 이미지를 써요. <b>assets/hero/' + escapeHtml(subj) + '.webp</b> (1600×900)를 올리면 바로 바뀌어요.';
     });
