@@ -2,7 +2,7 @@
   "tools": {
     "report": {
       "label": "2026 체육 과제제출",
-      "exec": "https://script.google.com/macros/s/AKfycbxh2_sgkbdG0oVfao6l1Y3ten7ZGEt1Ejskq5zcaJKLKblBq3_jSTzBmmXjt1cLYsEPuA/exec",
+      "exec": "https://script.google.com/macros/s/AKfycbzbciLReQiVWZ-cyuVR1pHgB2MSQ2P9Pi-7_MaAL35eYG1z3RvbQYlqS-2mrp-50XPw0g/exec",
       "gradePrefixes": { "2": "2학년", "3": "3학년" }
     },
     "captain": {
