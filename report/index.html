@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v84.1</title>
+<title>혜원포털 v84.2</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <meta name="description" content="혜원포털 · 과제를 확인하고 제출해요">
 <meta property="og:type" content="website">
@@ -1872,11 +1872,13 @@ async function renderScoreSheet_(id) {
       const ta = document.getElementById('stcCmt'), t = ta.value.trim();
       if (!t) { ta.focus(); return; }
       if (s.master) { alert('마스터코드로는 둘러볼 수만 있어요.'); return; }
-      send.disabled = true; send.textContent = '보내는 중…';
+      // 바로 «보냈어요»로 보여 주고, 서버 저장·선생님 알림은 뒤에서 마저 해요(실패하면 되돌리고 알려 줘요).
+      const prev = { text: s.cmt.text, reply: s.cmt.reply };
+      s.cmt.text = t; s.cmt.reply = ''; s.cmt.pending = true; state.stcEditCmt = false; paint();
       let r; try { r = await api('saveScoreComment', { studentId: state.login.studentId, code: state.login.code, id: s.id, text: t }); } catch (e) { r = null; }
-      send.disabled = false; send.textContent = '선생님께 보내기';
-      if (!r || !r.success) { alert((r && r.message) || '보내지 못했어요. 잠시 후 다시 해 주세요.'); return; }
-      s.cmt.text = r.text; s.cmt.reply = ''; state.stcEditCmt = false; paint();
+      s.cmt.pending = false;
+      if (!r || !r.success) { s.cmt.text = prev.text; s.cmt.reply = prev.reply; state.stcEditCmt = true; if (document.getElementById('scoreBody')) paint(); const ta2 = document.getElementById('stcCmt'); if (ta2) ta2.value = t; alert((r && r.message) || '보내지 못했어요. 잠시 후 다시 «선생님께 보내기»를 눌러 주세요.'); return; }
+      s.cmt.text = r.text; if (document.getElementById('scoreBody')) paint();
     };
     const ed = document.getElementById('stcEdit'); if (ed) ed.onclick = function () { state.stcEditCmt = true; paint(); const ta = document.getElementById('stcCmt'); if (ta) ta.focus(); };
   };
@@ -1943,7 +1945,7 @@ function stcHtml_(s, open, opt) {
     const editing = !opt.preview && (!s.cmt.text || opt.editCmt);
     h += '<div class="stc-blk"><div class="stc-bh static"><span>' + stcIcon_('svg:msg') + '한 줄 코멘트</span></div><div class="stc-bb">' +
       (editing ? '<textarea id="stcCmt" maxlength="300" rows="2" placeholder="점수에 궁금한 점이 있으면 선생님께 남겨 주세요">' + escapeHtml(s.cmt.text || '') + '</textarea><button type="button" class="btn" id="stcSend" style="margin-top:6px;">선생님께 보내기</button>' :
-        s.cmt.text ? '<div class="stc-mine"><small>내가 쓴 글</small>' + escapeHtml(s.cmt.text) + '</div>' + (s.cmt.reply ? '' : '<p class="hint" style="margin:6px 0 0;">선생님이 답을 달면 알림이 와요.</p>') + (opt.preview ? '' : '<button type="button" class="stc-link" id="stcEdit">고쳐 쓰기</button>') :
+        s.cmt.text ? '<div class="stc-mine"><small>내가 쓴 글</small>' + escapeHtml(s.cmt.text) + '</div>' + (s.cmt.reply ? '' : '<p class="hint" style="margin:6px 0 0;">' + (s.cmt.pending ? '✓ 보냈어요 · 저장하는 중…' : '✓ 선생님께 보냈어요. 답을 달면 알림이 와요.') + '</p>') + (opt.preview ? '' : '<button type="button" class="stc-link" id="stcEdit">고쳐 쓰기</button>') :
         '<p class="hint" style="margin:0;">점수에 궁금한 점이 있으면 선생님께 남겨 주세요.</p>') +
       (s.cmt.reply ? '<div class="stc-reply"><b>선생님 답변</b>' + escapeHtml(s.cmt.reply) + '</div>' : '') + '</div></div>';
   }
