@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v84.3</title>
+<title>혜원포털 v84.4</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -403,8 +403,14 @@
   .sc-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
   @media (max-width: 900px) { .sc-two { grid-template-columns: minmax(0, 1fr); } }
   .sc-msg textarea { min-height: 0; height: 58px; }
-  .sc-msg.focus { border-color: #F2B705; box-shadow: 0 0 0 3px rgba(242,183,5,.25); }
-  .sc-msg { border: 1px solid #E3EBE6; border-radius: 10px; padding: 10px; margin-top: 8px; display: grid; gap: 6px; } .sc-msg .h { display: flex; gap: 8px; align-items: center; font-size: 13px; } .sc-msg q { quotes: none; font-size: 13.5px; }
+  .sc-msg.sc-hl { border-color: #F2B705; box-shadow: 0 0 0 3px rgba(242,183,5,.25); }
+  .sc-stu { background: #F6F8F7; border-left: 4px solid #9AA8A4; border-radius: 8px; padding: 9px 12px; display: grid; gap: 4px; }
+  .sc-stu .h { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .sc-stu .who { font-weight: 800; font-size: 13.5px; color: #14231F; }
+  .sc-stu .t { font-size: 14px; color: #14231F; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .sc-rep { background: #EEF8FB; border-left: 4px solid #0E7490; border-radius: 8px; padding: 9px 12px; display: grid; gap: 6px; margin-left: 18px; }
+  .sc-rep .lab { font-size: 12.5px; font-weight: 800; color: #0E7490; } .sc-rep .lab small { font-weight: 500; color: #6B8F99; margin-left: 4px; }
+  .sc-rep textarea { background: #fff; } .sc-rep .vbtns { justify-content: flex-end; margin: 0; }
+  .sc-msg { border: 1px solid #E3EBE6; border-radius: 12px; padding: 10px; margin-top: 10px; display: grid; gap: 8px; background: #fff; color: #14231F; }
   .sv-phone { width: 290px; max-width: 100%; margin: 0 auto; border-radius: 34px; background: #14231F; padding: 9px; box-shadow: 0 18px 40px rgba(20,35,31,.22); }
   .sv-scr { border-radius: 26px; overflow: hidden; background: #F3F7F5; height: 560px; display: flex; flex-direction: column; }
   .sv-top { background: #0F3B34; color: #fff; padding: 14px 14px 12px; }
@@ -4773,14 +4779,15 @@ async function scStatus_(body, v) {
     '<div class="sc-two"><div class="card" style="max-width:none;"><div class="vstep" style="margin-bottom:10px;">반별 확인<small>반을 누르면 안 본 학생이 보여요</small></div><div class="sv-part">' + part + '</div>' + miss + '</div>' +
     '<div class="card" style="max-width:none;"><div class="vstep" style="margin-bottom:6px;">💬 학생 한 줄 코멘트<small>' + (r.hasFbCol ? '답은 시트 «교사 피드백» 칸에 저장돼요 · 시트에 직접 써도 돼요' : '시트에 «교사 피드백» 칸이 없어 여기서는 답할 수 없어요') + '</small></div>' +
       (cm.length ? cm.map(function (c) {
-        return '<div class="sc-msg"><div class="h"><b>' + escapeHtml(c.id + ' ' + c.name) + '</b>' + (c.reply ? '<span class="vst o">답함</span>' : '<span class="vst w">답 기다림</span>') + '</div><q>' + escapeHtml(c.text) + '</q>' +
-          (r.hasFbCol ? '<textarea rows="2" data-scrp="' + escapeHtml(c.id) + '" placeholder="답 쓰기">' + escapeHtml(c.reply) + '</textarea><div class="vbtns" style="margin-top:4px;"><button type="button" class="btn-outline btn-sm" data-scrps="' + escapeHtml(c.id) + '">' + (c.reply ? '답 고치기' : '답하기') + '</button></div>' : '') + '</div>';
+        return '<div class="sc-msg" data-scmsg="' + escapeHtml(c.id) + '">' +
+          '<div class="sc-stu"><div class="h"><span class="who">🧑‍🎓 ' + escapeHtml(c.id + ' ' + c.name) + '</span>' + (c.reply ? '<span class="vst o">답함</span>' : '<span class="vst w">답 기다림</span>') + '</div><div class="t">' + escapeHtml(c.text) + '</div></div>' +
+          (r.hasFbCol ? '<div class="sc-rep"><div class="lab">↳ 선생님 답변 <small>학생 화면 «선생님 답변»에 보여요</small></div><textarea rows="2" data-scrp="' + escapeHtml(c.id) + '" placeholder="답을 써 주세요">' + escapeHtml(c.reply) + '</textarea><div class="vbtns"><button type="button" class="btn btn-sm sc-bg" data-scrps="' + escapeHtml(c.id) + '">' + (c.reply ? '답 고치기' : '답하기') + '</button></div></div>' : '') + '</div>';
       }).join('') : '<p class="hint" style="margin:0;">아직 받은 코멘트가 없어요.' + (v.cmt ? '' : ' (설정에서 «학생 한 줄 코멘트 받기»가 꺼져 있어요)') + '</p>') + '</div></div>';
   body.querySelectorAll('[data-sccls]').forEach(function (b) { b.onclick = function () { const c = b.getAttribute('data-sccls'); state.scOpenCls = state.scOpenCls === c ? '' : c; scStatus_(body, v); }; });
   if (state.scFocusSid) {   // 알림을 눌러 들어왔을 때: 그 학생 코멘트로 바로
     const sid = state.scFocusSid; state.scFocusSid = '';
-    const ta = body.querySelector('[data-scrp="' + sid + '"]'), box = ta ? ta.closest('.sc-msg') : null;
-    if (box) { box.classList.add('focus'); setTimeout(function () { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); ta.focus({ preventScroll: true }); }, 80); }
+    const ta = body.querySelector('[data-scrp="' + sid + '"]'), box = body.querySelector('[data-scmsg="' + sid + '"]');
+    if (box) { box.classList.add('sc-hl'); setTimeout(function () { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (ta) ta.focus({ preventScroll: true }); }, 80); }
   }
   const po = document.getElementById('scPushOpen'); if (po) po.onclick = function () { if (confirm('대상 학생 모두에게 «성적이 나왔어요» 알림을 보낼까요?')) scNotify_(v.id, 'open'); };
   const rm = document.getElementById('scRemind'); if (rm) rm.onclick = function () { if (confirm('아직 성적을 안 본 학생에게 알림을 보낼까요?')) scNotify_(v.id, 'remind'); };
