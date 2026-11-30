@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v83.2</title>
+<title>혜원포털 v84.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <meta name="description" content="혜원포털 · 과제를 확인하고 제출해요">
 <meta property="og:type" content="website">
@@ -1831,14 +1831,23 @@ async function renderScoreSheets_() {
 async function loadMyScoreCard_() {
   const box = document.getElementById('scoreCardArea');
   if (!box || !canScoreSheets_() || state.login.open || state.login.preview) return;
-  let r; try { r = await api('getMyScoreSheets', { studentId: state.login.studentId, code: state.login.code }); } catch (e) { r = null; }
-  const b2 = document.getElementById('scoreCardArea'); if (!b2 || !r || !r.success) return;
-  b2.innerHTML = (r.sheets || []).map(function (x) {
+  if (state.myScoreSheets) paintScoreCard_(box, state.myScoreSheets);   // 지난번 결과를 먼저 보여 주고 새로 받아요
+  let r = null;
+  for (let i = 0; i < 3 && !(r && r.success); i++) {   // 홈은 처음에 요청이 몰려서 한 번 실패할 수 있어요 → 잠깐 쉬고 다시
+    if (i) await new Promise(function (ok) { setTimeout(ok, 1200 * i); });
+    try { r = await api('getMyScoreSheets', { studentId: state.login.studentId, code: state.login.code }); } catch (e) { r = null; }
+  }
+  if (!r || !r.success) return;
+  state.myScoreSheets = r.sheets || [];
+  const b2 = document.getElementById('scoreCardArea'); if (b2) paintScoreCard_(b2, state.myScoreSheets);
+}
+function paintScoreCard_(b2, sheets) {
+  b2.innerHTML = (sheets || []).map(function (x) {
     const when = x.closeAt ? isoDay_(x.closeAt) + '까지' : '';
     const pic = x.logo ? '<img src="../assets/icons/' + encodeURIComponent(x.logo) + '.webp" alt="">' : '<span class="ph">' + stcIcon_('svg:chart') + '</span>';
     return '<button type="button" class="stc-home' + (x.seen ? ' seen' : '') + '" data-schome="' + escapeHtml(x.id) + '">' + pic + '<b>' + escapeHtml(x.title) + (x.seen ? '' : '<span class="stc-new">NEW</span>') + '</b><small>' + escapeHtml([x.sub, when].filter(Boolean).join(' · ') || '성적을 확인해 보세요') + '</small><span class="go">›</span></button>';
   }).join('');
-  const nh = document.getElementById('noTaskHint'); if (nh && (r.sheets || []).length) nh.hidden = true;
+  const nh = document.getElementById('noTaskHint'); if (nh) nh.hidden = !!(sheets || []).length;
   b2.querySelectorAll('[data-schome]').forEach(function (el) { el.onclick = function () { renderScoreSheet_(el.getAttribute('data-schome')); }; });
 }
 function isoDay_(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})T/.exec(String(iso || '')); return m ? Number(m[2]) + '월 ' + Number(m[3]) + '일' : ''; }
@@ -1899,6 +1908,10 @@ function stcHtml_(s, open, opt) {
     if (!c || !(c.rows || []).length) return '';
     let si = -1; (c.head || []).forEach(function (h, i) { if (/점수/.test(h)) si = i; }); if (si < 0) si = (c.head || []).length > 1 ? (c.head.length - 1) : 0;
     const mv = num(mainV);
+    // 높은 점수가 위로 — 점수 칸이 모두 숫자일 때만 정렬(같은 점수는 원래 순서)
+    const rows = c.rows.map(function (r, i) { return { r: r, i: i, n: num(r[si]) }; });
+    if (rows.every(function (x) { return x.n != null; })) rows.sort(function (a, b) { return b.n - a.n || a.i - b.i; });
+    c = Object.assign({}, c, { rows: rows.map(function (x) { return x.r; }) });
     return '<div class="stc-cg"><div class="stc-cgt">' + stcIcon_('svg:ruler') + ' 급간표' + (c.title ? ' · ' + escapeHtml(c.title) : '') + '</div><div class="stc-tw"><table><tr>' + (c.head || []).map(function (h) { return '<th>' + escapeHtml(h) + '</th>'; }).join('') + '</tr>' +
       c.rows.map(function (r) { const me = mv != null && num(r[si]) === mv; return '<tr' + (me ? ' class="me"' : '') + '>' + r.map(function (x, i) { return '<td>' + escapeHtml(x) + (me && i === r.length - 1 ? ' <span class="mine">◀ 나</span>' : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>' +
       (c.notes ? '<ul>' + c.notes.split('\n').filter(Boolean).map(function (n) { return '<li>' + escapeHtml(n) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
