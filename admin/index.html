@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v89.1</title>
+<title>혜원포털 v89.2</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -4360,7 +4360,8 @@ function scPaintList_() {
   const box = document.getElementById('scList'); if (!box) return;
   box.innerHTML = '<div class="vrounds"><button type="button" class="card vnew sc-new" id="scNew">＋ 새 성적표</button>' + state.scores.slice().reverse().map(function (v) {
     const st = scSt_(v.state), p = v.total ? Math.round(v.viewed / v.total * 100) : 0;
-    return '<div class="card vrd" data-scid="' + escapeHtml(v.id) + '"><span class="sv-ic">📊</span><div class="t"><span class="vst ' + st[1] + '">' + (v.state === 'open' ? '● ' : '') + st[0] + '</span>' +
+    const ic = /^kinball/.test(v.logo || '') ? '<img src="../assets/icons/kinball.webp" alt="" style="width:34px;height:34px;object-fit:contain">' : '📊';
+    return '<div class="card vrd" data-scid="' + escapeHtml(v.id) + '"><span class="sv-ic">' + ic + '</span><div class="t"><span class="vst ' + st[1] + '">' + (v.state === 'open' ? '● ' : '') + st[0] + '</span>' +
       '<b>' + escapeHtml(v.title) + '</b><small>' + escapeHtml(v.targetsLabel || '') + ' · «' + escapeHtml(v.tab || '') + '»' + (v.closeAt ? ' · ' + escapeHtml(vWhen_(v.closeAt)) + '까지' : '') +
       '<br>열어 본 학생 ' + v.viewed + ' / ' + v.total + '명' + (v.total ? ' (' + p + '%)' : '') + '</small></div></div>';
   }).join('') + '</div>' +
