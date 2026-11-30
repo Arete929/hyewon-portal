@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v84.2</title>
+<title>혜원포털 v84.3</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <meta name="description" content="혜원포털 · 과제를 확인하고 제출해요">
 <meta property="og:type" content="website">
@@ -745,7 +745,8 @@ async function apiOnce_(action, data, method) {
   const body = new URLSearchParams();
   body.set('action', action);
   if (data) body.set('data', JSON.stringify(data));
-  const res = await fetch(state.exec, { method: 'POST', body: body });
+  // 앱을 닫아도 끝까지 보내야 하는 짧은 요청(코멘트)은 keepalive — 화면이 사라져도 브라우저가 마저 보내요.
+  const res = await fetch(state.exec, { method: 'POST', body: body, keepalive: action === 'saveScoreComment' && String(body).length < 60000 });
   return res.json();
 }
 
