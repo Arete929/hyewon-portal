@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v84.4</title>
+<title>혜원포털 v89.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <meta name="description" content="혜원포털 · 과제를 확인하고 제출해요">
 <meta property="og:type" content="website">
@@ -626,6 +626,16 @@
   .stc-reply { background: #E3F3EC; border-left: 4px solid #087A55; border-radius: 8px; padding: 8px 11px; margin: 8px 0 0 16px; font-size: 14px; color: #14231F; overflow-wrap: anywhere; }
   .stc-reply b { display: block; font-size: 11.5px; color: #087A55; margin-bottom: 2px; }
   html[data-theme="dark"] .stc-mine { background: rgba(255,255,255,.06); color: var(--text); } html[data-theme="dark"] .stc-reply { background: rgba(53,211,200,.12); color: var(--text); } html[data-theme="dark"] .stc-reply b { color: #35D3C8; }
+  /* 💬 답장 캐릭터 (말풍선) */
+  .rp-cmc { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 6px; align-items: end; margin-top: 4px; }
+  .rp-cmc.nochar { grid-template-columns: minmax(0, 1fr); }
+  .rp-ch { width: 72px; height: 72px; object-fit: contain; }
+  .rp-say { position: relative; background: #E3F3EC; border: 2px solid #087A55; border-radius: 14px; padding: 8px 11px; font-size: 14px; color: #14231F; overflow-wrap: anywhere; line-height: 1.55; }
+  .rp-cmc:not(.nochar) .rp-say::before { content: ""; position: absolute; left: -9px; bottom: 14px; border: 8px solid transparent; border-right-color: #087A55; border-left: 0; }
+  .rp-who { display: block; font-size: 10.5px; color: #087A55; font-weight: 800; margin-top: 4px; text-align: right; }
+  .rp-emo { width: 28px; height: 28px; object-fit: contain; vertical-align: -8px; }
+  html[data-theme="dark"] .rp-say { background: rgba(53,211,200,.12); color: var(--text); border-color: #35D3C8; } html[data-theme="dark"] .rp-who { color: #35D3C8; }
+  .stc-reply.rp { background: transparent; border-left: 0; padding: 0; margin: 10px 0 0 4px; }
 </style>
 </head>
 <body>
@@ -1871,7 +1881,8 @@ async function renderScoreSheet_(id) {
   const s = res.sheet;
   state.stcOpen = state.stcOpen || {};
   const paint = function () {
-    body.innerHTML = back + stcHtml_(s, state.stcOpen, { editCmt: state.stcEditCmt });
+    Object.assign(RP_IMGS, s.stk || {});
+    body.innerHTML = back + stcHtml_(s, state.stcOpen, { editCmt: state.stcEditCmt, who: ((state.config && state.config.teacher && state.config.teacher.name) || '') + ' 선생님' });
     document.getElementById('stcBack').onclick = renderScore_;
     body.querySelectorAll('[data-stco]').forEach(function (b) { b.onclick = function () { const k = b.getAttribute('data-stco'); state.stcOpen[k] = !state.stcOpen[k]; paint(); }; });
     const send = document.getElementById('stcSend');
@@ -1892,6 +1903,20 @@ async function renderScoreSheet_(id) {
   state.stcEditCmt = false;
   paint();
 }
+// ---- 💬 답장 캐릭터 (v89 · 혜원핏 «말하는 캐릭터»와 같은 그림·같은 순서, 추석 3종 제외) ----
+// 답 맨 앞 [[키]] = 말하는 캐릭터 · 글 속 :키: = 작은 이모티콘. 기본 그림은 assets/stk/st-키.webp, 선생님이 추가한 그림은 서버가 보내 줘요(RP_IMGS).
+const RP_BUILTIN = [['verygood', 'Very Good'], ['good', '좋다!'], ['nice', 'Nice'], ['peace', '평화'], ['regret', '아쉬움'], ['frustration', '좌절'], ['sob', '꺼이꺼이'], ['wail', '대성통곡'], ['no', '안돼'],
+  ['workout', '운동하자'], ['watch', '지켜보고 있다'], ['cheer', '힘내!'], ['jhwhite', '진호피스'], ['jhblue', '블루 피스'], ['jhred', '레드 피스'], ['jhpink', '핑크 피스'], ['jhretro', '레트로 피스'],
+  ['finish', '🏁 피니쉬'], ['week4', '🏆 4주 완주'], ['week1', '1주 완주'], ['week2', '2주 완주'], ['week3', '3주 완주']];
+let RP_IMGS = {};
+function rpSrc_(k) { if (RP_IMGS[k]) return RP_IMGS[k]; return RP_BUILTIN.some(function (x) { return x[0] === k; }) ? '../assets/stk/st-' + k + '.webp' : ''; }
+function rpParse_(t) { t = String(t || ''); const m = /^\[\[([\w-]+)\]\]\s*/.exec(t); return { ch: m ? m[1] : '', text: m ? t.slice(m[0].length) : t }; }
+function rpEmo_(t) { return escapeHtml(t).replace(/:([\w-]+):/g, function (m, k) { const s = rpSrc_(k); return s ? '<img class="rp-emo" src="' + s + '" alt="">' : m; }).replace(/\n/g, '<br>'); }
+function rpComic_(reply, who) {
+  const p = rpParse_(reply), src = p.ch ? rpSrc_(p.ch) : '';
+  return '<div class="rp-cmc' + (src ? '' : ' nochar') + '">' + (src ? '<img class="rp-ch" src="' + src + '" alt="">' : '') + '<div class="rp-say">' + rpEmo_(p.text) + (who ? '<span class="rp-who">' + escapeHtml(who) + '</span>' : '') + '</div></div>';
+}
+
 // ---- 성적표 화면 그리기 (학생 화면 · 관리자 미리보기 공통, v83) ----
 // 묶음 설정: tile = «영역별 총점» 칸에 보이기 · block = 아래 세부 칸으로 보이기 · sec = 그 위에 붙는 큰 제목 · icon = 이모지 / img:그림이름 / svg:선아이콘
 const STC_SVG = {
@@ -1954,7 +1979,7 @@ function stcHtml_(s, open, opt) {
       (editing ? '<textarea id="stcCmt" maxlength="300" rows="2" placeholder="점수에 궁금한 점이 있으면 선생님께 남겨 주세요">' + escapeHtml(s.cmt.text || '') + '</textarea><button type="button" class="btn" id="stcSend" style="margin-top:6px;">선생님께 보내기</button>' :
         s.cmt.text ? '<div class="stc-mine"><small>🧑‍🎓 내가 쓴 글</small>' + escapeHtml(s.cmt.text) + '</div>' + (s.cmt.reply ? '' : '<p class="hint" style="margin:6px 0 0;">' + (s.cmt.pending ? '✓ 보냈어요 · 저장하는 중…' : '✓ 선생님께 보냈어요. 답을 달면 알림이 와요.') + '</p>') + (opt.preview ? '' : '<button type="button" class="stc-link" id="stcEdit">고쳐 쓰기</button>') :
         '<p class="hint" style="margin:0;">점수에 궁금한 점이 있으면 선생님께 남겨 주세요.</p>') +
-      (s.cmt.reply ? '<div class="stc-reply"><b>↳ 선생님 답변</b>' + escapeHtml(s.cmt.reply) + '</div>' : '') + '</div></div>';
+      (s.cmt.reply ? '<div class="stc-reply rp"><b>↳ 선생님 답변</b>' + rpComic_(s.cmt.reply, opt.who || '') + '</div>' : '') + '</div></div>';
   }
   return h;
 }

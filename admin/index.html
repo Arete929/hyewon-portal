@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v84.5</title>
+<title>혜원포털 v89.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -346,6 +346,30 @@
   .sc-sec { flex: 1; min-width: 160px; padding: 4px 8px; font: inherit; font-size: 12.5px; border: 1px solid #DCE6E0; border-radius: 6px; }
   .sc-icons .sc-mini { min-width: 30px; height: 28px; display: inline-grid; place-items: center; padding: 0 6px; }
   .sc-icons .sc-mini .stc-ii { width: 20px; height: 20px; }
+  /* 💬 답장 캐릭터 (말풍선) */
+  .rp-cmc { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 6px; align-items: end; margin-top: 4px; }
+  .rp-cmc.nochar { grid-template-columns: minmax(0, 1fr); }
+  .rp-ch { width: 72px; height: 72px; object-fit: contain; }
+  .rp-say { position: relative; background: #E3F3EC; border: 2px solid #087A55; border-radius: 14px; padding: 8px 11px; font-size: 14px; color: #14231F; overflow-wrap: anywhere; line-height: 1.55; }
+  .rp-cmc:not(.nochar) .rp-say::before { content: ""; position: absolute; left: -9px; bottom: 14px; border: 8px solid transparent; border-right-color: #087A55; border-left: 0; }
+  .rp-who { display: block; font-size: 10.5px; color: #087A55; font-weight: 800; margin-top: 4px; text-align: right; }
+  .rp-emo { width: 28px; height: 28px; object-fit: contain; vertical-align: -8px; }
+  html[data-theme="dark"] .rp-say { background: rgba(53,211,200,.12); color: var(--text); border-color: #35D3C8; } html[data-theme="dark"] .rp-who { color: #35D3C8; }
+  .rp-pick, .rp-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; } .rp-pick .hint, .rp-row .hint { font-size: 11.5px; font-weight: 800; margin-right: 2px; }
+  .rp-stk { width: 46px; height: 46px; border: 2px solid transparent; border-radius: 10px; background: #fff; padding: 2px; cursor: pointer; } .rp-stk img { width: 100%; height: 100%; object-fit: contain; }
+  .rp-stk.on { border-color: #0E7490; background: #EEF8FB; }
+  .rp-mini { width: 30px; height: 30px; border: 1px solid #DCE6E0; border-radius: 7px; background: #fff; padding: 1px; cursor: pointer; } .rp-mini img { width: 100%; height: 100%; object-fit: contain; }
+  .rp-pv { max-width: 420px; }
+  .rp-mgr { border: 1.5px solid #A5DDEB; background: #F7FCFD; border-radius: 12px; padding: 12px; margin-top: 8px; }
+  .rp-mgr .vstep { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .rp-mgr .vstep small { margin-left: 6px; }
+  .rp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
+  .rp-mi { background: #fff; border: 1px solid #E3EBE6; border-radius: 10px; padding: 7px; display: grid; gap: 5px; justify-items: center; } .rp-mi.hid { opacity: .6; }
+  .rp-mi img { width: 58px; height: 58px; object-fit: contain; }
+  .rp-mi input { width: 100%; font: inherit; font-size: 12px; text-align: center; border: 1px dashed transparent; border-radius: 6px; padding: 2px 4px; background: transparent; } .rp-mi input:hover, .rp-mi input:focus { border-color: #DCE6E0; background: #F6F9F7; }
+  .rp-mi .acts { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; } .rp-mi .acts button { border: 1px solid #DCE6E0; background: #fff; color: #5F6F6B; border-radius: 6px; font-size: 11px; padding: 2px 6px; cursor: pointer; white-space: nowrap; } .rp-mi .acts .del { color: #C22B2B; }
+  .rp-add { border: 2px dashed #A5DDEB; background: #fff; border-radius: 10px; color: #0E7490; font: inherit; font-weight: 800; font-size: 12.5px; cursor: pointer; min-height: 110px; } .rp-add small { display: block; font-weight: 500; color: #8A9894; font-size: 10.5px; margin-top: 3px; }
+  .rp-phr { display: flex; flex-wrap: wrap; gap: 5px; } .rp-phr .sc-chip { cursor: default; } .rp-phr .sc-x { font-size: 14px; padding: 0 0 0 4px; }
+  .stc-reply.rp { background: transparent; border-left: 0; padding: 0; margin: 10px 0 0 4px; }
   /* 📊 성적 (v81) */
   .btn.sc-bg, .sc-bg { background: #0E7490; color: #fff; }
   .sc-new { color: #0E7490; border-color: #A5DDEB; background: #F4FBFD; }
@@ -3705,7 +3729,7 @@ function portalStatsHtml_(st) {
     '</div>';
 }
 // 웹 화면이 기대하는 서버 버전 — 서버 배포(GitHub Actions)가 실패해 서버가 뒤처지면 현황 맨 위에 알려요
-const WEB_EXPECTS_SERVER = 83;
+const WEB_EXPECTS_SERVER = 89;
 function serverBehindHtml_(v) {
   v = Number(v) || 0;
   if (!v || v >= WEB_EXPECTS_SERVER) return '';
@@ -4716,7 +4740,7 @@ function stcHtml_(s, open, opt) {
       (editing ? '<textarea id="stcCmt" maxlength="300" rows="2" placeholder="점수에 궁금한 점이 있으면 선생님께 남겨 주세요">' + escapeHtml(s.cmt.text || '') + '</textarea><button type="button" class="btn" id="stcSend" style="margin-top:6px;">선생님께 보내기</button>' :
         s.cmt.text ? '<div class="stc-mine"><small>🧑‍🎓 내가 쓴 글</small>' + escapeHtml(s.cmt.text) + '</div>' + (s.cmt.reply ? '' : '<p class="hint" style="margin:6px 0 0;">선생님이 답을 달면 알림이 와요.</p>') + (opt.preview ? '' : '<button type="button" class="stc-link" id="stcEdit">고쳐 쓰기</button>') :
         '<p class="hint" style="margin:0;">점수에 궁금한 점이 있으면 선생님께 남겨 주세요.</p>') +
-      (s.cmt.reply ? '<div class="stc-reply"><b>↳ 선생님 답변</b>' + escapeHtml(s.cmt.reply) + '</div>' : '') + '</div></div>';
+      (s.cmt.reply ? '<div class="stc-reply rp"><b>↳ 선생님 답변</b>' + rpComic_(s.cmt.reply, opt.who || '') + '</div>' : '') + '</div></div>';
   }
   return h;
 }
@@ -4757,13 +4781,142 @@ async function scSave_(v, status) {
   if (status === 'live' && r.sheet.state === 'open' && confirm('대상 학생에게 «성적이 나왔어요» 알림도 보낼까요? (알림을 켠 학생만 받아요)')) scNotify_(r.sheet.id, 'open');
 }
 
+// ---- 💬 답장 캐릭터 (v89 · 혜원핏 «말하는 캐릭터»와 같은 그림·같은 순서, 추석 3종 제외) ----
+// 답 맨 앞 [[키]] = 말하는 캐릭터 · 글 속 :키: = 작은 이모티콘. 기본 그림은 assets/stk/st-키.webp, 선생님이 추가한 그림은 서버가 보내 줘요(RP_IMGS).
+const RP_BUILTIN = [['verygood', 'Very Good'], ['good', '좋다!'], ['nice', 'Nice'], ['peace', '평화'], ['regret', '아쉬움'], ['frustration', '좌절'], ['sob', '꺼이꺼이'], ['wail', '대성통곡'], ['no', '안돼'],
+  ['workout', '운동하자'], ['watch', '지켜보고 있다'], ['cheer', '힘내!'], ['jhwhite', '진호피스'], ['jhblue', '블루 피스'], ['jhred', '레드 피스'], ['jhpink', '핑크 피스'], ['jhretro', '레트로 피스'],
+  ['finish', '🏁 피니쉬'], ['week4', '🏆 4주 완주'], ['week1', '1주 완주'], ['week2', '2주 완주'], ['week3', '3주 완주']];
+let RP_IMGS = {};
+function rpSrc_(k) { if (RP_IMGS[k]) return RP_IMGS[k]; return RP_BUILTIN.some(function (x) { return x[0] === k; }) ? '../assets/stk/st-' + k + '.webp' : ''; }
+function rpParse_(t) { t = String(t || ''); const m = /^\[\[([\w-]+)\]\]\s*/.exec(t); return { ch: m ? m[1] : '', text: m ? t.slice(m[0].length) : t }; }
+function rpEmo_(t) { return escapeHtml(t).replace(/:([\w-]+):/g, function (m, k) { const s = rpSrc_(k); return s ? '<img class="rp-emo" src="' + s + '" alt="">' : m; }).replace(/\n/g, '<br>'); }
+function rpComic_(reply, who) {
+  const p = rpParse_(reply), src = p.ch ? rpSrc_(p.ch) : '';
+  return '<div class="rp-cmc' + (src ? '' : ' nochar') + '">' + (src ? '<img class="rp-ch" src="' + src + '" alt="">' : '') + '<div class="rp-say">' + rpEmo_(p.text) + (who ? '<span class="rp-who">' + escapeHtml(who) + '</span>' : '') + '</div></div>';
+}
+// ---- 💬 답장 캐릭터 고르기 · 관리 (관리자) ----
+const RP_PHRASES0 = ['확인했어요. 점수 맞아요!', '시트를 다시 확인하고 고쳤어요.', '수업 시간에 따로 이야기해요.', '잘하고 있어요. 끝까지 힘내요!'];
+async function rpLoad_(force) {
+  if (state.rpCfg && !force) return state.rpCfg;
+  let r; try { r = await api('getReplyStickers'); } catch (e) { r = null; }
+  state.rpCfg = (r && r.success && r.cfg) || {};
+  Object.assign(RP_IMGS, (r && r.imgs) || {});
+  if (!Array.isArray(state.rpCfg.phrases)) state.rpCfg.phrases = RP_PHRASES0.slice();
+  return state.rpCfg;
+}
+// 지금 고를 수 있는 캐릭터(순서대로) · 보관함(숨김)
+function rpAll_() {
+  const c = state.rpCfg || {}, del = c.deleted || [], names = c.names || {};
+  const base = RP_BUILTIN.map(function (x) { return { k: x[0], n: x[1] }; }).concat((c.custom || []).map(function (x) { return { k: x.k, n: x.n || '내 캐릭터', custom: true, id: x.id }; }));
+  const by = {}; base.forEach(function (x) { by[x.k] = x; });
+  const order = (c.order || []).filter(function (k) { return by[k]; });
+  base.forEach(function (x) { if (order.indexOf(x.k) < 0) order.push(x.k); });
+  return order.filter(function (k) { return del.indexOf(k) < 0; }).map(function (k) { const x = by[k]; return Object.assign({}, x, { n: names[k] || x.n, hidden: (c.hidden || []).indexOf(k) >= 0 }); });
+}
+function rpVis_() { return rpAll_().filter(function (x) { return !x.hidden; }); }
+let rpSaveT = 0;
+function rpSaveSoon_() {
+  clearTimeout(rpSaveT);
+  const st = document.getElementById('rpMgrSt'); if (st) st.textContent = '저장하는 중…';
+  rpSaveT = setTimeout(async function () {
+    const c = state.rpCfg;
+    let r; try { r = await api('saveReplyStickers', { cfg: { order: rpAll_().map(function (x) { return x.k; }), hidden: c.hidden || [], deleted: c.deleted || [], names: c.names || {}, custom: c.custom || [], phrases: c.phrases || [] } }); } catch (e) { r = null; }
+    const s2 = document.getElementById('rpMgrSt');
+    if (!r || !r.success) { if (s2) s2.textContent = '⚠ ' + ((r && r.message) || '저장하지 못했어요.'); return; }
+    if (s2) s2.textContent = '✓ 저장했어요';
+  }, 500);
+}
+function rpTools_(sid, curText) {
+  const p = rpParse_(curText), sel = state.rpSel[sid] != null ? state.rpSel[sid] : p.ch, vis = rpVis_();
+  return '<div class="rp-pick"><span class="hint">말하는 캐릭터</span>' + vis.map(function (x) { return '<button type="button" class="rp-stk' + (sel === x.k ? ' on' : '') + '" data-rpk="' + escapeHtml(sid) + '" data-v="' + escapeHtml(x.k) + '" title="' + escapeHtml(x.n) + '"><img src="' + rpSrc_(x.k) + '" alt="' + escapeHtml(x.n) + '"></button>'; }).join('') +
+      '<button type="button" class="sc-chip' + (sel ? '' : ' on') + '" data-rpk="' + escapeHtml(sid) + '" data-v="">캐릭터 없이</button></div>' +
+    '<textarea rows="2" data-scrp="' + escapeHtml(sid) + '" data-orig="' + escapeHtml(curText || '') + '" placeholder="답을 써 주세요">' + escapeHtml(p.text) + '</textarea>' +
+    '<div class="rp-row"><span class="hint">글 속 이모티콘</span>' + vis.map(function (x) { return '<button type="button" class="rp-mini" data-rpi="' + escapeHtml(sid) + '" data-v="' + escapeHtml(x.k) + '" title="' + escapeHtml(x.n) + ' 넣기"><img src="' + rpSrc_(x.k) + '" alt=""></button>'; }).join('') + '</div>' +
+    '<div class="rp-row"><span class="hint">자주 쓰는 말</span>' + (state.rpCfg.phrases || []).map(function (t, i) { return '<button type="button" class="sc-chip" data-rpq="' + escapeHtml(sid) + '" data-v="' + i + '">' + escapeHtml(t) + '</button>'; }).join('') + '</div>' +
+    '<div class="rp-pv" data-rppv="' + escapeHtml(sid) + '"></div>';
+}
+function rpPaintPv_(body, sid) {
+  const ta = body.querySelector('[data-scrp="' + sid + '"]'), box = body.querySelector('[data-rppv="' + sid + '"]'); if (!ta || !box) return;
+  const sel = state.rpSel[sid] || '', t = ta.value.trim();
+  box.innerHTML = t ? '<div class="hint" style="margin-bottom:2px">학생 화면</div>' + rpComic_((sel ? '[[' + sel + ']] ' : '') + t, (teacherInfo_().name || '') + ' 선생님') : '';
+}
+function rpWire_(body, rerender) {
+  body.querySelectorAll('[data-scrp]').forEach(function (ta) { const sid = ta.getAttribute('data-scrp'); if (state.rpSel[sid] == null) state.rpSel[sid] = rpParse_(ta.getAttribute('data-orig') || '').ch; ta.oninput = function () { rpPaintPv_(body, sid); }; rpPaintPv_(body, sid); });
+  body.querySelectorAll('[data-rpk]').forEach(function (b) { b.onclick = function () { const sid = b.getAttribute('data-rpk'), v = b.getAttribute('data-v'); state.rpSel[sid] = state.rpSel[sid] === v ? '' : v; const ta = body.querySelector('[data-scrp="' + sid + '"]'); state.rpDraft[sid] = ta ? ta.value : ''; rerender(); }; });
+  body.querySelectorAll('[data-rpi]').forEach(function (b) { b.onclick = function () { const sid = b.getAttribute('data-rpi'), ta = body.querySelector('[data-scrp="' + sid + '"]'); if (!ta) return; const p = ta.selectionStart != null ? ta.selectionStart : ta.value.length, ins = ':' + b.getAttribute('data-v') + ':'; ta.value = ta.value.slice(0, p) + ins + ta.value.slice(p); ta.focus(); ta.selectionStart = ta.selectionEnd = p + ins.length; rpPaintPv_(body, sid); }; });
+  body.querySelectorAll('[data-rpq]').forEach(function (b) { b.onclick = function () { const sid = b.getAttribute('data-rpq'), ta = body.querySelector('[data-scrp="' + sid + '"]'); if (!ta) return; const t = state.rpCfg.phrases[+b.getAttribute('data-v')] || ''; ta.value = (ta.value.trim() ? ta.value.trim() + ' ' : '') + t; ta.focus(); rpPaintPv_(body, sid); }; });
+}
+// ⚙ 캐릭터 · 문장 관리
+function rpMgrHtml_() {
+  const all = rpAll_(), vis = all.filter(function (x) { return !x.hidden; }), hid = all.filter(function (x) { return x.hidden; });
+  const item = function (x) {
+    return '<div class="rp-mi' + (x.hidden ? ' hid' : '') + '"><img src="' + rpSrc_(x.k) + '" alt=""><input data-rpn="' + escapeHtml(x.k) + '" value="' + escapeHtml(x.n) + '" maxlength="20" aria-label="이름"><div class="acts">' +
+      (x.hidden ? '<button type="button" data-rpshow="' + escapeHtml(x.k) + '">꺼내기</button>' : '<button type="button" data-rpmv="' + escapeHtml(x.k) + ':-1" title="앞으로">◀</button><button type="button" data-rpmv="' + escapeHtml(x.k) + ':1" title="뒤로">▶</button><button type="button" data-rphide="' + escapeHtml(x.k) + '">숨기기</button>') +
+      '<button type="button" class="del" data-rpdel="' + escapeHtml(x.k) + '">삭제</button></div></div>';
+  };
+  return '<div class="rp-mgr"><div class="vstep" style="margin:0 0 8px;">⚙ 캐릭터 · 자주 쓰는 말 관리<small id="rpMgrSt">모든 성적표 답장에 같이 써요 · 바꾸면 바로 저장돼요</small><span style="flex:1"></span><button type="button" class="btn-outline btn-sm" id="rpMgrClose">닫기</button></div>' +
+    '<div class="rp-grid">' + vis.map(item).join('') + '<button type="button" class="rp-add" id="rpAdd">＋ 캐릭터 추가<small>그림 파일 고르기 · 여기에 끌어다 놓기 · Ctrl+V</small></button></div>' +
+    '<div class="vsub" style="margin-top:10px;">🗃 보관함 <small>숨긴 캐릭터 · «꺼내기»로 다시 써요</small></div>' +
+    (hid.length ? '<div class="rp-grid">' + hid.map(item).join('') + '</div>' : '<p class="hint" style="margin:4px 0 0;">숨긴 캐릭터가 없어요.</p>') +
+    '<div class="vsub" style="margin-top:10px;">자주 쓰는 말</div><div class="rp-phr">' + (state.rpCfg.phrases || []).map(function (t, i) { return '<span class="sc-chip">' + escapeHtml(t) + ' <button type="button" class="sc-x" data-rpqdel="' + i + '" title="지우기">×</button></span>'; }).join('') + '</div>' +
+    '<div class="vrow" style="margin-top:6px;"><input id="rpQNew" type="text" maxlength="120" placeholder="새 문장을 쓰고 Enter (예: 이번 주 안에 다시 볼게요.)"><button type="button" class="btn-outline btn-sm" id="rpQAdd">＋ 추가</button></div>' +
+    '<input type="file" id="rpFile" accept="image/*" hidden></div>';
+}
+function rpMgrWire_(box, rerender) {
+  const c = state.rpCfg; c.hidden = c.hidden || []; c.deleted = c.deleted || []; c.names = c.names || {}; c.custom = c.custom || [];
+  const done = function () { rpSaveSoon_(); rerender(); };
+  document.getElementById('rpMgrClose').onclick = function () { state.rpMgr = false; rerender(); };
+  box.querySelectorAll('[data-rpn]').forEach(function (i) { i.onchange = function () { c.names[i.getAttribute('data-rpn')] = i.value.trim(); rpSaveSoon_(); }; });
+  box.querySelectorAll('[data-rphide]').forEach(function (b) { b.onclick = function () { const k = b.getAttribute('data-rphide'); if (c.hidden.indexOf(k) < 0) c.hidden.push(k); done(); }; });
+  box.querySelectorAll('[data-rpshow]').forEach(function (b) { b.onclick = function () { const k = b.getAttribute('data-rpshow'); c.hidden = c.hidden.filter(function (x) { return x !== k; }); done(); }; });
+  box.querySelectorAll('[data-rpdel]').forEach(function (b) { b.onclick = function () {
+    const k = b.getAttribute('data-rpdel'), x = rpAll_().find(function (y) { return y.k === k; });
+    if (!confirm('«' + (x ? x.n : k) + '» 캐릭터를 지울까요? 예전 답장에 이미 쓴 그림은 그대로 보여요.')) return;
+    if (c.custom.some(function (y) { return y.k === k; })) c.custom = c.custom.filter(function (y) { return y.k !== k; }); else if (c.deleted.indexOf(k) < 0) c.deleted.push(k);
+    done();
+  }; });
+  box.querySelectorAll('[data-rpmv]').forEach(function (b) { b.onclick = function () {
+    const p = b.getAttribute('data-rpmv').split(':'), all = rpAll_().map(function (x) { return x.k; }), vis = rpVis_().map(function (x) { return x.k; });
+    const i = vis.indexOf(p[0]), j = i + Number(p[1]); if (j < 0 || j >= vis.length) return;
+    const a = all.indexOf(vis[i]), d = all.indexOf(vis[j]); const t = all[a]; all[a] = all[d]; all[d] = t; c.order = all; done();
+  }; });
+  box.querySelectorAll('[data-rpqdel]').forEach(function (b) { b.onclick = function () { c.phrases.splice(+b.getAttribute('data-rpqdel'), 1); done(); }; });
+  const addQ = function () { const i = document.getElementById('rpQNew'), t = i.value.trim(); if (!t) return i.focus(); if (c.phrases.indexOf(t) < 0) c.phrases.push(t); done(); };
+  document.getElementById('rpQAdd').onclick = addQ;
+  document.getElementById('rpQNew').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); addQ(); } };
+  const file = document.getElementById('rpFile'), add = document.getElementById('rpAdd');
+  const up = async function (f) {
+    if (!f || !/^image\//.test(f.type)) return;
+    add.textContent = '올리는 중…';
+    try {
+      const img = await new Promise(function (ok, no) { const im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = URL.createObjectURL(f); });
+      const s = Math.min(1, 240 / Math.max(img.width, img.height)), cv = document.createElement('canvas'); cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      const url = cv.toDataURL('image/png'), name = (f.name || '내 캐릭터').replace(/\.[^.]+$/, '').slice(0, 20);
+      const r = await api('uploadGuideImage', { tabName: '답장 캐릭터', name: name + '.png', mimeType: 'image/png', base64: url.split(',')[1] });
+      if (!r || !r.success) throw new Error((r && r.message) || '올리지 못했어요.');
+      const k = 'my' + Date.now().toString(36);
+      c.custom.push({ k: k, n: name, id: r.id }); RP_IMGS[k] = url; done();
+    } catch (e) { alert('그림을 올리지 못했어요. ' + (e.message || '')); rerender(); }
+  };
+  add.onclick = function () { file.click(); };
+  file.onchange = function () { up(file.files[0]); };
+  add.ondragover = function (e) { e.preventDefault(); }; add.ondrop = function (e) { e.preventDefault(); up(e.dataTransfer.files[0]); };
+  box.onpaste = function (e) { const it = Array.from((e.clipboardData || {}).items || []).find(function (x) { return /^image\//.test(x.type); }); if (it) { e.preventDefault(); up(it.getAsFile()); } };
+}
+
 // ---- 📊 확인 현황 · 코멘트 ----
 async function scStatus_(body, v) {
   body.innerHTML = '<div class="loading">불러오는 중…</div>';
   let r; try { r = await api('getScoreSheetStatus', { id: v.id }); } catch (e) { r = null; }
   if (!document.getElementById('scBody')) return;
+  await rpLoad_(); state.rpSel = state.rpSel || {}; state.rpDraft = state.rpDraft || {};
   if (!r || !r.success) { body.innerHTML = '<div class="msg error">' + escapeHtml((r && r.message) || '불러오지 못했어요.') + '</div>'; return; }
   scReplace_(r.sheet);
+  scStatusPaint_(body, v, r);
+}
+function scStatusPaint_(body, v, r) {
+  const again = function () { body.querySelectorAll('[data-scrp]').forEach(function (t) { state.rpDraft[t.getAttribute('data-scrp')] = t.value; }); scStatusPaint_(body, v, r); };
   const byCls = {}; r.roster.forEach(function (x) { (byCls[x.cls] = byCls[x.cls] || []).push(x); });
   const seen = r.viewed || {}, nSeen = r.roster.filter(function (x) { return seen[x.id]; }).length;
   const openCls = state.scOpenCls || '';
@@ -4784,12 +4937,17 @@ async function scStatus_(body, v) {
     ((r.notInSheet || []).length ? '<div class="sc-warn" style="margin:10px 0;">⚠ 대상인데 시트에 줄이 없는 학생 ' + r.notInSheet.length + '명: ' + r.notInSheet.slice(0, 20).map(escapeHtml).join(', ') + (r.notInSheet.length > 20 ? ' …' : '') + ' — 이 학생들은 «아직 내 점수가 없어요»로 보여요.</div>' : '') +
     '<div class="sc-two"><div class="card" style="max-width:none;"><div class="vstep" style="margin-bottom:10px;">반별 확인<small>반을 누르면 안 본 학생이 보여요</small></div><div class="sv-part">' + part + '</div>' + miss + '</div>' +
     '<div class="card" style="max-width:none;"><div class="vstep" style="margin-bottom:6px;">💬 학생 한 줄 코멘트<small>' + (r.hasFbCol ? '답은 시트 «교사 피드백» 칸에 저장돼요 · 시트에 직접 써도 돼요' : '시트에 «교사 피드백» 칸이 없어 여기서는 답할 수 없어요') + '</small></div>' +
+      (state.rpMgr ? rpMgrHtml_() : '') +
       (cm.length ? cm.map(function (c) {
         return '<div class="sc-msg" data-scmsg="' + escapeHtml(c.id) + '">' +
           '<div class="sc-stu"><div class="h"><span class="who">🧑‍🎓 ' + escapeHtml(c.id + ' ' + c.name) + '</span>' + (c.reply ? '<span class="vst o">답함</span>' : '<span class="vst w">답 기다림</span>') + '</div><div class="t">' + escapeHtml(c.text) + '</div></div>' +
-          (r.hasFbCol ? '<div class="sc-rep"><div class="lab">↳ 선생님 답변 <small>학생 화면 «선생님 답변»에 보여요</small></div><textarea rows="2" data-scrp="' + escapeHtml(c.id) + '" placeholder="답을 써 주세요">' + escapeHtml(c.reply) + '</textarea><div class="vbtns"><button type="button" class="btn btn-sm sc-bg" data-scrps="' + escapeHtml(c.id) + '">' + (c.reply ? '답 고치기' : '답하기') + '</button></div></div>' : '') + '</div>';
+          (r.hasFbCol ? '<div class="sc-rep"><div class="lab">↳ 선생님 답변 <small>학생 화면에 캐릭터가 말풍선으로 말해요</small></div>' + rpTools_(c.id, c.reply) + '<div class="vbtns"><button type="button" class="btn-outline btn-sm" data-rpmgr="1">⚙ 캐릭터·문장 관리</button><button type="button" class="btn btn-sm sc-bg" data-scrps="' + escapeHtml(c.id) + '">' + (c.reply ? '답 고치기' : '답하기') + '</button></div></div>' : '') + '</div>';
       }).join('') : '<p class="hint" style="margin:0;">아직 받은 코멘트가 없어요.' + (v.cmt ? '' : ' (설정에서 «학생 한 줄 코멘트 받기»가 꺼져 있어요)') + '</p>') + '</div></div>';
-  body.querySelectorAll('[data-sccls]').forEach(function (b) { b.onclick = function () { const c = b.getAttribute('data-sccls'); state.scOpenCls = state.scOpenCls === c ? '' : c; scStatus_(body, v); }; });
+  body.querySelectorAll('[data-sccls]').forEach(function (b) { b.onclick = function () { const c = b.getAttribute('data-sccls'); state.scOpenCls = state.scOpenCls === c ? '' : c; again(); }; });
+  body.querySelectorAll('[data-scrp]').forEach(function (t) { const d = state.rpDraft[t.getAttribute('data-scrp')]; if (d != null) t.value = d; });
+  rpWire_(body, again);
+  body.querySelectorAll('[data-rpmgr]').forEach(function (b) { b.onclick = function () { state.rpMgr = !state.rpMgr; again(); if (state.rpMgr) setTimeout(function () { const m = body.querySelector('.rp-mgr'); if (m) m.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50); }; });
+  const mg = body.querySelector('.rp-mgr'); if (mg) rpMgrWire_(mg, again);
   if (state.scFocusSid) {   // 알림을 눌러 들어왔을 때: 그 학생 코멘트로 바로
     const sid = state.scFocusSid; state.scFocusSid = '';
     const ta = body.querySelector('[data-scrp="' + sid + '"]'), box = body.querySelector('[data-scmsg="' + sid + '"]');
@@ -4800,9 +4958,10 @@ async function scStatus_(body, v) {
   const rc = document.getElementById('scRemindCls'); if (rc) rc.onclick = function () { scNotify_(v.id, 'remind', openCls); };
   body.querySelectorAll('[data-scrps]').forEach(function (b) {
     b.onclick = async function () {
-      const sid = b.getAttribute('data-scrps'), ta = body.querySelector('[data-scrp="' + sid + '"]');
+      const sid = b.getAttribute('data-scrps'), ta = body.querySelector('[data-scrp="' + sid + '"]'), sel = state.rpSel[sid] || '';
       b.disabled = true;
-      let x; try { x = await api('replyScoreComment', { id: v.id, studentId: sid, text: ta.value }); } catch (e) { x = null; }
+      let x; try { x = await api('replyScoreComment', { id: v.id, studentId: sid, text: ta.value.trim() ? (sel ? '[[' + sel + ']] ' : '') + ta.value.trim() : '' }); } catch (e) { x = null; }
+      delete state.rpDraft[sid]; delete state.rpSel[sid];
       b.disabled = false;
       if (!x || !x.success) return alert((x && x.message) || '저장하지 못했어요.');
       svToast_('답을 시트에 저장했어요'); scStatus_(body, v);
