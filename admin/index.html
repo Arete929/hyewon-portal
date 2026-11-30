@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v84.1</title>
+<title>혜원포털 v84.2</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -6547,9 +6547,11 @@ async function loadTeacherPushBox_() {
   };
   const test = document.getElementById('tpTest');
   if (test) test.onclick = async function () {
-    msg('보내는 중…');
+    msg('보내는 중…'); test.disabled = true;
     let res; try { res = await api('testTeacherPush'); } catch (e) { res = null; }
-    msg((res && res.message) || '보내지 못했어요.');
+    test.disabled = false;
+    const t = !res ? '서버에 연결하지 못했어요.' : res.error === 'unknown_action' ? '서버가 예전 버전이에요.' : (res.message || '보내지 못했어요.') + (res.devices != null ? '\n(등록된 선생님 기기 ' + res.devices + '대)' : '');
+    msg(t); alert('🔔 시험 알림\n\n' + t + (res && res.success ? '\n\n휴대폰 화면을 끄고 몇 초 기다려 보세요. 이 화면을 켜 둔 상태면 화면 위쪽에 알림이 떠요.' : ''));
   };
   document.getElementById('tpSaveSet').onclick = async function () {
     const v = { submit: (box.querySelector('input[name="tpSubmit"]:checked') || {}).value || 'each' };
