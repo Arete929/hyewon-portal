@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v83.1</title>
+<title>혜원포털 v83.2</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <meta name="description" content="혜원포털 · 과제를 확인하고 제출해요">
 <meta property="og:type" content="website">
@@ -464,7 +464,7 @@
   .stc-ie { font-size: 15px; line-height: 1; width: 19px; text-align: center; flex: none; display: inline-block; }
   .stc-bh span { display: inline-flex; align-items: center; gap: 6px; }
   .stc-cgt { display: flex; align-items: center; gap: 4px; }
-  .stc-home { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 2px 12px; align-items: center; width: 100%; text-align: left; background: var(--surface); border: 2px solid #F2B705; border-radius: 16px; padding: 12px 14px; font: inherit; color: var(--text); cursor: pointer; margin: 0 16px 12px; width: calc(100% - 32px); }
+  .stc-home { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 2px 12px; align-items: center; width: 100%; text-align: left; background: var(--surface); border: 2px solid #F2B705; border-radius: 16px; padding: 12px 14px; font: inherit; color: var(--text); cursor: pointer; margin: 0 0 12px; width: 100%; }
   .stc-home.seen { border-color: var(--border); }
   .stc-home img, .stc-home .ph { grid-row: span 2; width: 52px; height: 52px; object-fit: contain; }
   .stc-home .ph { display: grid; place-items: center; color: var(--hyewon-emerald); } .stc-home .ph .stc-is { width: 28px; height: 28px; }
@@ -1838,6 +1838,7 @@ async function loadMyScoreCard_() {
     const pic = x.logo ? '<img src="../assets/icons/' + encodeURIComponent(x.logo) + '.webp" alt="">' : '<span class="ph">' + stcIcon_('svg:chart') + '</span>';
     return '<button type="button" class="stc-home' + (x.seen ? ' seen' : '') + '" data-schome="' + escapeHtml(x.id) + '">' + pic + '<b>' + escapeHtml(x.title) + (x.seen ? '' : '<span class="stc-new">NEW</span>') + '</b><small>' + escapeHtml([x.sub, when].filter(Boolean).join(' · ') || '성적을 확인해 보세요') + '</small><span class="go">›</span></button>';
   }).join('');
+  const nh = document.getElementById('noTaskHint'); if (nh && (r.sheets || []).length) nh.hidden = true;
   b2.querySelectorAll('[data-schome]').forEach(function (el) { el.onclick = function () { renderScoreSheet_(el.getAttribute('data-schome')); }; });
 }
 function isoDay_(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})T/.exec(String(iso || '')); return m ? Number(m[2]) + '월 ' + Number(m[3]) + '일' : ''; }
@@ -2016,12 +2017,12 @@ function renderToday() {
   render(
     homeHeroHtml_() +
     '<div id="voteArea"></div>' +
-    '<div id="scoreCardArea"></div><div id="surveyArea"></div>' +
+    '<div id="surveyArea"></div>' +
     '<div id="noticeArea" style="padding-top:4px;"></div>' +
     '<div class="extras" id="extras"></div>' +
     stepperHtml_() +
-    '<div class="main"><div class="assign-list">' +
-      (items || '<p class="hint">표시할 과제가 없습니다.</p>') +
+    '<div class="main"><div id="scoreCardArea"></div><div class="assign-list">' +
+      (items || '<p class="hint" id="noTaskHint">표시할 과제가 없습니다.</p>') +
     '</div></div>' +
     footerHtml_() +
     bottombarHtml_('home')
