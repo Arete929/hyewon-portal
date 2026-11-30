@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v84.2</title>
+<title>혜원포털 v84.3</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -403,6 +403,7 @@
   .sc-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
   @media (max-width: 900px) { .sc-two { grid-template-columns: minmax(0, 1fr); } }
   .sc-msg textarea { min-height: 0; height: 58px; }
+  .sc-msg.focus { border-color: #F2B705; box-shadow: 0 0 0 3px rgba(242,183,5,.25); }
   .sc-msg { border: 1px solid #E3EBE6; border-radius: 10px; padding: 10px; margin-top: 8px; display: grid; gap: 6px; } .sc-msg .h { display: flex; gap: 8px; align-items: center; font-size: 13px; } .sc-msg q { quotes: none; font-size: 13.5px; }
   .sv-phone { width: 290px; max-width: 100%; margin: 0 auto; border-radius: 34px; background: #14231F; padding: 9px; box-shadow: 0 18px 40px rgba(20,35,31,.22); }
   .sv-scr { border-radius: 26px; overflow: hidden; background: #F3F7F5; height: 560px; display: flex; flex-direction: column; }
@@ -1589,7 +1590,7 @@ async function boot() {
   if (state.token) { openStart_(); } else { renderLogin(); }
 }
 function openStart_() {
-  if (qs('view') === 'score') { try { history.replaceState(null, '', location.pathname + (qs('exec') ? '?exec=' + encodeURIComponent(qs('exec')) : '')); } catch (e) {} return renderScores(); }
+  if (qs('view') === 'score') { const sc = qs('sc'); state.scFocusSid = qs('sid'); try { history.replaceState(null, '', location.pathname + (qs('exec') ? '?exec=' + encodeURIComponent(qs('exec')) : '')); } catch (e) {} return sc ? renderScoreDetail(sc, 'status') : renderScores(); }
   if (qs('view') === 'inquiry') { try { history.replaceState(null, '', location.pathname + (qs('exec') ? '?exec=' + encodeURIComponent(qs('exec')) : '')); } catch (e) {} return renderInquiries(); }
   const t = state.pendingTab; state.pendingTab = '';
   if (t) { try { history.replaceState(null, '', location.pathname + (qs('exec') ? '?exec=' + encodeURIComponent(qs('exec')) : '')); } catch (e) {} renderDetail(t); }
@@ -4776,6 +4777,11 @@ async function scStatus_(body, v) {
           (r.hasFbCol ? '<textarea rows="2" data-scrp="' + escapeHtml(c.id) + '" placeholder="답 쓰기">' + escapeHtml(c.reply) + '</textarea><div class="vbtns" style="margin-top:4px;"><button type="button" class="btn-outline btn-sm" data-scrps="' + escapeHtml(c.id) + '">' + (c.reply ? '답 고치기' : '답하기') + '</button></div>' : '') + '</div>';
       }).join('') : '<p class="hint" style="margin:0;">아직 받은 코멘트가 없어요.' + (v.cmt ? '' : ' (설정에서 «학생 한 줄 코멘트 받기»가 꺼져 있어요)') + '</p>') + '</div></div>';
   body.querySelectorAll('[data-sccls]').forEach(function (b) { b.onclick = function () { const c = b.getAttribute('data-sccls'); state.scOpenCls = state.scOpenCls === c ? '' : c; scStatus_(body, v); }; });
+  if (state.scFocusSid) {   // 알림을 눌러 들어왔을 때: 그 학생 코멘트로 바로
+    const sid = state.scFocusSid; state.scFocusSid = '';
+    const ta = body.querySelector('[data-scrp="' + sid + '"]'), box = ta ? ta.closest('.sc-msg') : null;
+    if (box) { box.classList.add('focus'); setTimeout(function () { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); ta.focus({ preventScroll: true }); }, 80); }
+  }
   const po = document.getElementById('scPushOpen'); if (po) po.onclick = function () { if (confirm('대상 학생 모두에게 «성적이 나왔어요» 알림을 보낼까요?')) scNotify_(v.id, 'open'); };
   const rm = document.getElementById('scRemind'); if (rm) rm.onclick = function () { if (confirm('아직 성적을 안 본 학생에게 알림을 보낼까요?')) scNotify_(v.id, 'remind'); };
   const rc = document.getElementById('scRemindCls'); if (rc) rc.onclick = function () { scNotify_(v.id, 'remind', openCls); };
