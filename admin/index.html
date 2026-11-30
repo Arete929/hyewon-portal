@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v81.4</title>
+<title>혜원포털 v83.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -294,6 +294,58 @@
   .sv-pvtabs { display: flex; gap: 5px; justify-content: center; margin-bottom: 10px; flex-wrap: wrap; }
   .sv-pvtabs button { border: 1px solid #DCE6E0; background: #fff; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 11.5px; font-weight: 800; color: #3B4A46; cursor: pointer; }
   .sv-pvtabs button.on { background: #14231F; border-color: #14231F; color: #fff; }
+  /* 📊 성적표 미리보기 (학생 화면과 같은 모양) */
+  .stc-sec { font-size: 13px; font-weight: 900; color: var(--text2); margin: 12px 2px 6px; display: flex; gap: 6px; align-items: center; }
+  .stc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 4px; }
+  .stc-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; display: grid; gap: 2px; }
+  .stc-tile span { font-size: 12.5px; color: var(--text2); display: flex; gap: 6px; align-items: center; }
+  .stc-tile b { font-size: 26px; font-weight: 900; color: var(--hyewon-emerald); font-variant-numeric: tabular-nums; } .stc-tile b small { font-size: 12.5px; color: var(--text3); }
+  .stc-ii { width: 22px; height: 22px; object-fit: contain; flex: none; display: inline-block; vertical-align: -5px; }
+  .stc-is { width: 17px; height: 17px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+  .stc-ie { font-size: 15px; line-height: 1; width: 19px; text-align: center; flex: none; display: inline-block; }
+  .stc-bh span { display: inline-flex; align-items: center; gap: 6px; }
+  .stc-cgt { display: flex; align-items: center; gap: 4px; }
+  .stc-home { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 2px 12px; align-items: center; width: 100%; text-align: left; background: var(--surface); border: 2px solid #F2B705; border-radius: 16px; padding: 12px 14px; font: inherit; color: var(--text); cursor: pointer; margin-bottom: 10px; }
+  .stc-home.seen { border-color: var(--border); }
+  .stc-home img, .stc-home .ph { grid-row: span 2; width: 52px; height: 52px; object-fit: contain; }
+  .stc-home .ph { display: grid; place-items: center; color: var(--hyewon-emerald); } .stc-home .ph .stc-is { width: 28px; height: 28px; }
+  .stc-home b { font-size: 15px; font-weight: 800; } .stc-home small { font-size: 12.5px; color: var(--text2); grid-column: 2; } .stc-home .go { grid-row: 1 / span 2; grid-column: 3; color: var(--text3); font-size: 22px; }
+  .stc-list { display: grid; gap: 10px; }
+  .stc-card { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 10px; text-align: left; background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 16px; font: inherit; color: var(--text); cursor: pointer; }
+  .stc-card.new { border-color: #F2B705; }
+  .stc-card .t { font-weight: 800; font-size: 15px; } .stc-card .s { font-size: 12.5px; color: var(--text2); grid-column: 1; } .stc-card .go { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 22px; color: var(--text3); }
+  .stc-new { background: #F2B705; color: #3A2A00; font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 6px; margin-left: 6px; vertical-align: 2px; }
+  .stc-back { border: 0; background: none; color: var(--accent); font: inherit; font-weight: 800; padding: 0 2px 10px; cursor: pointer; }
+  .stc-hero { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; display: grid; gap: 3px; margin-bottom: 10px; }
+  .stc-hero .nm { font-size: 13px; color: var(--text2); } .stc-hero .ds { font-size: 12.5px; color: var(--text3); }
+  .stc-hero .big { display: flex; align-items: baseline; gap: 8px; } .stc-hero .big b { font-size: 40px; font-weight: 900; color: var(--hyewon-emerald); line-height: 1.15; font-variant-numeric: tabular-nums; } .stc-hero .big small { font-size: 15px; color: var(--text3); }
+  .stc-hero .gr { margin-left: auto; align-self: center; width: 54px; height: 54px; border-radius: 15px; background: var(--hyewon-emerald); color: var(--surface); display: grid; place-items: center; font-size: 27px; font-weight: 900; }
+  .stc-hero .who { font-size: 12px; color: var(--text3); }
+  .stc-blk { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 8px; }
+  .stc-bh { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; background: none; border: 0; font: inherit; font-weight: 800; font-size: 14.5px; color: var(--text); cursor: pointer; text-align: left; }
+  .stc-bh:disabled, .stc-bh.static { cursor: default; color: var(--text); opacity: 1; }
+  .stc-bh small { color: var(--text3); font-weight: 600; font-size: 12px; } .stc-bh em { font-style: normal; font-weight: 900; color: var(--hyewon-emerald); white-space: nowrap; font-variant-numeric: tabular-nums; } .stc-bh em i { font-style: normal; font-size: 11px; color: var(--text3); margin-left: 6px; }
+  .stc-bb { border-top: 1px solid var(--border); padding: 8px 14px 12px; display: grid; gap: 2px; }
+  .stc-kv { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--text2); padding: 3px 0; } .stc-kv b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; } .stc-kv.main b { color: var(--hyewon-emerald); font-weight: 900; }
+  .stc-cg { margin-top: 8px; } .stc-cgt { font-size: 12px; font-weight: 800; color: var(--text3); margin-bottom: 4px; }
+  .stc-tw { overflow-x: auto; } .stc-cg table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .stc-cg th { background: var(--hyewon-mint); color: var(--text2); border: 1px solid var(--border); padding: 4px 6px; } .stc-cg td { border: 1px solid var(--border); padding: 4px 6px; text-align: center; }
+  .stc-cg tr.me td { background: rgba(242,183,5,.22); font-weight: 900; color: var(--text); } .stc-cg .mine { color: #B07A00; font-size: 11px; }
+  .stc-cg ul { margin: 4px 0 0; padding-left: 17px; font-size: 11.5px; color: var(--text2); }
+  .stc-crit { grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 13px; color: var(--text2); display: grid; }
+  .stc-bb textarea { width: 100%; box-sizing: border-box; border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 14px; background: var(--bg); color: var(--text); resize: vertical; }
+  .stc-mine { font-size: 14px; } .stc-mine small { display: block; font-size: 11.5px; color: var(--text3); }
+  .stc-reply { background: var(--hyewon-mint); border-radius: 10px; padding: 8px 10px; font-size: 14px; margin-top: 8px; } .stc-reply b { display: block; font-size: 12px; color: var(--hyewon-emerald); }
+  .stc-link { border: 0; background: none; color: var(--accent); font: inherit; font-size: 12.5px; font-weight: 700; padding: 6px 0 0; cursor: pointer; justify-self: start; }
+  .sc-pvbody { --hyewon-emerald: #087A55; --hyewon-mint: #E3F3EC; --bg: #FFFCF6; --surface: #fff; --border: #E4ECE8; --text: #14231F; --text2: #5F6F6B; --text3: #9AA79F; --accent: #087A55; display: block; background: #FFFCF6; }
+  .sc-pvbody .stc-bb textarea { min-height: 0; height: 58px; }
+  .sc-pvbody .btn { background: #087A55; color: #fff; border: 0; border-radius: 10px; padding: 8px 12px; font-weight: 800; }
+  .sc-pvbody .stc-hero .big b { font-size: 34px; } .sc-pvbody .stc-hero .gr { width: 46px; height: 46px; font-size: 23px; }
+  .sc-ord { display: inline-flex; flex-direction: column; gap: 1px; } .sc-ord button { border: 1px solid #DCE6E0; background: #fff; border-radius: 4px; font-size: 9px; line-height: 1; padding: 2px 4px; cursor: pointer; color: #5F6F6B; } .sc-ord button:disabled { opacity: .3; cursor: default; }
+  .sc-ck { display: inline-flex; gap: 4px; align-items: center; font-size: 12.5px; color: #3B4A46; cursor: pointer; }
+  .sc-sec { flex: 1; min-width: 160px; padding: 4px 8px; font: inherit; font-size: 12.5px; border: 1px solid #DCE6E0; border-radius: 6px; }
+  .sc-icons .sc-mini { min-width: 30px; height: 28px; display: inline-grid; place-items: center; padding: 0 6px; }
+  .sc-icons .sc-mini .stc-ii { width: 20px; height: 20px; }
   /* 📊 성적 (v81) */
   .btn.sc-bg, .sc-bg { background: #0E7490; color: #fff; }
   .sc-new { color: #0E7490; border-color: #A5DDEB; background: #F4FBFD; }
@@ -3640,7 +3692,7 @@ function portalStatsHtml_(st) {
     '</div>';
 }
 // 웹 화면이 기대하는 서버 버전 — 서버 배포(GitHub Actions)가 실패해 서버가 뒤처지면 현황 맨 위에 알려요
-const WEB_EXPECTS_SERVER = 81;
+const WEB_EXPECTS_SERVER = 83;
 function serverBehindHtml_(v) {
   v = Number(v) || 0;
   if (!v || v >= WEB_EXPECTS_SERVER) return '';
@@ -4288,7 +4340,7 @@ function scReplace_(nv) {
   if (i >= 0) state.scores[i] = nv; else state.scores.push(nv);
 }
 function scBlank_() {
-  return { title: '', desc: '', src: '', tab: '', targets: [], openAt: '', closeAt: '', floor: true, showFull: true, showCut: true, word: '이상', cmt: false, totalFull: 100, cut: null, groups: [] };
+  return { logo: '', title: '', desc: '', src: '', tab: '', targets: [], openAt: '', closeAt: '', floor: true, showFull: true, showCut: true, word: '이상', cmt: false, totalFull: 100, cut: null, groups: [] };
 }
 async function renderScoreDetail(id, tab, presetSrc) {
   state.nav = 'score';
@@ -4350,13 +4402,15 @@ function scTouch_() { state.scDirty = true; const n = document.getElementById('s
 function scMerge_(d, an) {
   const saved = {}; (d.groups || []).forEach(function (g) { saved[g.key] = g; });
   const fresh = !(d.groups || []).length;
-  const out = (an.groups || []).map(function (g) {
+  const order = (d.groups || []).map(function (g) { return g.key; });
+  const anG = (an.groups || []).slice().sort(function (a, b) { const x = order.indexOf(a.key), y = order.indexOf(b.key); return (x < 0 ? 1e4 : x) - (y < 0 ? 1e4 : y); });
+  const out = anG.map(function (g) {
     const s = saved[g.key];
-    if (!s) return Object.assign({}, g, { on: fresh, isNew: !fresh, crit: null });
+    if (!s) return Object.assign({}, g, { on: fresh, isNew: !fresh, crit: null, tile: g.cols.length === 1, block: g.cols.length > 1, sec: '', icon: '' });
     delete saved[g.key];
     const cols = g.cols.map(function (c) { const o = (s.cols || []).find(function (x) { return x.h === c.h; }); return o ? Object.assign({}, c, { label: o.label || c.h, on: o.on !== false, main: !!o.main, pct: !!o.pct }) : Object.assign({}, c, { on: false }); });
     if (!cols.some(function (c) { return c.main; }) && cols.length) cols[cols.length - 1].main = true;
-    return { key: g.key, title: g.title, name: s.name || g.name, full: s.full || g.full || '', on: s.on !== false, crit: s.crit || null, cols: cols };
+    return { key: g.key, title: g.title, name: s.name || g.name, full: s.full || g.full || '', on: s.on !== false, crit: s.crit || null, cols: cols, tile: !!s.tile, block: s.block !== false, sec: s.sec || '', icon: s.icon || '' };
   });
   Object.keys(saved).forEach(function (k) { out.push(Object.assign({}, saved[k], { missing: true })); });
   d.groups = out;
@@ -4405,7 +4459,9 @@ async function scEdit_(body, v, keep) {
       (an ? '<div class="vf vf-top"><label>탭</label>' + tabsChips + '</div>' : '') +
       '<div id="scFound">' + found + '</div>' +
       '<div class="vf"><label>성적표 이름</label><input id="scTitle" type="text" maxlength="80" value="' + escapeHtml(d.title) + '" placeholder="예) 2026 2학년 2학기 체육 수행평가"></div>' +
-      '<div class="vf"><label>안내</label><input id="scDesc" type="text" maxlength="400" value="' + escapeHtml(d.desc || '') + '" placeholder="학생 화면 점수 위에 보여요 (안 써도 돼요)"></div></div>' +
+      '<div class="vf"><label>안내</label><input id="scDesc" type="text" maxlength="400" value="' + escapeHtml(d.desc || '') + '" placeholder="학생 화면 점수 위에 보여요 (안 써도 돼요)"></div>' +
+      '<div class="vf"><label>홈 카드 그림</label><div class="vseg" id="scLogo"><button type="button" data-val="" class="' + (!d.logo ? 'on' : '') + '">없음</button><button type="button" data-val="kinball-logo" class="' + (d.logo === 'kinball-logo' ? 'on' : '') + '"><img src="../assets/icons/kinball-logo.webp" alt="" style="width:26px;height:26px;vertical-align:-8px"> KIN-BALL</button><button type="button" data-val="kinball" class="' + (d.logo === 'kinball' ? 'on' : '') + '"><img src="../assets/icons/kinball.webp" alt="" style="width:24px;height:24px;vertical-align:-7px"> 킨볼</button></div></div>' +
+      '<div class="vf"><label></label><span class="hint">공개 중이면 학생 홈 맨 위에 «' + escapeHtml(d.title || '성적표 이름') + '» 카드가 떠요(안 본 학생은 NEW).</span></div></div>' +
     (lay ? '<div class="card vcard"><div class="vstep"><i>2</i>학생에게 보일 칸<small>★ = 묶음 점수(제목 옆에 크게) · 칸 이름은 두 번 눌러 바꿔요</small></div><div id="scGroups"></div>' +
       '<div class="vf vf-top" style="margin-top:8px;"><label>보이는 모양</label><div class="vtogs">' + tog('floor', '성취율 소수점 버리기', '95.24 → 95') + tog('showFull', '만점 함께 보이기', '13 / 15') + '</div></div></div>' +
     '<div class="card vcard"><div class="vstep"><i>3</i>총점 · 등급 기준 · 코멘트</div>' +
@@ -4429,6 +4485,7 @@ async function scEdit_(body, v, keep) {
   body.querySelectorAll('[data-sctab]').forEach(function (b) { b.onclick = function () { const t = b.getAttribute('data-sctab'); if (t === d.tab) return; if (d.groups.length && !confirm('«' + t + '» 탭으로 바꿀까요? 고른 칸 설정은 새로 정해요.')) return; d.groups = []; scTouch_(); scAnalyze_(t); }; });
   document.getElementById('scTitle').oninput = function () { d.title = this.value; scTouch_(); };
   document.getElementById('scDesc').oninput = function () { d.desc = this.value; scTouch_(); };
+  document.querySelectorAll('#scLogo button').forEach(function (b) { b.onclick = function () { d.logo = b.getAttribute('data-val'); document.querySelectorAll('#scLogo button').forEach(function (x) { x.classList.toggle('on', x === b); }); scTouch_(); }; });
   document.getElementById('scSave').onclick = function () { scSave_(v, ''); };
   const sl = document.getElementById('scSaveLive'); if (sl) sl.onclick = function () { scSave_(v, 'live'); };
   if (!lay) return;
@@ -4457,6 +4514,7 @@ function scSummary_() {
   box.innerHTML = '<b>' + escapeHtml(who) + ' ' + n + '명</b>이 ' + (d.openAt || d.closeAt ? '<b>' + escapeHtml((d.openAt ? vWhen_(d.openAt) : '공개할 때') + ' ~ ' + (d.closeAt ? vWhen_(d.closeAt) : '숨길 때')) + '</b> 동안 ' : '') +
     '본인 점수를 봐요. 묶음 ' + on.length + '개' + (on.filter(function (g) { return g.crit; }).length ? ' · 급간표 ' + on.filter(function (g) { return g.crit; }).length + '개' : '') + (d.cmt ? ' · 한 줄 코멘트 받기' : '');
 }
+const SC_ICONS = [['', '없음'], ['img:kinball', '킨볼 그림'], ['🏐', '킨볼·경기'], ['🎯', '히팅'], ['🎛', '컨트롤'], ['📝', '노트'], ['🏆', '경기'], ['svg:dance', '무용(선)'], ['svg:run', '달리기(선)'], ['svg:ball', '공(선)']];
 function scGroups_() {
   const d = state.scEdit, box = document.getElementById('scGroups'); if (!box) return;
   box.innerHTML = d.groups.map(function (g, gi) {
@@ -4464,12 +4522,16 @@ function scGroups_() {
     const critN = g.crit ? (g.crit.rows || []).length : 0;
     return '<div class="sc-grp' + (g.on ? '' : ' off') + (g.missing ? ' miss' : '') + '">' +
       '<div class="sc-gh"><label class="vtog" style="margin:0"><input type="checkbox" data-scgon="' + gi + '"' + (g.on ? ' checked' : '') + '><span class="vsw"></span></label>' +
+        '<span class="sc-ord"><button type="button" data-scmv="' + gi + ':-1" title="위로"' + (gi ? '' : ' disabled') + '>▲</button><button type="button" data-scmv="' + gi + ':1" title="아래로"' + (gi < d.groups.length - 1 ? '' : ' disabled') + '>▼</button></span>' +
         '<input class="sc-nm" data-scgnm="' + gi + '" value="' + escapeHtml(g.name) + '" maxlength="60" title="학생에게 보일 이름">' +
         '<span class="sc-full"><input type="number" min="0" data-scgfull="' + gi + '" value="' + escapeHtml(g.full || '') + '" title="만점">점</span>' +
         '<small class="sc-src">' + (g.missing ? '⚠ 지금 시트에 없는 묶음' : escapeHtml(scCol_(g.cols[0].c) + (multi ? '~' + scCol_(g.cols[g.cols.length - 1].c) : '') + '열 · «' + g.title + '»')) + (g.isNew ? ' <b style="color:#B26A00">새로 생김</b>' : '') + '</small></div>' +
       (multi ? '<div class="sc-chips">' + g.cols.map(function (c, ci) {
         return '<button type="button" class="sc-chip' + (c.on ? ' on' : '') + (c.main ? ' mn' : '') + '" data-sccol="' + gi + ':' + ci + '" title="누르면 보임/숨김 · 두 번 누르면 이름 바꾸기">' + escapeHtml(c.label) + (c.label !== c.h ? ' <s>' + escapeHtml(c.h) + '</s>' : '') + (c.main ? ' ★' : '') + '</button>';
       }).join('') + '</div><div class="sc-chips sc-mainpick"><span class="hint">★ 묶음 점수 칸</span>' + g.cols.map(function (c, ci) { return '<button type="button" class="sc-mini' + (c.main ? ' on' : '') + '" data-scmain="' + gi + ':' + ci + '">' + escapeHtml(c.label) + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="sc-chips sc-place"><label class="sc-ck"><input type="checkbox" data-sctile="' + gi + '"' + (g.tile ? ' checked' : '') + '>영역별 총점 칸</label><label class="sc-ck"><input type="checkbox" data-scblock="' + gi + '"' + (g.block !== false ? ' checked' : '') + '>세부 칸</label>' +
+        '<input class="sc-sec" data-scsec="' + gi + '" maxlength="40" value="' + escapeHtml(g.sec || '') + '" placeholder="위에 붙일 큰 제목 (예: 킨볼 세부 평가)"></div>' +
+      '<div class="sc-chips sc-icons"><span class="hint">아이콘</span>' + SC_ICONS.map(function (ic) { return '<button type="button" class="sc-mini' + ((g.icon || '') === ic[0] ? ' on' : '') + '" data-scicon="' + gi + '" data-v="' + escapeHtml(ic[0]) + '" title="' + escapeHtml(ic[1]) + '">' + (ic[0] ? stcIcon_(ic[0]) : '없음') + '</button>'; }).join('') + '</div>' +
       '<div class="sc-chips"><button type="button" class="sc-chip crit' + (state.scCritOpen === String(gi) ? ' on' : '') + '" data-sccrit="' + gi + '">📏 급간표 ' + (critN ? critN + '줄' : '없음 · 만들기') + '</button>' + (critN ? '<span class="hint" style="align-self:center">학생 화면에서 내 점수 줄이 노랗게 강조돼요</span>' : '') + '</div>' +
       (state.scCritOpen === String(gi) ? scCritEd_(g, gi) : '') +
     '</div>';
@@ -4483,8 +4545,13 @@ function scGroups_() {
     b.onclick = function () { clearTimeout(t); t = setTimeout(function () { c.on = !c.on; scTouch_(); scGroups_(); }, 220); };
     b.ondblclick = function () { clearTimeout(t); const nv = prompt('학생에게 보일 칸 이름 (시트: «' + c.h + '»)', c.label); if (nv == null) return; c.label = nv.trim() || c.h; scTouch_(); scGroups_(); };
   });
+  box.querySelectorAll('[data-scmv]').forEach(function (b) { b.onclick = function () { const p = b.getAttribute('data-scmv').split(':'), i = +p[0], j = i + +p[1]; if (j < 0 || j >= d.groups.length) return; const t = d.groups[i]; d.groups[i] = d.groups[j]; d.groups[j] = t; state.scCritOpen = ''; scTouch_(); scGroups_(); }; });
+  box.querySelectorAll('[data-sctile]').forEach(function (c) { c.onchange = function () { d.groups[+c.getAttribute('data-sctile')].tile = c.checked; scTouch_(); }; });
+  box.querySelectorAll('[data-scblock]').forEach(function (c) { c.onchange = function () { d.groups[+c.getAttribute('data-scblock')].block = c.checked; scTouch_(); }; });
+  box.querySelectorAll('[data-scsec]').forEach(function (c) { c.oninput = function () { d.groups[+c.getAttribute('data-scsec')].sec = c.value; scTouch_(); }; });
+  box.querySelectorAll('[data-scicon]').forEach(function (b) { b.onclick = function () { d.groups[+b.getAttribute('data-scicon')].icon = b.getAttribute('data-v'); scTouch_(); scGroups_(); }; });
   box.querySelectorAll('[data-scmain]').forEach(function (b) { b.onclick = function () { const p = b.getAttribute('data-scmain').split(':'); d.groups[+p[0]].cols.forEach(function (c, i) { c.main = i === +p[1]; }); scTouch_(); scGroups_(); }; });
-  box.querySelectorAll('[data-sccrit]').forEach(function (b) { b.onclick = function () { const k = b.getAttribute('data-sccrit'); state.scCritOpen = state.scCritOpen === k ? '' : k; state.scPvOpen = state.scPvOpen || {}; if (state.scCritOpen) state.scPvOpen[d.groups[+k].key] = true; scGroups_(); scPreview_(); }; });
+  box.querySelectorAll('[data-sccrit]').forEach(function (b) { b.onclick = function () { const k = b.getAttribute('data-sccrit'); state.scCritOpen = state.scCritOpen === k ? '' : k; state.scPvOpen = state.scPvOpen || {}; if (state.scCritOpen) state.scPvOpen[d.groups[+k].name] = true; scGroups_(); scPreview_(); }; });
   scCritWire_(box);
 }
 // ---- 📏 급간표 편집 ----
@@ -4568,34 +4635,75 @@ function scViewFrom_(d, an, row) {
   return { title: d.title || '(성적표 이름)', desc: d.desc, studentId: at(cols.id), name: at(cols.name), total: at(cols.total), totalFull: d.totalFull, grade: at(cols.grade), showFull: d.showFull !== false,
     groups: d.groups.filter(function (g) { return g.on && !g.missing; }).map(function (g) {
       const main = g.cols.find(function (c) { return c.main; }) || g.cols[g.cols.length - 1];
-      return { key: g.key, name: g.name, full: g.full, main: main ? scFmt_(row[main.c], main.pct, d.floor) : '',
+      return { key: g.key, name: g.name, full: g.full, main: main ? scFmt_(row[main.c], main.pct, d.floor) : '', sec: g.sec || '', tile: !!g.tile, block: g.block !== false, icon: g.icon || '',
         cols: g.cols.length > 1 ? g.cols.filter(function (c) { return c.on; }).map(function (c) { return { label: c.label, v: scFmt_(row[c.c], c.pct, d.floor), main: c === main }; }) : [], crit: g.crit };
     }),
     criteria: d.showCut === false ? null : (scCrit_(an.cut || d.cut, d.word) || []).map(function (x) { return { grade: x[0], desc: x[1] }; }),
     cmt: d.cmt && cols.cmt >= 0 ? { on: true, text: at(cols.cmt), reply: at(cols.fb) } : null };
 }
-function scStuHtml_(s, open) {
-  const num = function (x) { const n = Number(String(x).replace(/,/g, '')); return String(x).trim() !== '' && isFinite(n) ? n : null; };
-  const critHtml = function (c, mainV) {
+// ---- 성적표 화면 그리기 (학생 화면 · 관리자 미리보기 공통, v83) ----
+// 묶음 설정: tile = «영역별 총점» 칸에 보이기 · block = 아래 세부 칸으로 보이기 · sec = 그 위에 붙는 큰 제목 · icon = 이모지 / img:그림이름 / svg:선아이콘
+const STC_SVG = {
+  chart: '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+  dance: '<circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6-3-3 2-4 4 3 3-1M12 15l4 2 1 4"/>',
+  grade: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
+  msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  ruler: '<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+  ball: '<circle cx="12" cy="12" r="9"/><path d="M3.5 9.5c5 1 12 1 17 0M3.5 14.5c5-1 12-1 17 0M12 3c-3 5-3 13 0 18"/>',
+  run: '<circle cx="14" cy="4.5" r="1.8"/><path d="M6 21l3.5-5 3 2V13l-3-2 2-4 4 3h3M9.5 11L7 13"/>'
+};
+function stcIcon_(k) {
+  k = String(k || '');
+  if (!k) return '';
+  if (k.indexOf('img:') === 0) return '<img class="stc-ii" src="../assets/icons/' + encodeURIComponent(k.slice(4)) + '.webp" alt="">';
+  if (k.indexOf('svg:') === 0) return STC_SVG[k.slice(4)] ? '<svg class="stc-is" viewBox="0 0 24 24">' + STC_SVG[k.slice(4)] + '</svg>' : '';
+  return '<span class="stc-ie">' + escapeHtml(k) + '</span>';
+}
+function stcHtml_(s, open, opt) {
+  opt = opt || {};
+  const num = function (x) { const n = Number(String(x).replace(/[,%]/g, '')); return String(x).trim() !== '' && isFinite(n) ? n : null; };
+  const crit = function (c, mainV) {
     if (!c || !(c.rows || []).length) return '';
-    let si = -1; (c.head || []).forEach(function (h, i) { if (/점수/.test(h)) si = i; }); if (si < 0) si = 0;
+    let si = -1; (c.head || []).forEach(function (h, i) { if (/점수/.test(h)) si = i; }); if (si < 0) si = (c.head || []).length > 1 ? (c.head.length - 1) : 0;
     const mv = num(mainV);
-    return '<div class="sc-cg"><div class="sc-cgt">📏 급간표' + (c.title ? ' · ' + escapeHtml(c.title) : '') + '</div><table><tr>' + c.head.map(function (h) { return '<th>' + escapeHtml(h) + '</th>'; }).join('') + '</tr>' +
-      c.rows.map(function (r) { const me = mv != null && num(r[si]) === mv; return '<tr' + (me ? ' class="me"' : '') + '>' + r.map(function (x, i) { return '<td>' + escapeHtml(x) + (me && i === r.length - 1 ? ' <span class="mine">◀ 나</span>' : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>' +
+    return '<div class="stc-cg"><div class="stc-cgt">' + stcIcon_('svg:ruler') + ' 급간표' + (c.title ? ' · ' + escapeHtml(c.title) : '') + '</div><div class="stc-tw"><table><tr>' + (c.head || []).map(function (h) { return '<th>' + escapeHtml(h) + '</th>'; }).join('') + '</tr>' +
+      c.rows.map(function (r) { const me = mv != null && num(r[si]) === mv; return '<tr' + (me ? ' class="me"' : '') + '>' + r.map(function (x, i) { return '<td>' + escapeHtml(x) + (me && i === r.length - 1 ? ' <span class="mine">◀ 나</span>' : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>' +
       (c.notes ? '<ul>' + c.notes.split('\n').filter(Boolean).map(function (n) { return '<li>' + escapeHtml(n) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
   };
-  const blocks = s.groups.map(function (g) {
-    const can = g.cols.length || (g.crit && g.crit.rows && g.crit.rows.length), op = can && open && open[g.key];
-    return '<div class="sc-blk2"><div class="sc-bh"' + (can ? ' data-scpvo="' + escapeHtml(g.key) + '"' : '') + '><span>' + escapeHtml(g.name) + (s.showFull && g.full ? ' <small>(' + g.full + '점)</small>' : '') + '</span><em>' + escapeHtml(g.main || '-') + (s.showFull && g.full ? '<small> / ' + g.full + '</small>' : '') + (can ? (op ? ' ▴' : ' ▾') : '') + '</em></div>' +
-      (op ? '<div class="sc-bb">' + g.cols.map(function (c) { return '<div class="sc-kv' + (c.main ? ' main' : '') + '"><span>' + escapeHtml(c.label) + '</span><b>' + escapeHtml(c.v === '' ? '-' : c.v) + '</b></div>'; }).join('') + critHtml(g.crit, g.main) + '</div>' : '') + '</div>';
-  }).join('');
-  return '<div class="sc-hero"><span class="nm">' + escapeHtml(s.title) + '</span>' + (s.desc ? '<span class="ds">' + escapeHtml(s.desc) + '</span>' : '') +
-      '<div class="big"><b>' + escapeHtml(s.total || '-') + '</b>' + (s.totalFull ? '<small>/ ' + s.totalFull + '점</small>' : '') + (s.grade ? '<span class="gr">' + escapeHtml(s.grade) + '</span>' : '') + '</div><span class="tiny">' + escapeHtml(s.studentId + ' ' + s.name) + ' · 최종점수' + (s.grade ? ' · 성취등급' : '') + '</span></div>' +
-    blocks +
-    (s.criteria && s.criteria.length ? '<div class="sc-blk2"><div class="sc-bh"><span>등급 기준</span></div><div class="sc-bb sc-crit">' + s.criteria.map(function (c) { return '<b>' + escapeHtml(c.grade) + '</b><span>' + escapeHtml(c.desc) + '</span>'; }).join('') + '</div></div>' : '') +
-    (s.cmt ? '<div class="sc-blk2"><div class="sc-bh"><span>💬 한 줄 코멘트</span></div><div class="sc-bb">' + (s.cmt.text ? '<div class="sc-kv"><span>내가 쓴 글</span></div><div style="font-size:13px">' + escapeHtml(s.cmt.text) + '</div>' : '<div class="sc-fake">점수에 궁금한 점이 있으면 선생님께 남겨 주세요</div>') +
-      (s.cmt.reply ? '<div class="sc-reply"><b>선생님 답변</b>' + escapeHtml(s.cmt.reply) + '</div>' : '') + '</div></div>' : '');
+  const can = function (g) { return (g.cols && g.cols.length) || (g.crit && g.crit.rows && g.crit.rows.length); };
+  const blocks = s.groups.filter(function (g) { return g.block !== false; });
+  const tiles = s.groups.filter(function (g) { return g.tile; });
+  const firstOpen = (blocks.find(can) || {}).name;
+  const ff = function (g) { return s.showFull && g.full; };
+  let h = '<div class="stc-hero"><span class="nm">' + escapeHtml(s.title) + '</span>' + (s.desc ? '<span class="ds">' + escapeHtml(s.desc) + '</span>' : '') +
+      '<div class="big"><b>' + escapeHtml(s.total || '-') + '</b>' + (s.totalFull ? '<small>/ ' + s.totalFull + '점</small>' : '') + (s.grade ? '<span class="gr">' + escapeHtml(s.grade) + '</span>' : '') + '</div>' +
+      '<span class="who">' + escapeHtml(s.studentId + ' ' + s.name) + ' · 최종점수' + (s.grade ? ' · 성취등급' : '') + '</span></div>';
+  if (tiles.length) h += '<div class="stc-sec">' + stcIcon_('svg:chart') + ' 영역별 총점</div><div class="stc-tiles">' + tiles.map(function (g) {
+    return '<div class="stc-tile"><span>' + stcIcon_(g.icon) + escapeHtml(g.name) + '</span><b>' + escapeHtml(g.main === '' ? '-' : g.main) + (g.full ? '<small> / ' + g.full + '</small>' : '') + '</b></div>';
+  }).join('') + '</div>';
+  let sec = null;
+  blocks.forEach(function (g) {
+    const gs = g.sec || '';
+    if (gs !== sec) {
+      sec = gs;
+      if (sec) { const t = tiles.find(function (x) { return sec.indexOf(x.name) === 0; }); h += '<div class="stc-sec">' + (t ? stcIcon_(t.icon) : '') + ' ' + escapeHtml(sec) + '</div>'; }
+    }
+    const c = can(g), op = c && (open[g.name] != null ? open[g.name] : g.name === firstOpen);
+    h += '<div class="stc-blk"><button type="button" class="stc-bh"' + (c ? ' data-stco="' + escapeHtml(g.name) + '"' : ' disabled') + '><span>' + stcIcon_(g.icon) + escapeHtml(g.name) + (ff(g) ? ' <small>(' + g.full + '점)</small>' : '') + '</span><em>' + escapeHtml(g.main === '' ? '-' : g.main) + (ff(g) ? '<small> / ' + g.full + '</small>' : '') + (c ? '<i>' + (op ? '▴' : '▾') + '</i>' : '') + '</em></button>' +
+      (op ? '<div class="stc-bb">' + g.cols.map(function (x) { return '<div class="stc-kv' + (x.main ? ' main' : '') + '"><span>' + escapeHtml(x.label) + '</span><b>' + escapeHtml(x.v === '' ? '-' : x.v) + '</b></div>'; }).join('') + crit(g.crit, g.main) + '</div>' : '') + '</div>';
+  });
+  if (s.criteria && s.criteria.length) h += '<div class="stc-blk"><div class="stc-bh static"><span>' + stcIcon_('svg:grade') + '등급 기준</span></div><div class="stc-bb stc-crit">' + s.criteria.map(function (c) { return '<b>' + escapeHtml(c.grade) + '</b><span>' + escapeHtml(c.desc) + '</span>'; }).join('') + '</div></div>';
+  if (s.cmt) {
+    const editing = !opt.preview && (!s.cmt.text || opt.editCmt);
+    h += '<div class="stc-blk"><div class="stc-bh static"><span>' + stcIcon_('svg:msg') + '한 줄 코멘트</span></div><div class="stc-bb">' +
+      (editing ? '<textarea id="stcCmt" maxlength="300" rows="2" placeholder="점수에 궁금한 점이 있으면 선생님께 남겨 주세요">' + escapeHtml(s.cmt.text || '') + '</textarea><button type="button" class="btn" id="stcSend" style="margin-top:6px;">선생님께 보내기</button>' :
+        s.cmt.text ? '<div class="stc-mine"><small>내가 쓴 글</small>' + escapeHtml(s.cmt.text) + '</div>' + (s.cmt.reply ? '' : '<p class="hint" style="margin:6px 0 0;">선생님이 답을 달면 알림이 와요.</p>') + (opt.preview ? '' : '<button type="button" class="stc-link" id="stcEdit">고쳐 쓰기</button>') :
+        '<p class="hint" style="margin:0;">점수에 궁금한 점이 있으면 선생님께 남겨 주세요.</p>') +
+      (s.cmt.reply ? '<div class="stc-reply"><b>선생님 답변</b>' + escapeHtml(s.cmt.reply) + '</div>' : '') + '</div></div>';
+  }
+  return h;
 }
+
 function scPreview_() {
   const d = state.scEdit, an = state.scAn, box = document.getElementById('scPhone');
   if (!box || !an || !an.layout) return;
@@ -4606,9 +4714,8 @@ function scPreview_() {
   const inp = document.getElementById('scPvId'); if (inp && document.activeElement !== inp) inp.value = r.id;
   const nm = document.getElementById('scPvName'); if (nm) nm.textContent = r.name;
   state.scPvOpen = state.scPvOpen || {};
-  if (!Object.keys(state.scPvOpen).length && d.groups.length) { const f = d.groups.find(function (g) { return g.on && g.cols.length > 1; }); if (f) state.scPvOpen[f.key] = true; }
-  box.innerHTML = '<div class="sv-phone"><div class="sv-scr sc-scr"><div class="sc-bar"><b class="gugi hwb">혜원포털</b><span>성적</span></div><div class="sc-pvbody">' + scStuHtml_(scViewFrom_(d, an, r.vals), state.scPvOpen) + '</div></div></div>';
-  box.querySelectorAll('[data-scpvo]').forEach(function (b) { b.onclick = function () { const k = b.getAttribute('data-scpvo'); state.scPvOpen[k] = !state.scPvOpen[k]; scPreview_(); }; });
+    box.innerHTML = '<div class="sv-phone"><div class="sv-scr sc-scr"><div class="sc-bar"><b class="gugi hwb">혜원포털</b><span>성적</span></div><div class="sc-pvbody">' + stcHtml_(scViewFrom_(d, an, r.vals), state.scPvOpen, { preview: true }) + '</div></div></div>';
+  box.querySelectorAll('[data-stco]').forEach(function (b) { b.onclick = function () { const k = b.getAttribute('data-stco'); const cur = state.scPvOpen[k]; state.scPvOpen[k] = cur == null ? !b.parentNode.querySelector('.stc-bb') : !cur; scPreview_(); }; });
 }
 async function scSave_(v, status) {
   const d = state.scEdit, err = document.getElementById('scErr');
@@ -4620,7 +4727,7 @@ async function scSave_(v, status) {
   if (status === 'live' && !confirm(d.openAt && Date.parse(d.openAt + ':00+09:00') > Date.now() ? '저장하고 «' + vWhen_(d.openAt) + '»부터 보이도록 공개할까요?' : '저장하고 지금 공개할까요? 대상 학생 «성적» 탭에 바로 보여요.')) return;
   btns.forEach(function (b) { b.disabled = true; });
   const payload = JSON.parse(JSON.stringify(d)); delete payload._for;
-  payload.groups = payload.groups.map(function (g) { return { key: g.key, name: g.name, full: g.full, on: g.on, crit: g.crit, cols: g.cols.map(function (c) { return { c: c.c, h: c.h, label: c.label, on: c.on, main: c.main, pct: c.pct }; }) }; });
+  payload.groups = payload.groups.map(function (g) { return { key: g.key, name: g.name, full: g.full, on: g.on, crit: g.crit, tile: !!g.tile, block: g.block !== false, sec: g.sec || '', icon: g.icon || '', cols: g.cols.map(function (c) { return { c: c.c, h: c.h, label: c.label, on: c.on, main: c.main, pct: c.pct }; }) }; });
   if (status) payload.status = status;
   let r; try { r = await api('saveScoreSheet', { sheet: payload }); } catch (e) { r = null; }
   btns.forEach(function (b) { b.disabled = false; });

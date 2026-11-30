@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v81.1</title>
+<title>혜원포털 v83.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <meta name="description" content="혜원포털 · 과제를 확인하고 제출해요">
 <meta property="og:type" content="website">
@@ -454,6 +454,21 @@
 
   /* 성적 */
   /* 📊 성적표 (v81) */
+  .stc-sec { font-size: 13px; font-weight: 900; color: var(--text2); margin: 12px 2px 6px; display: flex; gap: 6px; align-items: center; }
+  .stc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 4px; }
+  .stc-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; display: grid; gap: 2px; }
+  .stc-tile span { font-size: 12.5px; color: var(--text2); display: flex; gap: 6px; align-items: center; }
+  .stc-tile b { font-size: 26px; font-weight: 900; color: var(--hyewon-emerald); font-variant-numeric: tabular-nums; } .stc-tile b small { font-size: 12.5px; color: var(--text3); }
+  .stc-ii { width: 22px; height: 22px; object-fit: contain; flex: none; display: inline-block; vertical-align: -5px; }
+  .stc-is { width: 17px; height: 17px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+  .stc-ie { font-size: 15px; line-height: 1; width: 19px; text-align: center; flex: none; display: inline-block; }
+  .stc-bh span { display: inline-flex; align-items: center; gap: 6px; }
+  .stc-cgt { display: flex; align-items: center; gap: 4px; }
+  .stc-home { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 2px 12px; align-items: center; width: 100%; text-align: left; background: var(--surface); border: 2px solid #F2B705; border-radius: 16px; padding: 12px 14px; font: inherit; color: var(--text); cursor: pointer; margin: 0 16px 12px; width: calc(100% - 32px); }
+  .stc-home.seen { border-color: var(--border); }
+  .stc-home img, .stc-home .ph { grid-row: span 2; width: 52px; height: 52px; object-fit: contain; }
+  .stc-home .ph { display: grid; place-items: center; color: var(--hyewon-emerald); } .stc-home .ph .stc-is { width: 28px; height: 28px; }
+  .stc-home b { font-size: 15px; font-weight: 800; } .stc-home small { font-size: 12.5px; color: var(--text2); grid-column: 2; } .stc-home .go { grid-row: 1 / span 2; grid-column: 3; color: var(--text3); font-size: 22px; }
   .stc-list { display: grid; gap: 10px; }
   .stc-card { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 10px; text-align: left; background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 16px; font: inherit; color: var(--text); cursor: pointer; }
   .stc-card.new { border-color: #F2B705; }
@@ -478,6 +493,8 @@
   .stc-cg ul { margin: 4px 0 0; padding-left: 17px; font-size: 11.5px; color: var(--text2); }
   .stc-crit { grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 13px; color: var(--text2); display: grid; }
   .stc-bb textarea { width: 100%; box-sizing: border-box; border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 14px; background: var(--bg); color: var(--text); resize: vertical; }
+  .stc-bb textarea { min-height: 0; height: 66px; }
+  #stcSend { background: var(--hyewon-emerald); color: var(--surface); }
   .stc-mine { font-size: 14px; } .stc-mine small { display: block; font-size: 11.5px; color: var(--text3); }
   .stc-reply { background: var(--hyewon-mint); border-radius: 10px; padding: 8px 10px; font-size: 14px; margin-top: 8px; } .stc-reply b { display: block; font-size: 12px; color: var(--hyewon-emerald); }
   .stc-link { border: 0; background: none; color: var(--accent); font: inherit; font-size: 12.5px; font-weight: 700; padding: 6px 0 0; cursor: pointer; justify-self: start; }
@@ -1810,6 +1827,20 @@ async function renderScoreSheets_() {
   }).join('') + '</div><p class="hint" style="text-align:center;margin-top:12px;">점수가 이상하면 성적표 안의 «한 줄 코멘트»로 선생님께 알려 주세요.</p>';
   body.querySelectorAll('[data-scs]').forEach(function (b) { b.onclick = function () { renderScoreSheet_(b.getAttribute('data-scs')); }; });
 }
+// 홈 맨 위 «성적이 나왔어요» 카드 — 공개 중인 성적표마다 하나(아직 안 본 건 노란 테두리 + NEW)
+async function loadMyScoreCard_() {
+  const box = document.getElementById('scoreCardArea');
+  if (!box || !canScoreSheets_() || state.login.open || state.login.preview) return;
+  let r; try { r = await api('getMyScoreSheets', { studentId: state.login.studentId, code: state.login.code }); } catch (e) { r = null; }
+  const b2 = document.getElementById('scoreCardArea'); if (!b2 || !r || !r.success) return;
+  b2.innerHTML = (r.sheets || []).map(function (x) {
+    const when = x.closeAt ? isoDay_(x.closeAt) + '까지' : '';
+    const pic = x.logo ? '<img src="../assets/icons/' + encodeURIComponent(x.logo) + '.webp" alt="">' : '<span class="ph">' + stcIcon_('svg:chart') + '</span>';
+    return '<button type="button" class="stc-home' + (x.seen ? ' seen' : '') + '" data-schome="' + escapeHtml(x.id) + '">' + pic + '<b>' + escapeHtml(x.title) + (x.seen ? '' : '<span class="stc-new">NEW</span>') + '</b><small>' + escapeHtml([x.sub, when].filter(Boolean).join(' · ') || '성적을 확인해 보세요') + '</small><span class="go">›</span></button>';
+  }).join('');
+  b2.querySelectorAll('[data-schome]').forEach(function (el) { el.onclick = function () { renderScoreSheet_(el.getAttribute('data-schome')); }; });
+}
+function isoDay_(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})T/.exec(String(iso || '')); return m ? Number(m[2]) + '월 ' + Number(m[3]) + '일' : ''; }
 function isoNice_(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(String(iso || '')); return m ? Number(m[2]) + '월 ' + Number(m[3]) + '일 ' + m[4] + ':' + m[5] : ''; }
 async function renderScoreSheet_(id) {
   const body = scoreShell_('<div class="loading">불러오는 중…</div>');
@@ -1823,7 +1854,7 @@ async function renderScoreSheet_(id) {
   const s = res.sheet;
   state.stcOpen = state.stcOpen || {};
   const paint = function () {
-    body.innerHTML = back + stcHtml_(s, state.stcOpen);
+    body.innerHTML = back + stcHtml_(s, state.stcOpen, { editCmt: state.stcEditCmt });
     document.getElementById('stcBack').onclick = renderScore_;
     body.querySelectorAll('[data-stco]').forEach(function (b) { b.onclick = function () { const k = b.getAttribute('data-stco'); state.stcOpen[k] = !state.stcOpen[k]; paint(); }; });
     const send = document.getElementById('stcSend');
@@ -1842,38 +1873,69 @@ async function renderScoreSheet_(id) {
   state.stcEditCmt = false;
   paint();
 }
-function stcHtml_(s, open) {
-  const num = function (x) { const n = Number(String(x).replace(/,/g, '')); return String(x).trim() !== '' && isFinite(n) ? n : null; };
+// ---- 성적표 화면 그리기 (학생 화면 · 관리자 미리보기 공통, v83) ----
+// 묶음 설정: tile = «영역별 총점» 칸에 보이기 · block = 아래 세부 칸으로 보이기 · sec = 그 위에 붙는 큰 제목 · icon = 이모지 / img:그림이름 / svg:선아이콘
+const STC_SVG = {
+  chart: '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+  dance: '<circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6-3-3 2-4 4 3 3-1M12 15l4 2 1 4"/>',
+  grade: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
+  msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  ruler: '<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+  ball: '<circle cx="12" cy="12" r="9"/><path d="M3.5 9.5c5 1 12 1 17 0M3.5 14.5c5-1 12-1 17 0M12 3c-3 5-3 13 0 18"/>',
+  run: '<circle cx="14" cy="4.5" r="1.8"/><path d="M6 21l3.5-5 3 2V13l-3-2 2-4 4 3h3M9.5 11L7 13"/>'
+};
+function stcIcon_(k) {
+  k = String(k || '');
+  if (!k) return '';
+  if (k.indexOf('img:') === 0) return '<img class="stc-ii" src="../assets/icons/' + encodeURIComponent(k.slice(4)) + '.webp" alt="">';
+  if (k.indexOf('svg:') === 0) return STC_SVG[k.slice(4)] ? '<svg class="stc-is" viewBox="0 0 24 24">' + STC_SVG[k.slice(4)] + '</svg>' : '';
+  return '<span class="stc-ie">' + escapeHtml(k) + '</span>';
+}
+function stcHtml_(s, open, opt) {
+  opt = opt || {};
+  const num = function (x) { const n = Number(String(x).replace(/[,%]/g, '')); return String(x).trim() !== '' && isFinite(n) ? n : null; };
   const crit = function (c, mainV) {
     if (!c || !(c.rows || []).length) return '';
-    let si = -1; (c.head || []).forEach(function (h, i) { if (/점수/.test(h)) si = i; }); if (si < 0) si = 0;
+    let si = -1; (c.head || []).forEach(function (h, i) { if (/점수/.test(h)) si = i; }); if (si < 0) si = (c.head || []).length > 1 ? (c.head.length - 1) : 0;
     const mv = num(mainV);
-    return '<div class="stc-cg"><div class="stc-cgt">📏 급간표' + (c.title ? ' · ' + escapeHtml(c.title) : '') + '</div><div class="stc-tw"><table><tr>' + (c.head || []).map(function (h) { return '<th>' + escapeHtml(h) + '</th>'; }).join('') + '</tr>' +
+    return '<div class="stc-cg"><div class="stc-cgt">' + stcIcon_('svg:ruler') + ' 급간표' + (c.title ? ' · ' + escapeHtml(c.title) : '') + '</div><div class="stc-tw"><table><tr>' + (c.head || []).map(function (h) { return '<th>' + escapeHtml(h) + '</th>'; }).join('') + '</tr>' +
       c.rows.map(function (r) { const me = mv != null && num(r[si]) === mv; return '<tr' + (me ? ' class="me"' : '') + '>' + r.map(function (x, i) { return '<td>' + escapeHtml(x) + (me && i === r.length - 1 ? ' <span class="mine">◀ 나</span>' : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>' +
       (c.notes ? '<ul>' + c.notes.split('\n').filter(Boolean).map(function (n) { return '<li>' + escapeHtml(n) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
   };
-  const firstOpen = (s.groups.find(function (g) { return g.cols.length || (g.crit && g.crit.rows && g.crit.rows.length); }) || {}).name;
-  const blocks = s.groups.map(function (g) {
-    const can = g.cols.length || (g.crit && g.crit.rows && g.crit.rows.length);
-    const op = can && (open[g.name] != null ? open[g.name] : g.name === firstOpen);
-    return '<div class="stc-blk"><button type="button" class="stc-bh"' + (can ? ' data-stco="' + escapeHtml(g.name) + '"' : ' disabled') + '><span>' + escapeHtml(g.name) + (s.showFull && g.full ? ' <small>(' + g.full + '점)</small>' : '') + '</span><em>' + escapeHtml(g.main === '' ? '-' : g.main) + (s.showFull && g.full ? '<small> / ' + g.full + '</small>' : '') + (can ? '<i>' + (op ? '▴' : '▾') + '</i>' : '') + '</em></button>' +
-      (op ? '<div class="stc-bb">' + g.cols.map(function (c) { return '<div class="stc-kv' + (c.main ? ' main' : '') + '"><span>' + escapeHtml(c.label) + '</span><b>' + escapeHtml(c.v === '' ? '-' : c.v) + '</b></div>'; }).join('') + crit(g.crit, g.main) + '</div>' : '') + '</div>';
-  }).join('');
-  let cmt = '';
+  const can = function (g) { return (g.cols && g.cols.length) || (g.crit && g.crit.rows && g.crit.rows.length); };
+  const blocks = s.groups.filter(function (g) { return g.block !== false; });
+  const tiles = s.groups.filter(function (g) { return g.tile; });
+  const firstOpen = (blocks.find(can) || {}).name;
+  const ff = function (g) { return s.showFull && g.full; };
+  let h = '<div class="stc-hero"><span class="nm">' + escapeHtml(s.title) + '</span>' + (s.desc ? '<span class="ds">' + escapeHtml(s.desc) + '</span>' : '') +
+      '<div class="big"><b>' + escapeHtml(s.total || '-') + '</b>' + (s.totalFull ? '<small>/ ' + s.totalFull + '점</small>' : '') + (s.grade ? '<span class="gr">' + escapeHtml(s.grade) + '</span>' : '') + '</div>' +
+      '<span class="who">' + escapeHtml(s.studentId + ' ' + s.name) + ' · 최종점수' + (s.grade ? ' · 성취등급' : '') + '</span></div>';
+  if (tiles.length) h += '<div class="stc-sec">' + stcIcon_('svg:chart') + ' 영역별 총점</div><div class="stc-tiles">' + tiles.map(function (g) {
+    return '<div class="stc-tile"><span>' + stcIcon_(g.icon) + escapeHtml(g.name) + '</span><b>' + escapeHtml(g.main === '' ? '-' : g.main) + (g.full ? '<small> / ' + g.full + '</small>' : '') + '</b></div>';
+  }).join('') + '</div>';
+  let sec = null;
+  blocks.forEach(function (g) {
+    const gs = g.sec || '';
+    if (gs !== sec) {
+      sec = gs;
+      if (sec) { const t = tiles.find(function (x) { return sec.indexOf(x.name) === 0; }); h += '<div class="stc-sec">' + (t ? stcIcon_(t.icon) : '') + ' ' + escapeHtml(sec) + '</div>'; }
+    }
+    const c = can(g), op = c && (open[g.name] != null ? open[g.name] : g.name === firstOpen);
+    h += '<div class="stc-blk"><button type="button" class="stc-bh"' + (c ? ' data-stco="' + escapeHtml(g.name) + '"' : ' disabled') + '><span>' + stcIcon_(g.icon) + escapeHtml(g.name) + (ff(g) ? ' <small>(' + g.full + '점)</small>' : '') + '</span><em>' + escapeHtml(g.main === '' ? '-' : g.main) + (ff(g) ? '<small> / ' + g.full + '</small>' : '') + (c ? '<i>' + (op ? '▴' : '▾') + '</i>' : '') + '</em></button>' +
+      (op ? '<div class="stc-bb">' + g.cols.map(function (x) { return '<div class="stc-kv' + (x.main ? ' main' : '') + '"><span>' + escapeHtml(x.label) + '</span><b>' + escapeHtml(x.v === '' ? '-' : x.v) + '</b></div>'; }).join('') + crit(g.crit, g.main) + '</div>' : '') + '</div>';
+  });
+  if (s.criteria && s.criteria.length) h += '<div class="stc-blk"><div class="stc-bh static"><span>' + stcIcon_('svg:grade') + '등급 기준</span></div><div class="stc-bb stc-crit">' + s.criteria.map(function (c) { return '<b>' + escapeHtml(c.grade) + '</b><span>' + escapeHtml(c.desc) + '</span>'; }).join('') + '</div></div>';
   if (s.cmt) {
-    const editing = !s.cmt.text || state.stcEditCmt;
-    cmt = '<div class="stc-blk"><div class="stc-bh static"><span>💬 한 줄 코멘트</span></div><div class="stc-bb">' +
+    const editing = !opt.preview && (!s.cmt.text || opt.editCmt);
+    h += '<div class="stc-blk"><div class="stc-bh static"><span>' + stcIcon_('svg:msg') + '한 줄 코멘트</span></div><div class="stc-bb">' +
       (editing ? '<textarea id="stcCmt" maxlength="300" rows="2" placeholder="점수에 궁금한 점이 있으면 선생님께 남겨 주세요">' + escapeHtml(s.cmt.text || '') + '</textarea><button type="button" class="btn" id="stcSend" style="margin-top:6px;">선생님께 보내기</button>' :
-        '<div class="stc-mine"><small>내가 쓴 글</small>' + escapeHtml(s.cmt.text) + '</div>' + (s.cmt.reply ? '' : '<p class="hint" style="margin:6px 0 0;">선생님이 답을 달면 알림이 와요.</p>') + '<button type="button" class="stc-link" id="stcEdit">고쳐 쓰기</button>') +
+        s.cmt.text ? '<div class="stc-mine"><small>내가 쓴 글</small>' + escapeHtml(s.cmt.text) + '</div>' + (s.cmt.reply ? '' : '<p class="hint" style="margin:6px 0 0;">선생님이 답을 달면 알림이 와요.</p>') + (opt.preview ? '' : '<button type="button" class="stc-link" id="stcEdit">고쳐 쓰기</button>') :
+        '<p class="hint" style="margin:0;">점수에 궁금한 점이 있으면 선생님께 남겨 주세요.</p>') +
       (s.cmt.reply ? '<div class="stc-reply"><b>선생님 답변</b>' + escapeHtml(s.cmt.reply) + '</div>' : '') + '</div></div>';
   }
-  return '<div class="stc-hero"><span class="nm">' + escapeHtml(s.title) + '</span>' + (s.desc ? '<span class="ds">' + escapeHtml(s.desc) + '</span>' : '') +
-      '<div class="big"><b>' + escapeHtml(s.total || '-') + '</b>' + (s.totalFull ? '<small>/ ' + s.totalFull + '점</small>' : '') + (s.grade ? '<span class="gr">' + escapeHtml(s.grade) + '</span>' : '') + '</div>' +
-      '<span class="who">' + escapeHtml(s.studentId + ' ' + s.name) + ' · 최종점수' + (s.grade ? ' · 성취등급' : '') + '</span></div>' +
-    blocks +
-    (s.criteria && s.criteria.length ? '<div class="stc-blk"><div class="stc-bh static"><span>등급 기준</span></div><div class="stc-bb stc-crit">' + s.criteria.map(function (c) { return '<b>' + escapeHtml(c.grade) + '</b><span>' + escapeHtml(c.desc) + '</span>'; }).join('') + '</div></div>' : '') +
-    cmt;
+  return h;
 }
+
 async function renderScoreOld_(fromNew) {
   render(
     appbarHtml_('', false) +
@@ -1954,7 +2016,7 @@ function renderToday() {
   render(
     homeHeroHtml_() +
     '<div id="voteArea"></div>' +
-    '<div id="surveyArea"></div>' +
+    '<div id="scoreCardArea"></div><div id="surveyArea"></div>' +
     '<div id="noticeArea" style="padding-top:4px;"></div>' +
     '<div class="extras" id="extras"></div>' +
     stepperHtml_() +
@@ -1978,6 +2040,7 @@ function renderToday() {
   notiRefresh_();
   loadMyVotes_();
   loadMySurveys_();
+  loadMyScoreCard_();
   if (state.openVoteId && state.login && state.login.code) { const vid = state.openVoteId; state.openVoteId = ''; renderVote_(vid); }
   else if (state.openSurveyId && state.login && state.login.code) { const sid = state.openSurveyId; state.openSurveyId = ''; renderSurvey_(sid); }
   else if (!state.goScoreDone && qs('go') === 'score' && state.login && state.login.code) { state.goScoreDone = true; renderScore_(); }
