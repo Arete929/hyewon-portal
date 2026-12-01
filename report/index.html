@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v89.1</title>
+<title>혜원포털 v90.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <meta name="description" content="혜원포털 · 과제를 확인하고 제출해요">
 <meta property="og:type" content="website">
@@ -100,13 +100,13 @@
   .otp input { font-family: 'GeekbleMalrangiche', 'Noto Sans KR', sans-serif; font-weight: 400; }   /* 학번·학생코드 칸 — 긱블말랑이체 */
   #otpCode { gap: 4px; }   /* 학생코드 9칸은 띄우지 않고 붙여서, 칸마다 가로를 넓게 */
   #otpCode input { max-width: 50px; aspect-ratio: auto; height: 53px; font-size: 18px; border-radius: 10px; }   /* 세로는 학번 칸과 같게 */
-  .login-photo { position: relative; height: 270px; margin-top: 0; overflow: hidden; flex-shrink: 0; }
+  .login-photo { position: relative; height: 200px; margin-top: 0; overflow: hidden; flex-shrink: 0; }
   .login-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 36% 30%; }
   .login-photo:after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(to bottom, rgba(255,252,246,0) 0%, rgba(255,252,246,.85) 70%, var(--bg) 100%); }
   .login-card { padding-top: 26px; box-shadow: 0 10px 30px rgba(24,58,53,.12); border-color: rgba(229,234,231,.8); background: rgba(255,255,255,.97); }
   @media (min-width: 640px) { .login-photo { height: 340px; } }
   /* 세로 화면: 세로 체육관 그림을 더 크게(위쪽 절반쯤) · 가로 화면: 가로 그림 */
-  @media (orientation: portrait) { .login-photo { height: calc(54vh / var(--uiz, 1)); max-height: 640px; min-height: 270px; } .login-photo img { object-position: 30% 42%; } }
+  @media (orientation: portrait) { .login-photo { height: calc(30vh / var(--uiz, 1)); max-height: 380px; min-height: 180px; } .login-photo img { object-position: 30% 42%; } }
   @media (orientation: landscape) and (min-width: 900px) { .login-photo { height: calc(46vh / var(--uiz, 1)); min-height: 340px; } .login-photo img { object-position: 50% 40%; } }
   input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47,111,237,0.12); }
   .hint { font-size: 12px; color: var(--text3); }
