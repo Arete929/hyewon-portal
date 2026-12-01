@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v89.3</title>
+<title>혜원포털 v91.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -1145,6 +1145,10 @@
   .sc-pvbody .stc-reply { background: #E3F3EC; border-left: 4px solid #087A55; border-radius: 8px; padding: 8px 11px; margin: 8px 0 0 16px; font-size: 14px; color: #14231F; overflow-wrap: anywhere; }
   .sc-pvbody .stc-reply b { display: block; font-size: 11.5px; color: #087A55; margin-bottom: 2px; }
   html[data-theme="dark"] .stc-mine { background: rgba(255,255,255,.06); color: var(--text); } html[data-theme="dark"] .stc-reply { background: rgba(53,211,200,.12); color: var(--text); } html[data-theme="dark"] .stc-reply b { color: #35D3C8; }
+  .stc-memo { background: #FFF6D6; border: 1px solid #F2D27A; border-radius: 12px; padding: 9px 12px; font-size: 13px; line-height: 1.6; color: #3B3420; margin: 0 2px 12px; }
+  .stc-memo .h { font-weight: 800; color: #9A6400; font-size: 12.5px; display: flex; justify-content: space-between; gap: 8px; } .stc-memo .h span { font-weight: 500; color: #B08A3A; }
+  .stc-memo ul { margin: 3px 0 0; padding-left: 18px; }
+  html[data-theme="dark"] .stc-memo { background: rgba(242,183,5,.12); border-color: rgba(242,183,5,.35); color: var(--text); } html[data-theme="dark"] .stc-memo .h { color: #F2C46B; }
 </style>
 </head>
 <body>
@@ -3729,7 +3733,7 @@ function portalStatsHtml_(st) {
     '</div>';
 }
 // 웹 화면이 기대하는 서버 버전 — 서버 배포(GitHub Actions)가 실패해 서버가 뒤처지면 현황 맨 위에 알려요
-const WEB_EXPECTS_SERVER = 89;
+const WEB_EXPECTS_SERVER = 91;
 function serverBehindHtml_(v) {
   v = Number(v) || 0;
   if (!v || v >= WEB_EXPECTS_SERVER) return '';
@@ -4378,7 +4382,7 @@ function scReplace_(nv) {
   if (i >= 0) state.scores[i] = nv; else state.scores.push(nv);
 }
 function scBlank_() {
-  return { logo: '', title: '', desc: '', src: '', tab: '', targets: [], openAt: '', closeAt: '', floor: true, showFull: true, showCut: true, word: '이상', cmt: false, totalFull: 100, cut: null, groups: [] };
+  return { logo: '', notice: '', noticeAt: '', title: '', desc: '', src: '', tab: '', targets: [], openAt: '', closeAt: '', floor: true, showFull: true, showCut: true, word: '이상', cmt: false, totalFull: 100, cut: null, groups: [] };
 }
 async function renderScoreDetail(id, tab, presetSrc) {
   state.nav = 'score';
@@ -4498,6 +4502,7 @@ async function scEdit_(body, v, keep) {
       '<div id="scFound">' + found + '</div>' +
       '<div class="vf"><label>성적표 이름</label><input id="scTitle" type="text" maxlength="80" value="' + escapeHtml(d.title) + '" placeholder="예) 2026 2학년 2학기 체육 수행평가"></div>' +
       '<div class="vf"><label>안내</label><input id="scDesc" type="text" maxlength="400" value="' + escapeHtml(d.desc || '') + '" placeholder="학생 화면 점수 위에 보여요 (안 써도 돼요)"></div>' +
+      '<div class="vf vf-top"><label>수정 안내</label><div style="flex:1;min-width:0;display:grid;gap:6px;"><textarea id="scNotice" rows="2" maxlength="400" placeholder="한 줄에 하나 · 예) 킨볼노트 계산 오류 수정 (비우면 안 보여요)">' + escapeHtml(d.notice || '') + '</textarea><input id="scNoticeAt" type="text" maxlength="40" value="' + escapeHtml(d.noticeAt || '') + '" placeholder="언제 고쳤는지 (예: 12월 1일 16:30 이후)"><span class="hint">학생 홈 카드 아래와 성적표 맨 위에 노란 «📝 수정 안내»로 보여요.</span></div></div>' +
       '<div class="vf"><label>홈 카드 그림</label><div class="vseg" id="scLogo"><button type="button" data-val="" class="' + (!d.logo ? 'on' : '') + '">없음</button><button type="button" data-val="kinball-logo" class="' + (d.logo === 'kinball-logo' ? 'on' : '') + '"><img src="../assets/icons/kinball-logo.webp" alt="" style="width:26px;height:26px;vertical-align:-8px"> KIN-BALL</button><button type="button" data-val="kinball" class="' + (d.logo === 'kinball' ? 'on' : '') + '"><img src="../assets/icons/kinball.webp" alt="" style="width:24px;height:24px;vertical-align:-7px"> 킨볼</button></div></div>' +
       '<div class="vf"><label></label><span class="hint">공개 중이면 학생 홈 맨 위에 «' + escapeHtml(d.title || '성적표 이름') + '» 카드가 떠요(안 본 학생은 NEW).</span></div></div>' +
     (lay ? '<div class="card vcard"><div class="vstep"><i>2</i>학생에게 보일 칸<small>★ = 묶음 점수(제목 옆에 크게) · 칸 이름은 두 번 눌러 바꿔요</small></div><div id="scGroups"></div>' +
@@ -4523,6 +4528,8 @@ async function scEdit_(body, v, keep) {
   body.querySelectorAll('[data-sctab]').forEach(function (b) { b.onclick = function () { const t = b.getAttribute('data-sctab'); if (t === d.tab) return; if (d.groups.length && !confirm('«' + t + '» 탭으로 바꿀까요? 고른 칸 설정은 새로 정해요.')) return; d.groups = []; scTouch_(); scAnalyze_(t); }; });
   document.getElementById('scTitle').oninput = function () { d.title = this.value; scTouch_(); };
   document.getElementById('scDesc').oninput = function () { d.desc = this.value; scTouch_(); };
+  document.getElementById('scNotice').oninput = function () { d.notice = this.value; scTouch_(); };
+  document.getElementById('scNoticeAt').oninput = function () { d.noticeAt = this.value; scTouch_(); };
   document.querySelectorAll('#scLogo button').forEach(function (b) { b.onclick = function () { d.logo = b.getAttribute('data-val'); document.querySelectorAll('#scLogo button').forEach(function (x) { x.classList.toggle('on', x === b); }); scTouch_(); }; });
   document.getElementById('scSave').onclick = function () { scSave_(v, ''); };
   const sl = document.getElementById('scSaveLive'); if (sl) sl.onclick = function () { scSave_(v, 'live'); };
@@ -4670,7 +4677,7 @@ function scCrit_(cut, word) {
 }
 function scViewFrom_(d, an, row) {
   const cols = an.layout.cols, at = function (c) { return c >= 0 ? String(row[c] == null ? '' : row[c]).trim() : ''; };
-  return { title: d.title || '(성적표 이름)', desc: d.desc, studentId: at(cols.id), name: at(cols.name), total: at(cols.total), totalFull: d.totalFull, grade: at(cols.grade), showFull: d.showFull !== false,
+  return { notice: d.notice || '', noticeAt: d.noticeAt || '', title: d.title || '(성적표 이름)', desc: d.desc, studentId: at(cols.id), name: at(cols.name), total: at(cols.total), totalFull: d.totalFull, grade: at(cols.grade), showFull: d.showFull !== false,
     groups: d.groups.filter(function (g) { return g.on && !g.missing; }).map(function (g) {
       const main = g.cols.find(function (c) { return c.main; }) || g.cols[g.cols.length - 1];
       return { key: g.key, name: g.name, full: g.full, main: main ? scFmt_(row[main.c], main.pct, d.floor) : '', sec: g.sec || '', tile: !!g.tile, block: g.block !== false, icon: g.icon || '',
@@ -4720,6 +4727,7 @@ function stcHtml_(s, open, opt) {
   let h = '<div class="stc-hero"><span class="nm">' + escapeHtml(s.title) + '</span>' + (s.desc ? '<span class="ds">' + escapeHtml(s.desc) + '</span>' : '') +
       '<div class="big"><b>' + escapeHtml(s.total || '-') + '</b>' + (s.totalFull ? '<small>/ ' + s.totalFull + '점</small>' : '') + (s.grade ? '<span class="gr">' + escapeHtml(s.grade) + '</span>' : '') + '</div>' +
       '<span class="who">' + escapeHtml(s.studentId + ' ' + s.name) + ' · 최종점수' + (s.grade ? ' · 성취등급' : '') + '</span></div>';
+  h += (s.notice ? '<div class="stc-memo"><div class="h">📝 수정 안내' + (s.noticeAt ? '<span>' + escapeHtml(s.noticeAt) + '</span>' : '') + '</div><ul>' + String(s.notice).split('\n').filter(Boolean).map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ul></div>' : '');
   if (tiles.length) h += '<div class="stc-sec">' + stcIcon_('svg:chart') + ' 영역별 총점</div><div class="stc-tiles">' + tiles.map(function (g) {
     return '<div class="stc-tile"><span>' + stcIcon_(g.icon) + escapeHtml(g.name) + '</span><b>' + escapeHtml(g.main === '' ? '-' : g.main) + (g.full ? '<small> / ' + g.full + '</small>' : '') + '</b></div>';
   }).join('') + '</div>';
