@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v91.1</title>
+<title>혜원포털 v92.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -3733,7 +3733,7 @@ function portalStatsHtml_(st) {
     '</div>';
 }
 // 웹 화면이 기대하는 서버 버전 — 서버 배포(GitHub Actions)가 실패해 서버가 뒤처지면 현황 맨 위에 알려요
-const WEB_EXPECTS_SERVER = 91;
+const WEB_EXPECTS_SERVER = 92;
 function serverBehindHtml_(v) {
   v = Number(v) || 0;
   if (!v || v >= WEB_EXPECTS_SERVER) return '';
@@ -4392,7 +4392,7 @@ async function renderScoreDetail(id, tab, presetSrc) {
   if (!state.scEdit || state.scEdit._for !== (id || 'new') || !state.scDirty) {
     state.scEdit = v ? Object.assign(scBlank_(), JSON.parse(JSON.stringify(v))) : scBlank_();
     if (!v && presetSrc) state.scEdit.src = presetSrc;
-    state.scEdit._for = id || 'new'; state.scDirty = false; state.scAn = null; state.scPv = 0; state.scCritOpen = '';
+    state.scEdit._for = id || 'new'; state.scDirty = false; state.scAn = null; state.scNoticeTyped = false; state.scPv = 0; state.scCritOpen = '';
   }
   state.scTab = v ? (tab || state.scTab || 'edit') : 'edit';
   const st = scSt_(v ? v.state : 'hidden');
@@ -4502,7 +4502,7 @@ async function scEdit_(body, v, keep) {
       '<div id="scFound">' + found + '</div>' +
       '<div class="vf"><label>성적표 이름</label><input id="scTitle" type="text" maxlength="80" value="' + escapeHtml(d.title) + '" placeholder="예) 2026 2학년 2학기 체육 수행평가"></div>' +
       '<div class="vf"><label>안내</label><input id="scDesc" type="text" maxlength="400" value="' + escapeHtml(d.desc || '') + '" placeholder="학생 화면 점수 위에 보여요 (안 써도 돼요)"></div>' +
-      '<div class="vf vf-top"><label>수정 안내</label><div style="flex:1;min-width:0;display:grid;gap:6px;"><textarea id="scNotice" rows="2" maxlength="400" placeholder="한 줄에 하나 · 예) 킨볼노트 계산 오류 수정 (비우면 안 보여요)">' + escapeHtml(d.notice || '') + '</textarea><input id="scNoticeAt" type="text" maxlength="40" value="' + escapeHtml(d.noticeAt || '') + '" placeholder="언제 고쳤는지 (예: 12월 1일 16:30 이후)"><span class="hint">학생 홈 카드 아래와 성적표 맨 위에 노란 «📝 수정 안내»로 보여요.</span></div></div>' +
+      '<div class="vf vf-top"><label>수정 안내</label><div style="flex:1;min-width:0;display:grid;gap:6px;"><textarea id="scNotice" rows="2" maxlength="400" placeholder="한 줄에 하나 · 예) 킨볼노트 계산 오류 수정 (비우면 안 보여요)">' + escapeHtml(d.notice || '') + '</textarea><div class="vrow"><input id="scNoticeAt" type="text" maxlength="40" value="' + escapeHtml(d.noticeAt || '') + '" placeholder="언제 고쳤는지 (예: 12월 1일(화) 16:30 수정)"><button type="button" class="btn-outline btn-sm" id="scNoticeNow">🕒 지금 시각</button></div><span class="hint">학생 홈 카드 아래와 성적표 맨 위에 노란 «📝 수정 안내»로 보여요.</span></div></div>' +
       '<div class="vf"><label>홈 카드 그림</label><div class="vseg" id="scLogo"><button type="button" data-val="" class="' + (!d.logo ? 'on' : '') + '">없음</button><button type="button" data-val="kinball-logo" class="' + (d.logo === 'kinball-logo' ? 'on' : '') + '"><img src="../assets/icons/kinball-logo.webp" alt="" style="width:26px;height:26px;vertical-align:-8px"> KIN-BALL</button><button type="button" data-val="kinball" class="' + (d.logo === 'kinball' ? 'on' : '') + '"><img src="../assets/icons/kinball.webp" alt="" style="width:24px;height:24px;vertical-align:-7px"> 킨볼</button></div></div>' +
       '<div class="vf"><label></label><span class="hint">공개 중이면 학생 홈 맨 위에 «' + escapeHtml(d.title || '성적표 이름') + '» 카드가 떠요(안 본 학생은 NEW).</span></div></div>' +
     (lay ? '<div class="card vcard"><div class="vstep"><i>2</i>학생에게 보일 칸<small>★ = 묶음 점수(제목 옆에 크게) · 칸 이름은 두 번 눌러 바꿔요</small></div><div id="scGroups"></div>' +
@@ -4530,6 +4530,11 @@ async function scEdit_(body, v, keep) {
   document.getElementById('scDesc').oninput = function () { d.desc = this.value; scTouch_(); };
   document.getElementById('scNotice').oninput = function () { d.notice = this.value; scTouch_(); };
   document.getElementById('scNoticeAt').oninput = function () { d.noticeAt = this.value; scTouch_(); };
+  const nowLabel = function () { const t = new Date(Date.now() + 9 * 3600000), w = '일월화수목금토'.charAt(t.getUTCDay()); return (t.getUTCMonth() + 1) + '월 ' + t.getUTCDate() + '일(' + w + ') ' + String(t.getUTCHours()).padStart(2, '0') + ':' + String(t.getUTCMinutes()).padStart(2, '0') + ' 수정'; };
+  document.getElementById('scNoticeNow').onclick = function () { d.noticeAt = nowLabel(); document.getElementById('scNoticeAt').value = d.noticeAt; scTouch_(); };
+  // 안내 글을 고치면(날짜 칸을 직접 쓰지 않았을 때) 지금 시각을 자동으로 넣어요
+  document.getElementById('scNotice').addEventListener('change', function () { if (this.value.trim() && !state.scNoticeTyped) { d.noticeAt = nowLabel(); document.getElementById('scNoticeAt').value = d.noticeAt; scTouch_(); } });
+  document.getElementById('scNoticeAt').addEventListener('input', function () { state.scNoticeTyped = true; });
   document.querySelectorAll('#scLogo button').forEach(function (b) { b.onclick = function () { d.logo = b.getAttribute('data-val'); document.querySelectorAll('#scLogo button').forEach(function (x) { x.classList.toggle('on', x === b); }); scTouch_(); }; });
   document.getElementById('scSave').onclick = function () { scSave_(v, ''); };
   const sl = document.getElementById('scSaveLive'); if (sl) sl.onclick = function () { scSave_(v, 'live'); };
