@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v93.1</title>
+<title>혜원포털 v94.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -370,6 +370,11 @@
   .rp-add { border: 2px dashed #A5DDEB; background: #fff; border-radius: 10px; color: #0E7490; font: inherit; font-weight: 800; font-size: 12.5px; cursor: pointer; min-height: 110px; } .rp-add small { display: block; font-weight: 500; color: #8A9894; font-size: 10.5px; margin-top: 3px; }
   .rp-phr { display: flex; flex-wrap: wrap; gap: 5px; } .rp-phr .sc-chip { cursor: default; } .rp-phr .sc-x { font-size: 14px; padding: 0 0 0 4px; }
   .stc-reply.rp { background: transparent; border-left: 0; padding: 0; margin: 10px 0 0 4px; }
+  .ds-r { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 4px; border-top: 1px solid #EEF2EF; cursor: pointer; } .ds-r:first-of-type { border-top: 0; }
+  .ds-r:hover { background: #F7FAF8; border-radius: 10px; }
+  .ds-ic { width: 46px; height: 46px; object-fit: contain; } .ds-ic.e { display: grid; place-items: center; font-size: 26px; background: #F4FBFD; border-radius: 12px; }
+  .ds-t { display: grid; gap: 2px; min-width: 0; } .ds-t b { font-size: 14.5px; } .ds-t small { font-size: 12px; color: #5F6F6B; }
+  .ds-bar { display: block; height: 6px; background: #E3EBE6; border-radius: 3px; overflow: hidden; margin-top: 3px; max-width: 320px; } .ds-bar i { display: block; height: 100%; background: #0E7490; }
   /* 📊 성적 (v81) */
   .btn.sc-bg, .sc-bg { background: #0E7490; color: #fff; }
   .sc-new { color: #0E7490; border-color: #A5DDEB; background: #F4FBFD; }
@@ -3733,7 +3738,7 @@ function portalStatsHtml_(st) {
     '</div>';
 }
 // 웹 화면이 기대하는 서버 버전 — 서버 배포(GitHub Actions)가 실패해 서버가 뒤처지면 현황 맨 위에 알려요
-const WEB_EXPECTS_SERVER = 93;
+const WEB_EXPECTS_SERVER = 94;
 function serverBehindHtml_(v) {
   v = Number(v) || 0;
   if (!v || v >= WEB_EXPECTS_SERVER) return '';
@@ -6087,14 +6092,38 @@ function paintHomeDash_(box, head, st, tabs, open, stats) {
   '</div>';
   box.innerHTML = head +
     '<div class="d2">' +
-      '<div class="d2-main">' + kpis + table + dashCalendar_(tabs) + '</div>' +
+      '<div class="d2-main">' + kpis + table + '<div id="dashScore"></div>' + dashCalendar_(tabs) + '</div>' +
       '<div class="d2-side">' + focus + portalMini_(st, tabs) + '</div>' +
     '</div>';
   wireDashGo_();
   wireDashAcc_(box, tabs);
+  dashScore_();
   box.querySelectorAll('[data-sig]').forEach(function (b2) { b2.onclick = sigClick_; });
   saveDashCache_('body', box.innerHTML.slice(head.length));
   paintSignal_();
+}
+
+// ---------- 홈: 공개 중인 성적표(성적 탭까지 안 가도 보이게) ----------
+async function dashScore_() {
+  const paint = function (list) {
+    const box = document.getElementById('dashScore'); if (!box) return;
+    const live = (list || []).filter(function (v) { return v.state === 'open' || v.state === 'wait'; });
+    if (!live.length) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="dcard"><div class="dc-h">📊 공개 중인 성적<a href="#" data-dsall>성적 →</a></div>' + live.map(function (v) {
+      const p = v.total ? Math.round(v.viewed / v.total * 100) : 0;
+      const ic = /^kinball/.test(v.logo || '') ? '<img src="../assets/icons/kinball-logo.webp" alt="" class="ds-ic">' : '<span class="ds-ic e">📊</span>';
+      return '<div class="ds-r" data-dsid="' + escapeHtml(v.id) + '" role="button">' + ic + '<div class="ds-t"><b>' + escapeHtml(v.title) + '</b>' +
+        '<small>' + (v.state === 'wait' ? '⏳ ' + escapeHtml(vWhen_(v.openAt)) + ' 공개 예정' : '● 공개 중') + (v.closeAt ? ' · ' + escapeHtml(vWhen_(v.closeAt)) + '까지' : '') + ' · ' + escapeHtml(v.targetsLabel || '') + '</small>' +
+        '<span class="ds-bar"><i style="width:' + p + '%"></i></span><small>열어 본 학생 ' + v.viewed + ' / ' + v.total + '명 (' + p + '%)</small></div>' +
+        '<div class="ds-c">' + (v.cmtWait ? '<b class="chip bad">💬 답 기다림 ' + v.cmtWait + '</b>' : v.cmtN ? '<b class="chip">💬 ' + v.cmtN + ' · 모두 답함</b>' : '<b class="chip">💬 0</b>') + '</div></div>';
+    }).join('') + '</div>';
+    box.querySelectorAll('[data-dsid]').forEach(function (el) { el.onclick = function () { renderScoreDetail(el.getAttribute('data-dsid'), 'status'); }; });
+    const all = box.querySelector('[data-dsall]'); if (all) all.onclick = function (e) { e.preventDefault(); renderScores(); };
+  };
+  if (state.scores) paint(state.scores);
+  let r; try { r = await api('listScoreSheets'); } catch (e) { r = null; }
+  if (!r || !r.success) return;
+  state.scores = r.sheets || []; paint(state.scores);
 }
 
 // ---------- 명단: 학생명단 시트에서 가져오기 ----------
