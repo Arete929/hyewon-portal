@@ -3999,7 +3999,7 @@ async function svEdit_(body, v) {
   body.innerHTML = '<div class="vg"><div>' +
     '<div class="card vcard"><div class="vstep"><i>1</i>어떤 설문인가요?</div>' +
       '<div class="vf"><label>설문 이름</label><input id="svTitle" type="text" maxlength="80" value="' + escapeHtml(d.title) + '" placeholder="예) 3학년 졸업여행 설문"></div>' +
-      '<div class="vf"><label>설명</label><textarea id="svDesc" rows="2" maxlength="600" placeholder="학생 화면 맨 위에 보여요 (안 써도 돼요)">' + escapeHtml(d.desc) + '</textarea></div>' +
+      '<div class="vf"><label>설명</label><textarea id="svDesc" rows="2" maxlength="600" style="resize:vertical;overflow:hidden" placeholder="학생 화면 맨 위에 보여요 (안 써도 돼요)">' + escapeHtml(d.desc) + '</textarea></div>' +
       '<div class="vf"><label>글자 크기</label><div class="vseg sv-dsz" id="svDsz">' + [1, 2, 3, 4, 5].map(function (k) { return '<button type="button" data-val="' + k + '" class="' + ((d.descSize || 3) === k ? 'on' : '') + '" style="font-size:' + (10 + k * 1.5) + 'px">' + k + (k === 1 ? ' <small>작게</small>' : k === 3 ? ' <small>보통</small>' : k === 5 ? ' <small>크게</small>' : '') + '</button>'; }).join('') + '</div></div>' +
       '<div class="vf"><label>기간</label><div class="vrow"><input type="datetime-local" id="svOpen" value="' + escapeHtml(d.openAt) + '" title="비우면 «열기»를 누를 때 바로 열려요"><span>~</span><input type="datetime-local" id="svClose" value="' + escapeHtml(d.closeAt) + '" title="비우면 «지금 닫기»를 누를 때까지 열려 있어요"></div></div>' +
       '<div class="vf"><label></label><span class="hint">여는 시각을 비우면 «열기»를 누르는 순간 열리고, 닫는 시각을 비우면 «지금 닫기»를 누를 때까지 열려 있어요.</span></div></div>' +
@@ -4016,7 +4016,8 @@ async function svEdit_(body, v) {
       '<div class="hint" id="svDirty" style="color:#B26A00;margin-top:6px;text-align:right;">' + (state.svDirty ? '● 저장하지 않은 변경이 있어요' : '') + '</div><div class="msg error" id="svErr" style="display:none;margin-top:8px;"></div>' +
     '</div></div>';
   document.getElementById('svTitle').oninput = function () { d.title = this.value; svTouch_(); };
-  document.getElementById('svDesc').oninput = function () { d.desc = this.value; svTouch_(); };
+  const sdta = document.getElementById('svDesc'), sdfit = function () { sdta.style.height = 'auto'; sdta.style.height = Math.max(sdta.scrollHeight + 3, 56) + 'px'; }; requestAnimationFrame(sdfit);
+  sdta.oninput = function () { d.desc = this.value; sdfit(); svTouch_(); };
   document.querySelectorAll('#svDsz button').forEach(function (b) { b.onclick = function () { d.descSize = Number(b.getAttribute('data-val')); document.querySelectorAll('#svDsz button').forEach(function (x) { x.classList.toggle('on', x === b); }); svTouch_(); }; });
   document.getElementById('svOpen').onchange = function () { d.openAt = this.value; svTouch_(); };
   document.getElementById('svClose').onchange = function () { d.closeAt = this.value; svTouch_(); };
