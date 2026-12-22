@@ -2422,6 +2422,17 @@ function ttlFlow_(el, flow) {
   el.innerHTML = '<i>' + escapeHtml(t) + '</i><i aria-hidden="true">' + escapeHtml(t) + '</i>';
   el.style.setProperty('--ttl-d', Math.max(7, Math.round(i.offsetWidth / 28)) + 's');
 }
+// 설명 꾸미기 — 혜원온 보드 «전달사항 쓰기»와 같은 규칙: 번호(1️⃣~5️⃣)는 들여쓰지 않고, ✅ 1단계 · ☑️ 2단계 · ✔️ 3단계는 단계마다 EM 공백 한 칸 들여써요.
+// 번호·기호가 하나도 없는 설명은 그대로 둬요(예전 설명 모양 그대로).
+const SV_KEYCAPS = ['1\uFE0F\u20E3', '2\uFE0F\u20E3', '3\uFE0F\u20E3', '4\uFE0F\u20E3', '5\uFE0F\u20E3', '6\uFE0F\u20E3', '7\uFE0F\u20E3', '8\uFE0F\u20E3', '9\uFE0F\u20E3', '\uD83D\uDD1F'];
+const SV_NUM_RE = /^\s*(?:[0-9]\uFE0F?\u20E3|\uD83D\uDD1F)\s*/;
+const SV_LEVEL_RE = /^\s*(\u2705|\u2611\uFE0F?|\u2714\uFE0F?)\s*/;
+function svLineLevel_(t) { if (SV_NUM_RE.test(t)) return 0; const m = SV_LEVEL_RE.exec(t); if (!m) return 1; return m[1].charAt(0) === '\u2705' ? 1 : (m[1].charAt(0) === '\u2611' ? 2 : 3); }
+function svIndent_(v) {
+  const L = String(v || '').split('\n');
+  if (!L.some(function (l) { return SV_NUM_RE.test(l) || SV_LEVEL_RE.test(l); })) return String(v || '');
+  return L.map(function (l) { if (!l.trim()) return l; const t = l.replace(/^\s+/, ''); return new Array(svLineLevel_(t) + 1).join('\u2003') + t; }).join('\n');
+}
 function paintSurvey_() {
   const S = state.survey, v = S.v, n = v.qs.length, i = S.i, q = v.qs[i], a = S.ans[q.id], peek = isPeek_();
   const img = function (id) { return id && v.imgs && v.imgs[id] ? v.imgs[id] : ''; };
@@ -2460,7 +2471,7 @@ function paintSurvey_() {
     appbarHtml_(v.title, true) +
     '<div class="main sv-main" style="padding-top:14px;">' +
       '<div class="sv-prog"><div class="sv-pgt"><b>' + (i + 1) + '</b> / ' + n + '<span>' + (v.closeAt ? '⏰ ' + escapeHtml(voteWhen_(v.closeAt)) + ' 마감' : '') + '</span></div><div class="sv-pgb"><i style="width:' + Math.round((i + 1) / n * 100) + '%"></i></div></div>' +
-      (i === 0 && v.desc ? '<div class="v-memo sv-memo" style="font-size:' + ([12, 13.5, 15.5, 18, 21][(Number(v.descSize) || 3) - 1] || 13.5) + 'px">' + escapeHtml(v.desc) + '</div>' : '') +
+      (i === 0 && v.desc ? '<div class="v-memo sv-memo" style="font-size:' + ([12, 13.5, 15.5, 18, 21][(Number(v.descSize) || 3) - 1] || 13.5) + 'px">' + escapeHtml(svIndent_(v.desc)) + '</div>' : '') +
       (i === 0 && v.doneAt ? '<div class="v-prev sv-prev">✏️ ' + escapeHtml(String(v.doneAt).slice(5)) + '에 제출한 답이에요. 고쳐서 다시 제출할 수 있어요.</div>' : '') +
       '<div class="card sv-qc"><h2>' + (i + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text) + '</span>' + (q.req ? '' : ' <em>(안 해도 돼요)</em>') + '</h2><p class="hint" style="margin:2px 0 12px;">' + svRule_(q) + '</p>' +
         (img(q.img) ? '<img class="sv-qimg" alt="" src="' + escapeHtml(img(q.img)) + '">' : '') + field + '</div>' +

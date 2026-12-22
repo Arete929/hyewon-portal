@@ -460,6 +460,8 @@
   .pv-note { font-size: 10px; color: #8A9894; text-align: center; margin: 4px 0 0; }
   .pv-sel { display: flex; justify-content: space-between; align-items: center; gap: 6px; border: 1.5px solid #E3E8E6; background: #fff; border-radius: 10px; padding: 9px 10px; font-size: 12.5px; font-weight: 800; color: #8A9894; } .pv-sel.has { border-color: #E8590C; background: #FFF6EE; color: #14231F; } .pv-sel small { color: #E8590C; font-weight: 900; white-space: nowrap; }
   .pv-sheet { margin-top: 8px; border-radius: 12px 12px 0 0; box-shadow: 0 -4px 14px rgba(0,0,0,.1); background: #fff; padding: 8px 8px 4px; display: grid; } .pv-sheet b { font-size: 10.5px; color: #8A9894; margin: 0 2px 2px; } .pv-sheet button { border: 0; border-bottom: 1px solid #F1ECE4; background: none; font: inherit; font-size: 12px; font-weight: 700; text-align: left; padding: 7px 4px; cursor: pointer; } .pv-sheet button.on { color: #E8590C; font-weight: 900; }
+  .sv-dtl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: #5F6F6B; margin-top: -2px; } .sv-dtl span { margin: 0 2px 0 6px; } .sv-dtl span:first-child { margin-left: 0; }
+  .sv-dtl button { border: 1px solid #DCE6E0; background: #fff; border-radius: 9px; min-width: 32px; height: 30px; padding: 0 7px; font: inherit; font-size: 14px; cursor: pointer; } .sv-dtl button:hover { border-color: #FB923C; background: #FFF6EE; }
   .sv-pvdesc { margin: 10px 10px 0; background: #FFF6EE; border: 1px solid #FCDCC4; color: #5A3B22; border-radius: 12px; padding: 9px 11px; line-height: 1.6; white-space: pre-wrap; }
   .ttl-wrap { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
   .ttl-flow { display: block; white-space: nowrap !important; overflow: hidden !important; text-overflow: clip !important; min-width: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 92%, transparent); }
@@ -4016,6 +4018,8 @@ async function svEdit_(body, v) {
     '<div class="card vcard"><div class="vstep"><i>1</i>어떤 설문인가요?</div>' +
       '<div class="vf"><label>설문 이름</label><input id="svTitle" type="text" maxlength="80" value="' + escapeHtml(d.title) + '" placeholder="예) 3학년 졸업여행 설문"></div>' +
       '<div class="vf"><label>설명</label><textarea id="svDesc" rows="2" maxlength="600" style="resize:vertical;overflow:hidden" placeholder="학생 화면 맨 위에 보여요 (안 써도 돼요)">' + escapeHtml(d.desc) + '</textarea></div>' +
+      '<div class="vf"><label></label><div class="sv-dtl" id="svDTools"><span>번호</span>' + SV_KEYCAPS.slice(0, 5).map(function (e, k) { return '<button type="button" data-svdn="' + k + '" title="' + (k + 1) + '번 — 고른 줄 앞에(여러 줄이면 차례로)">' + e + '</button>'; }).join('') + '<button type="button" data-svdn="-1" title="번호 빼기">빼기</button>' +
+        '<span>기호</span>' + [['\u2705', '1단계'], ['\u2611\uFE0F', '2단계(한 칸 들여쓰기)'], ['\u2714\uFE0F', '3단계(두 칸 들여쓰기)']].map(function (x) { return '<button type="button" data-svdl="' + x[0] + '" title="' + x[1] + '">' + x[0] + '</button>'; }).join('') + '<button type="button" data-svdl="" title="기호 빼기">빼기</button></div></div>' +
       '<div class="vf"><label>글자 크기</label><div class="vseg sv-dsz" id="svDsz">' + [1, 2, 3, 4, 5].map(function (k) { return '<button type="button" data-val="' + k + '" class="' + ((d.descSize || 3) === k ? 'on' : '') + '" style="font-size:' + (10 + k * 1.5) + 'px">' + k + (k === 1 ? ' <small>작게</small>' : k === 3 ? ' <small>보통</small>' : k === 5 ? ' <small>크게</small>' : '') + '</button>'; }).join('') + '</div></div>' +
       '<div class="vf"><label>기간</label><div class="vrow"><input type="datetime-local" id="svOpen" value="' + escapeHtml(d.openAt) + '" title="비우면 «열기»를 누를 때 바로 열려요"><span>~</span><input type="datetime-local" id="svClose" value="' + escapeHtml(d.closeAt) + '" title="비우면 «지금 닫기»를 누를 때까지 열려 있어요"></div></div>' +
       '<div class="vf"><label></label><span class="hint">여는 시각을 비우면 «열기»를 누르는 순간 열리고, 닫는 시각을 비우면 «지금 닫기»를 누를 때까지 열려 있어요.</span></div></div>' +
@@ -4034,6 +4038,11 @@ async function svEdit_(body, v) {
   document.getElementById('svTitle').oninput = function () { d.title = this.value; svTouch_(); };
   const sdta = document.getElementById('svDesc'), sdfit = function () { sdta.style.height = 'auto'; sdta.style.height = Math.max(sdta.scrollHeight + 3, 56) + 'px'; }; requestAnimationFrame(sdfit);
   sdta.oninput = function () { d.desc = this.value; sdfit(); svTouch_(); };
+  sdta.addEventListener('blur', function () { const x = svIndent_(sdta.value); if (x !== sdta.value) { sdta.value = x; d.desc = x; sdfit(); svTouch_(); } });
+  document.querySelectorAll('#svDTools button').forEach(function (b) {
+    b.onmousedown = function (e) { e.preventDefault(); };
+    b.onclick = function () { if (b.hasAttribute('data-svdn')) svApplyNum_(sdta, +b.getAttribute('data-svdn')); else svApplyLevel_(sdta, b.getAttribute('data-svdl')); d.desc = sdta.value; sdfit(); svTouch_(); };
+  });
   document.querySelectorAll('#svDsz button').forEach(function (b) { b.onclick = function () { d.descSize = Number(b.getAttribute('data-val')); document.querySelectorAll('#svDsz button').forEach(function (x) { x.classList.toggle('on', x === b); }); svTouch_(); }; });
   document.getElementById('svOpen').onchange = function () { d.openAt = this.value; svTouch_(); };
   document.getElementById('svClose').onchange = function () { d.closeAt = this.value; svTouch_(); };
@@ -4260,6 +4269,37 @@ function ttlFlow_(el, flow) {
   el.innerHTML = '<i>' + escapeHtml(t) + '</i><i aria-hidden="true">' + escapeHtml(t) + '</i>';
   el.style.setProperty('--ttl-d', Math.max(7, Math.round(i.offsetWidth / 28)) + 's');
 }
+// 설명 꾸미기 — 혜원온 보드 «전달사항 쓰기»와 같은 규칙: 번호(1️⃣~5️⃣)는 들여쓰지 않고, ✅ 1단계 · ☑️ 2단계 · ✔️ 3단계는 단계마다 EM 공백 한 칸 들여써요.
+// 번호·기호가 하나도 없는 설명은 그대로 둬요(예전 설명 모양 그대로).
+const SV_KEYCAPS = ['1\uFE0F\u20E3', '2\uFE0F\u20E3', '3\uFE0F\u20E3', '4\uFE0F\u20E3', '5\uFE0F\u20E3', '6\uFE0F\u20E3', '7\uFE0F\u20E3', '8\uFE0F\u20E3', '9\uFE0F\u20E3', '\uD83D\uDD1F'];
+const SV_NUM_RE = /^\s*(?:[0-9]\uFE0F?\u20E3|\uD83D\uDD1F)\s*/;
+const SV_LEVEL_RE = /^\s*(\u2705|\u2611\uFE0F?|\u2714\uFE0F?)\s*/;
+function svLineLevel_(t) { if (SV_NUM_RE.test(t)) return 0; const m = SV_LEVEL_RE.exec(t); if (!m) return 1; return m[1].charAt(0) === '\u2705' ? 1 : (m[1].charAt(0) === '\u2611' ? 2 : 3); }
+function svIndent_(v) {
+  const L = String(v || '').split('\n');
+  if (!L.some(function (l) { return SV_NUM_RE.test(l) || SV_LEVEL_RE.test(l); })) return String(v || '');
+  return L.map(function (l) { if (!l.trim()) return l; const t = l.replace(/^\s+/, ''); return new Array(svLineLevel_(t) + 1).join('\u2003') + t; }).join('\n');
+}
+function svSetLines_(ta, v, ls, le, out, caret) {
+  const head = v.slice(0, ls), before = head ? head.split('\n').length - 1 : 0;
+  const L = svIndent_(head + out.join('\n') + v.slice(le)).split('\n'); let st = 0;
+  for (let i = 0; i < before; i++) st += L[i].length + 1;
+  const en = st + L.slice(before, before + out.length).join('\n').length;
+  ta.value = L.join('\n'); ta.focus(); ta.setSelectionRange(caret ? en : st, en);
+}
+function svApplyNum_(ta, k) {   // 고른 줄 앞에 1️⃣ 2️⃣ …(여러 줄이면 차례로). 이미 그 번호면 빼요. k<0이면 번호 빼기
+  const v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, ls = v.lastIndexOf('\n', a - 1) + 1; let le = v.indexOf('\n', b); if (le < 0) le = v.length;
+  const lines = v.slice(ls, le).split('\n'), one = lines.length === 1; let n = 0;
+  const want = lines.map(function (l) { return (l.trim() || one) ? (k >= 0 && k + n < SV_KEYCAPS.length ? SV_KEYCAPS[k + n++] : (n++, '')) : ''; });
+  const allHave = k >= 0 && lines.every(function (l, i) { if (!l.trim()) return !one; const m = SV_NUM_RE.exec(l); return !!want[i] && !!m && m[0].trim() === want[i]; });
+  svSetLines_(ta, v, ls, le, lines.map(function (l, i) { if (!l.trim() && !one) return l; const body = l.replace(SV_LEVEL_RE, '').replace(SV_NUM_RE, '').replace(/^\s+/, ''); return (k >= 0 && !allHave && want[i]) ? want[i] + ' ' + body : body; }), a === b);
+}
+function svApplyLevel_(ta, emoji) {   // 고른 줄 앞에 ✅·☑️·✔️. 이미 그 기호면 빼요. ''이면 기호 빼기
+  const v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, ls = v.lastIndexOf('\n', a - 1) + 1; let le = v.indexOf('\n', b); if (le < 0) le = v.length;
+  const lines = v.slice(ls, le).split('\n');
+  const allHave = emoji && lines.every(function (l) { const m = SV_LEVEL_RE.exec(l); return m && m[1].charAt(0) === emoji.charAt(0); });
+  svSetLines_(ta, v, ls, le, lines.map(function (l) { const body = l.replace(SV_LEVEL_RE, '').replace(SV_NUM_RE, '').replace(/^\s+/, ''); return (emoji && !allHave) ? emoji + ' ' + body : body; }), a === b);
+}
 function svPreview_() {
   const d = state.svEdit, box = document.getElementById('svPhone'), tabs = document.getElementById('svPvTabs'); if (!d || !box) return;
   const n = d.qs.length; if (state.svPv == null || state.svPv > n) state.svPv = 0;
@@ -4272,7 +4312,7 @@ function svPreview_() {
   else {
     const q = d.qs[pv], a = P[q.id] = P[q.id] || { p: [], t: '' };
     const rule = q.kind === 'one' ? '하나만 골라요' : q.kind === 'multi' ? (q.pickExact ? '꼭 ' : '최대 ') + q.pick + '개 골라요' : '글로 적어요';
-    mid = (pv === 0 && d.desc ? '<div class="sv-pvdesc" style="font-size:' + SV_DSZ[(d.descSize || 3) - 1] * 0.8 + 'px">' + escapeHtml(d.desc) + '</div>' : '') + '<div class="sv-body"><h4>' + (pv + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text || '물어볼 내용') + '</span>' + (q.req ? '' : ' <em class="sv-opt">(안 해도 돼요)</em>') + '</h4><p>' + rule + ' · ' + (pv + 1) + '/' + n + '</p>' +
+    mid = (pv === 0 && d.desc ? '<div class="sv-pvdesc" style="font-size:' + SV_DSZ[(d.descSize || 3) - 1] * 0.8 + 'px">' + escapeHtml(svIndent_(d.desc)) + '</div>' : '') + '<div class="sv-body"><h4>' + (pv + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text || '물어볼 내용') + '</span>' + (q.req ? '' : ' <em class="sv-opt">(안 해도 돼요)</em>') + '</h4><p>' + rule + ' · ' + (pv + 1) + '/' + n + '</p>' +
       (q.img ? '<img class="sv-pvq" alt="" data-svsrc="' + escapeHtml(q.img) + '">' : '');
     if (q.kind === 'text') mid += q.lines === 'one' ? '<input class="sv-pvt" placeholder="여기에 적어요">' : '<textarea class="sv-pvt" rows="4" placeholder="여기에 적어요"></textarea>';
     else {
