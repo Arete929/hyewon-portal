@@ -461,6 +461,10 @@
   .pv-sel { display: flex; justify-content: space-between; align-items: center; gap: 6px; border: 1.5px solid #E3E8E6; background: #fff; border-radius: 10px; padding: 9px 10px; font-size: 12.5px; font-weight: 800; color: #8A9894; } .pv-sel.has { border-color: #E8590C; background: #FFF6EE; color: #14231F; } .pv-sel small { color: #E8590C; font-weight: 900; white-space: nowrap; }
   .pv-sheet { margin-top: 8px; border-radius: 12px 12px 0 0; box-shadow: 0 -4px 14px rgba(0,0,0,.1); background: #fff; padding: 8px 8px 4px; display: grid; } .pv-sheet b { font-size: 10.5px; color: #8A9894; margin: 0 2px 2px; } .pv-sheet button { border: 0; border-bottom: 1px solid #F1ECE4; background: none; font: inherit; font-size: 12px; font-weight: 700; text-align: left; padding: 7px 4px; cursor: pointer; } .pv-sheet button.on { color: #E8590C; font-weight: 900; }
   .sv-pvdesc { margin: 10px 10px 0; background: #FFF6EE; border: 1px solid #FCDCC4; color: #5A3B22; border-radius: 12px; padding: 9px 11px; line-height: 1.6; white-space: pre-wrap; }
+  .ttl-wrap { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+  .ttl-flow { display: block; white-space: nowrap !important; overflow: hidden !important; text-overflow: clip !important; min-width: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 92%, transparent); }
+  .ttl-flow i { display: inline-block; font-style: normal; padding-right: 48px; animation: ttlmq var(--ttl-d, 9s) linear infinite; }
+  @keyframes ttlmq { 0%, 14% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
   .sv-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .sv-cards.txt { grid-template-columns: 1fr; }
   .sv-card { background: #fff; border-radius: 12px; overflow: hidden; border: 2px solid transparent; box-shadow: 0 1px 3px rgba(0,0,0,.06); position: relative; padding: 0; font: inherit; text-align: left; cursor: pointer; color: #14231F; }
   .sv-card img, .sv-card .noimg { width: 100%; height: 74px; object-fit: cover; display: grid; place-items: center; background: #F1F5F3; color: #8A9894; font-size: 20px; }
@@ -3909,7 +3913,7 @@ const SV_DSZ = [12, 13.5, 15.5, 18, 21];   // 설명 글자 크기 1~5 (학생 �
 const SV_UI = { list: ['① 펼친 목록', '보기를 한눈에 · 2~6개일 때'], grid: ['② 버튼 바둑판', '짧은 보기가 많을 때 · 6~12개'], sheet: ['③ 눌러서 펼치기', '누르면 아래에서 목록이 올라와요 · 보기가 아주 많을 때'], wheel: ['④ 스크롤 휠', '돌려서 골라요 · 날짜·시간·숫자처럼 차례가 있는 보기'], scale: ['⑤ 점수 척도', '1~5 같은 만족도·동의 정도 · 보기는 숫자로 저절로 만들어져요'] };
 function svScaleOps_(q, n) { q.scaleN = n; q.ops = []; for (let i = 1; i <= n; i++) q.ops.push({ id: 'n' + i, label: String(i), img: '' }); }
 function svBlank_() {
-  return { title: '', desc: '', descSize: 3, targets: [], openAt: '', closeAt: '', anonymous: false, allowEdit: true, showResult: false, notifyOpen: true, opNum: true,
+  return { title: '', desc: '', descSize: 3, targets: [], openAt: '', closeAt: '', anonymous: false, allowEdit: true, showResult: false, notifyOpen: true, opNum: true, titleFlow: false,
     qs: [svNewQ_('one')] };
 }
 function svNewQ_(kind) {
@@ -4017,7 +4021,7 @@ async function svEdit_(body, v) {
       '<div class="vf"><label></label><span class="hint">여는 시각을 비우면 «열기»를 누르는 순간 열리고, 닫는 시각을 비우면 «지금 닫기»를 누를 때까지 열려 있어요.</span></div></div>' +
     '<div class="card vcard"><div class="vstep"><i>2</i>누가 답하나요?<small id="svTCount"></small></div><div id="svTargets"></div>' +
       '<div class="vf" style="margin-top:8px;"><label>이름</label><div class="vseg" id="svAnon"><button type="button" data-val="0" class="' + (!d.anonymous ? 'on' : '') + '">이름 보이기 <small>누가 뭐라고 답했는지 봐요</small></button><button type="button" data-val="1" class="' + (d.anonymous ? 'on' : '') + '">익명 <small>결과만 봐요</small></button></div></div>' +
-      '<div class="vf vf-top"><label>그 밖에</label><div class="vtogs">' + tog('opNum', '보기 앞에 번호 보이기', '1. 2. 3.') + tog('allowEdit', '기간 안에는 다시 들어와 고칠 수 있어요') + tog('showResult', '끝나면 학생도 결과 보기', '고르기 문항만') + tog('notifyOpen', '열릴 때 학생에게 알림', '알림을 켠 학생만') + '</div></div></div>' +
+      '<div class="vf vf-top"><label>그 밖에</label><div class="vtogs">' + tog('opNum', '보기 앞에 번호 보이기', '1. 2. 3.') + tog('titleFlow', '긴 제목은 띠로 흐르게', '끄면 줄바꿈해서 다 보여요') + tog('allowEdit', '기간 안에는 다시 들어와 고칠 수 있어요') + tog('showResult', '끝나면 학생도 결과 보기', '고르기 문항만') + tog('notifyOpen', '열릴 때 학생에게 알림', '알림을 켠 학생만') + '</div></div></div>' +
     '<div class="card vcard"><div class="vstep"><i>3</i>무엇을 물어볼까요?<small id="svQCount"></small></div><div id="svQs"></div>' +
       '<div class="sv-add"><button type="button" data-svaddq="one">＋ 하나 고르기</button><button type="button" data-svaddq="multi">＋ 여러 개 고르기</button><button type="button" data-svaddq="text">＋ 글로 답하기</button></div></div>' +
     '</div><div class="vside">' +
@@ -4243,6 +4247,19 @@ function svCheck_(d) {
   return '';
 }
 // 미리보기: 학생 휴대폰 화면 그대로(고른 것은 저장 안 됨)
+// 긴 제목: flow=true면 넘칠 때만 옆으로 흐르는 띠, 아니면 줄바꿈해서 전체 보기
+function ttlFlow_(el, flow) {
+  if (!el) return;
+  const t = el.getAttribute('data-ttl') || el.textContent; el.setAttribute('data-ttl', t);
+  el.classList.remove('ttl-flow', 'ttl-wrap'); el.textContent = t;
+  let still = false; try { still = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (!flow || still) { el.classList.add('ttl-wrap'); return; }
+  el.classList.add('ttl-flow'); el.innerHTML = '<i>' + escapeHtml(t) + '</i>';
+  const i = el.firstChild;
+  if (i.offsetWidth <= el.clientWidth + 1) { el.classList.remove('ttl-flow'); el.classList.add('ttl-wrap'); el.textContent = t; return; }
+  el.innerHTML = '<i>' + escapeHtml(t) + '</i><i aria-hidden="true">' + escapeHtml(t) + '</i>';
+  el.style.setProperty('--ttl-d', Math.max(7, Math.round(i.offsetWidth / 28)) + 's');
+}
 function svPreview_() {
   const d = state.svEdit, box = document.getElementById('svPhone'), tabs = document.getElementById('svPvTabs'); if (!d || !box) return;
   const n = d.qs.length; if (state.svPv == null || state.svPv > n) state.svPv = 0;
@@ -4275,6 +4292,7 @@ function svPreview_() {
   }
   box.innerHTML = '<div class="sv-phone"><div class="sv-scr">' + top + mid + '<div class="sv-foot"><button type="button" class="b1" data-svpvgo="-1"' + (pv ? '' : ' disabled') + '>‹ 이전</button><button type="button" class="b2" data-svpvgo="1"' + (pv >= n ? ' disabled' : '') + '>' + (pv === n - 1 ? '제출하기' : '다음 ›') + '</button></div></div></div>';
   box.querySelectorAll('img[data-svsrc]').forEach(function (im) { svImgLoad_(im.getAttribute('data-svsrc'), im); });
+  ttlFlow_(box.querySelector('.sv-top b'), d.titleFlow);
   box.querySelectorAll('[data-svpvgo]').forEach(function (b) { b.onclick = function () { state.svPv = Math.max(0, Math.min(n, pv + +b.getAttribute('data-svpvgo'))); svPreview_(); }; });
   box.querySelectorAll('[data-svpvp]').forEach(function (b) { b.onclick = function () {
     const q = d.qs[pv], a = P[q.id], id = b.getAttribute('data-svpvp'), i = a.p.indexOf(id);

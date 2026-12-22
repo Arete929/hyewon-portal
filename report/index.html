@@ -193,6 +193,10 @@
   .sv-o.on { border-color: #E8590C; background: #FFF6EE; } .sv-o.on .vo-c { background: #E8590C; border-color: #E8590C; }
   .sv-ops.img .sv-o { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; }
   .sv-ops.img .sv-o img, .sv-ops.img .sv-noimg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: grid; place-items: center; background: #F1F5F3; color: #9AA8A4; font-size: 26px; }
+  .ttl-wrap { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+  .ttl-flow { display: block; white-space: nowrap !important; overflow: hidden !important; text-overflow: clip !important; min-width: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 92%, transparent); }
+  .ttl-flow i { display: inline-block; font-style: normal; padding-right: 48px; animation: ttlmq var(--ttl-d, 9s) linear infinite; }
+  @keyframes ttlmq { 0%, 14% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
   .sv-on { color: #E8590C; font-weight: 900; margin-right: 2px; }
   .sv-ops.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .sv-ops.grid .sv-o { justify-content: center; text-align: center; padding: 13px 8px; gap: 6px; } .sv-ops.grid .sv-o .vo-c { display: none; } .sv-ops.grid .sv-o.on { background: #E8590C; color: #fff; } .sv-ops.grid .sv-o.on .sv-on { color: #FFE2CC; }
   .sv-scale { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; } .sv-sc { height: 52px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); font: inherit; font-size: 17px; font-weight: 900; color: var(--text); cursor: pointer; padding: 0; } .sv-sc.on { background: #E8590C; border-color: #E8590C; color: #fff; }
@@ -2405,6 +2409,19 @@ function svProblem_(q, a) {
   if (q.req && !svAnswered_(q, a)) return q.kind === 'text' ? '답을 적어 주세요.' : '하나 이상 골라 주세요.';
   return '';
 }
+// 긴 제목: flow=true면 넘칠 때만 옆으로 흐르는 띠, 아니면 줄바꿈해서 전체 보기
+function ttlFlow_(el, flow) {
+  if (!el) return;
+  const t = el.getAttribute('data-ttl') || el.textContent; el.setAttribute('data-ttl', t);
+  el.classList.remove('ttl-flow', 'ttl-wrap'); el.textContent = t;
+  let still = false; try { still = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (!flow || still) { el.classList.add('ttl-wrap'); return; }
+  el.classList.add('ttl-flow'); el.innerHTML = '<i>' + escapeHtml(t) + '</i>';
+  const i = el.firstChild;
+  if (i.offsetWidth <= el.clientWidth + 1) { el.classList.remove('ttl-flow'); el.classList.add('ttl-wrap'); el.textContent = t; return; }
+  el.innerHTML = '<i>' + escapeHtml(t) + '</i><i aria-hidden="true">' + escapeHtml(t) + '</i>';
+  el.style.setProperty('--ttl-d', Math.max(7, Math.round(i.offsetWidth / 28)) + 's');
+}
 function paintSurvey_() {
   const S = state.survey, v = S.v, n = v.qs.length, i = S.i, q = v.qs[i], a = S.ans[q.id], peek = isPeek_();
   const img = function (id) { return id && v.imgs && v.imgs[id] ? v.imgs[id] : ''; };
@@ -2454,6 +2471,7 @@ function paintSurvey_() {
     '</div>' + footerHtml_() + bottombarHtml_('home')
   );
   const back = wireChrome_(); if (back) back.onclick = function (e) { e.preventDefault(); renderToday(); };
+  ttlFlow_(document.querySelector('#backBtn2 span'), v.titleFlow);
   const msg = function (t) { const m = document.getElementById('svMsg'); m.textContent = t; m.classList.toggle('on', !!t); };
   const repaint = function () { const y = window.scrollY; paintSurvey_(); window.scrollTo(0, y); };
   document.querySelectorAll('[data-svp]').forEach(function (b) {
@@ -2537,6 +2555,7 @@ function renderSurveyDone_(mode) {
   );
   requestAnimationFrame(function () { const ok = document.querySelector('.v-done'); if (ok) ok.classList.add('on'); });
   const back = wireChrome_(); if (back) back.onclick = function (e) { e.preventDefault(); renderToday(); };
+  ttlFlow_(document.querySelector('#backBtn2 span'), state.survey && state.survey.v && state.survey.v.titleFlow);
   const ed = document.getElementById('svEdit'); if (ed) ed.onclick = function () { S.i = 0; paintSurvey_(); window.scrollTo(0, 0); };
   document.getElementById('svHome').onclick = function () { renderToday(); };
 }
