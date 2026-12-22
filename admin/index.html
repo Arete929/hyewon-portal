@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v94.3</title>
+<title>혜원포털 v95.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -233,6 +233,7 @@
   .vrecent div { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #F1F5F3; font-size: 13px; } .vrecent span { color: #8A9894; }
   @media (max-width: 900px) { .vg, .vg2 { grid-template-columns: 1fr; } .vside { position: static; } .vtypes, .vkinds { grid-template-columns: 1fr; } .vf { grid-template-columns: 1fr; gap: 6px; } }
   /* 📋 설문 (v79) */
+  .nl { white-space: pre-line; }
   .sv-wrap { --sv: #E8590C; --sv-bg: #FFF4EC; }
   .btn.sv-bg, .sv-bg { background: #E8590C; }
   .sv-new { color: #E8590C; border-color: #FDC9A8; background: #FFFAF6; }
@@ -251,7 +252,7 @@
   .sv-q.on { border-color: #FB923C; box-shadow: 0 0 0 3px rgba(251,146,60,.14); background: #fff; }
   .sv-qh { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .sv-qh .qn { font-weight: 900; color: #E8590C; font-size: 14px; white-space: nowrap; }
-  .sv-qh input { flex: 1 1 240px; min-width: 0; border: 1.5px solid #DCE6E0; border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 14px; background: #fff; }
+  .sv-qh input, .sv-qh textarea { flex: 1 1 240px; min-height: 0; resize: none; overflow: hidden; line-height: 1.5; min-width: 0; border: 1.5px solid #DCE6E0; border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 14px; background: #fff; }
   .sv-qh .x { border: 0; background: none; color: #8A9894; font-size: 15px; cursor: pointer; padding: 4px; } .sv-qh .x:disabled { opacity: .3; cursor: default; }
   .sv-kind { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 10px 0 2px; }
   .sv-kind button { padding: 6px 12px; border-radius: 999px; border: 1px solid #DCE6E0; font: inherit; font-size: 12.5px; font-weight: 800; background: #fff; color: #3B4A46; cursor: pointer; }
@@ -444,11 +445,12 @@
   .sv-scr { border-radius: 26px; overflow: hidden; background: #F3F7F5; height: 560px; display: flex; flex-direction: column; }
   .sv-top { background: #0F3B34; color: #fff; padding: 14px 14px 12px; }
   .sv-top .who { display: inline-block; font-size: 11px; font-weight: 800; background: rgba(255,255,255,.14); border-radius: 999px; padding: 2px 9px; }
-  .sv-top b { display: block; font-size: 15px; margin-top: 8px; } .sv-top small { display: block; font-size: 11px; opacity: .8; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sv-top b { display: block; font-size: 15px; margin-top: 8px; } .sv-top small { display: block; font-size: 11px; opacity: .8; margin-top: 2px; white-space: pre-line; }
   .sv-top .pg { height: 5px; background: rgba(255,255,255,.18); border-radius: 3px; margin-top: 10px; overflow: hidden; } .sv-top .pg i { display: block; height: 100%; background: #FFD84A; }
   .sv-body { padding: 14px; flex: 1; overflow-y: auto; } .sv-body h4 { margin: 0 0 4px; font-size: 15px; line-height: 1.45; } .sv-body p { margin: 0 0 10px; font-size: 11.5px; color: #5F6F6B; }
   .sv-opt { font-style: normal; font-size: 11px; color: #8A9894; font-weight: 600; }
   .sv-pvq { width: 100%; max-height: 120px; object-fit: contain; border-radius: 10px; background: #fff; margin-bottom: 8px; display: block; }
+  .sv-on { color: #E8590C; font-weight: 900; margin-right: 2px; }
   .sv-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .sv-cards.txt { grid-template-columns: 1fr; }
   .sv-card { background: #fff; border-radius: 12px; overflow: hidden; border: 2px solid transparent; box-shadow: 0 1px 3px rgba(0,0,0,.06); position: relative; padding: 0; font: inherit; text-align: left; cursor: pointer; color: #14231F; }
   .sv-card img, .sv-card .noimg { width: 100%; height: 74px; object-fit: cover; display: grid; place-items: center; background: #F1F5F3; color: #8A9894; font-size: 20px; }
@@ -3760,7 +3762,7 @@ function portalStatsHtml_(st) {
     '</div>';
 }
 // 웹 화면이 기대하는 서버 버전 — 서버 배포(GitHub Actions)가 실패해 서버가 뒤처지면 현황 맨 위에 알려요
-const WEB_EXPECTS_SERVER = 94;
+const WEB_EXPECTS_SERVER = 95;
 function serverBehindHtml_(v) {
   v = Number(v) || 0;
   if (!v || v >= WEB_EXPECTS_SERVER) return '';
@@ -3893,8 +3895,9 @@ const SV_KIND = { one: '● 하나 고르기', multi: '☑ 여러 개 고르기'
 const SV_OTHER = '__o';
 const SVIMG = {};   // 그림 ID → data URL
 function svUid_(p) { return p + Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 6); }
+const SV_DSZ = [12, 13.5, 15.5, 18, 21];   // 설명 글자 크기 1~5 (학생 화면 px)
 function svBlank_() {
-  return { title: '', desc: '', targets: [], openAt: '', closeAt: '', anonymous: false, allowEdit: true, showResult: false, notifyOpen: true,
+  return { title: '', desc: '', descSize: 3, targets: [], openAt: '', closeAt: '', anonymous: false, allowEdit: true, showResult: false, notifyOpen: true, opNum: true,
     qs: [svNewQ_('one')] };
 }
 function svNewQ_(kind) {
@@ -3997,11 +4000,12 @@ async function svEdit_(body, v) {
     '<div class="card vcard"><div class="vstep"><i>1</i>어떤 설문인가요?</div>' +
       '<div class="vf"><label>설문 이름</label><input id="svTitle" type="text" maxlength="80" value="' + escapeHtml(d.title) + '" placeholder="예) 3학년 졸업여행 설문"></div>' +
       '<div class="vf"><label>설명</label><textarea id="svDesc" rows="2" maxlength="600" placeholder="학생 화면 맨 위에 보여요 (안 써도 돼요)">' + escapeHtml(d.desc) + '</textarea></div>' +
+      '<div class="vf"><label>글자 크기</label><div class="vseg sv-dsz" id="svDsz">' + [1, 2, 3, 4, 5].map(function (k) { return '<button type="button" data-val="' + k + '" class="' + ((d.descSize || 3) === k ? 'on' : '') + '" style="font-size:' + (10 + k * 1.5) + 'px">' + k + (k === 1 ? ' <small>작게</small>' : k === 3 ? ' <small>보통</small>' : k === 5 ? ' <small>크게</small>' : '') + '</button>'; }).join('') + '</div></div>' +
       '<div class="vf"><label>기간</label><div class="vrow"><input type="datetime-local" id="svOpen" value="' + escapeHtml(d.openAt) + '" title="비우면 «열기»를 누를 때 바로 열려요"><span>~</span><input type="datetime-local" id="svClose" value="' + escapeHtml(d.closeAt) + '" title="비우면 «지금 닫기»를 누를 때까지 열려 있어요"></div></div>' +
       '<div class="vf"><label></label><span class="hint">여는 시각을 비우면 «열기»를 누르는 순간 열리고, 닫는 시각을 비우면 «지금 닫기»를 누를 때까지 열려 있어요.</span></div></div>' +
     '<div class="card vcard"><div class="vstep"><i>2</i>누가 답하나요?<small id="svTCount"></small></div><div id="svTargets"></div>' +
       '<div class="vf" style="margin-top:8px;"><label>이름</label><div class="vseg" id="svAnon"><button type="button" data-val="0" class="' + (!d.anonymous ? 'on' : '') + '">이름 보이기 <small>누가 뭐라고 답했는지 봐요</small></button><button type="button" data-val="1" class="' + (d.anonymous ? 'on' : '') + '">익명 <small>결과만 봐요</small></button></div></div>' +
-      '<div class="vf vf-top"><label>그 밖에</label><div class="vtogs">' + tog('allowEdit', '기간 안에는 다시 들어와 고칠 수 있어요') + tog('showResult', '끝나면 학생도 결과 보기', '고르기 문항만') + tog('notifyOpen', '열릴 때 학생에게 알림', '알림을 켠 학생만') + '</div></div></div>' +
+      '<div class="vf vf-top"><label>그 밖에</label><div class="vtogs">' + tog('opNum', '보기 앞에 번호 보이기', '1. 2. 3.') + tog('allowEdit', '기간 안에는 다시 들어와 고칠 수 있어요') + tog('showResult', '끝나면 학생도 결과 보기', '고르기 문항만') + tog('notifyOpen', '열릴 때 학생에게 알림', '알림을 켠 학생만') + '</div></div></div>' +
     '<div class="card vcard"><div class="vstep"><i>3</i>무엇을 물어볼까요?<small id="svQCount"></small></div><div id="svQs"></div>' +
       '<div class="sv-add"><button type="button" data-svaddq="one">＋ 하나 고르기</button><button type="button" data-svaddq="multi">＋ 여러 개 고르기</button><button type="button" data-svaddq="text">＋ 글로 답하기</button></div></div>' +
     '</div><div class="vside">' +
@@ -4013,6 +4017,7 @@ async function svEdit_(body, v) {
     '</div></div>';
   document.getElementById('svTitle').oninput = function () { d.title = this.value; svTouch_(); };
   document.getElementById('svDesc').oninput = function () { d.desc = this.value; svTouch_(); };
+  document.querySelectorAll('#svDsz button').forEach(function (b) { b.onclick = function () { d.descSize = Number(b.getAttribute('data-val')); document.querySelectorAll('#svDsz button').forEach(function (x) { x.classList.toggle('on', x === b); }); svTouch_(); }; });
   document.getElementById('svOpen').onchange = function () { d.openAt = this.value; svTouch_(); };
   document.getElementById('svClose').onchange = function () { d.closeAt = this.value; svTouch_(); };
   document.querySelectorAll('#svAnon button').forEach(function (b) { b.onclick = function () { d.anonymous = b.getAttribute('data-val') === '1'; document.querySelectorAll('#svAnon button').forEach(function (x) { x.classList.toggle('on', x === b); }); svTouch_(); }; });
@@ -4065,7 +4070,7 @@ function svQs_() {
           '<label class="vtog"><input type="checkbox" data-svother' + (q.other ? ' checked' : '') + '><span class="vsw"></span>«기타(직접 쓰기)» 보기 넣기</label></div>';
     }
     return '<div class="sv-q' + (state.svPv === qi ? ' on' : '') + '" data-svq="' + qi + '"><div class="sv-qh"><span class="qn">문항 ' + (qi + 1) + '</span>' +
-        '<input type="text" maxlength="300" data-svqt value="' + escapeHtml(q.text) + '" placeholder="물어볼 내용 (예: 졸업여행으로 가고 싶은 곳은?)">' +
+        '<textarea rows="1" maxlength="300" data-svqt placeholder="물어볼 내용 (예: 졸업여행으로 가고 싶은 곳은?) · Enter로 줄바꿈">' + escapeHtml(q.text) + '</textarea>' +
         '<button type="button" class="x" data-svqmv="-1"' + (qi ? '' : ' disabled') + ' title="위로">↑</button><button type="button" class="x" data-svqmv="1"' + (qi < d.qs.length - 1 ? '' : ' disabled') + ' title="아래로">↓</button>' +
         (d.qs.length > 1 ? '<button type="button" class="x" data-svqdel title="이 문항 지우기">✕</button>' : '') + '</div>' +
       '<div class="sv-kind">' + kinds + '<span class="req"><label class="vtog"><input type="checkbox" data-svreq' + (q.req ? ' checked' : '') + '><span class="vsw"></span>꼭 답하기</label></span></div>' +
@@ -4078,7 +4083,7 @@ function svQs_() {
     const qi = +qel.getAttribute('data-svq'), q = d.qs[qi];
     const rerender = function () { svTouch_(); svQs_(); };
     qel.addEventListener('focusin', function () { if (state.svPv !== qi) { state.svPv = qi; box.querySelectorAll('.sv-q').forEach(function (x) { x.classList.toggle('on', x === qel); }); svPreview_(); } });
-    qel.querySelector('[data-svqt]').oninput = function () { q.text = this.value; svTouch_(); };
+    const qta = qel.querySelector('[data-svqt]'), qfit = function () { qta.style.height = 'auto'; qta.style.height = (qta.scrollHeight + 3) + 'px'; }; requestAnimationFrame(qfit); qta.oninput = function () { q.text = this.value; qfit(); svTouch_(); };
     qel.querySelectorAll('[data-svkind]').forEach(function (b) { b.onclick = function () {
       const k = b.getAttribute('data-svkind'); if (k === q.kind) return;
       if (k === 'text') { q.lines = q.lines || 'multi'; q.max = q.max || 300; }
@@ -4214,20 +4219,20 @@ function svPreview_() {
   const pv = state.svPv, P = state.svPvAns = state.svPvAns || {};
   tabs.innerHTML = d.qs.map(function (q, i) { return '<button type="button" data-svpv="' + i + '" class="' + (pv === i ? 'on' : '') + '">문항 ' + (i + 1) + '</button>'; }).join('') + '<button type="button" data-svpv="' + n + '" class="' + (pv === n ? 'on' : '') + '">답 완료</button>';
   tabs.querySelectorAll('[data-svpv]').forEach(function (b) { b.onclick = function () { state.svPv = +b.getAttribute('data-svpv'); svPreview_(); }; });
-  const top = '<div class="sv-top"><span class="who">미리보기 학생</span><b>' + escapeHtml(d.title || '설문 이름') + '</b>' + (d.desc ? '<small>' + escapeHtml(d.desc) + '</small>' : '') + '<div class="pg"><i style="width:' + (n ? Math.round(Math.min(pv + 1, n) / n * 100) : 0) + '%"></i></div></div>';
+  const top = '<div class="sv-top"><span class="who">미리보기 학생</span><b>' + escapeHtml(d.title || '설문 이름') + '</b>' + (d.desc ? '<small style="font-size:' + SV_DSZ[(d.descSize || 3) - 1] * 0.8 + 'px">' + escapeHtml(d.desc) + '</small>' : '') + '<div class="pg"><i style="width:' + (n ? Math.round(Math.min(pv + 1, n) / n * 100) : 0) + '%"></i></div></div>';
   let mid;
   if (pv >= n) mid = '<div class="sv-body sv-donepv"><div style="font-size:44px">✅</div><h4>답했어요!</h4><p>참여해 줘서 고마워요.' + (d.allowEdit ? '<br>기간 안에는 다시 들어와 고칠 수 있어요.' : '') + '</p></div>';
   else {
     const q = d.qs[pv], a = P[q.id] = P[q.id] || { p: [], t: '' };
     const rule = q.kind === 'one' ? '하나만 골라요' : q.kind === 'multi' ? (q.pickExact ? '꼭 ' : '최대 ') + q.pick + '개 골라요' : '글로 적어요';
-    mid = '<div class="sv-body"><h4>' + (pv + 1) + '. ' + escapeHtml(q.text || '물어볼 내용') + (q.req ? '' : ' <em class="sv-opt">(안 해도 돼요)</em>') + '</h4><p>' + rule + ' · ' + (pv + 1) + '/' + n + '</p>' +
+    mid = '<div class="sv-body"><h4>' + (pv + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text || '물어볼 내용') + '</span>' + (q.req ? '' : ' <em class="sv-opt">(안 해도 돼요)</em>') + '</h4><p>' + rule + ' · ' + (pv + 1) + '/' + n + '</p>' +
       (q.img ? '<img class="sv-pvq" alt="" data-svsrc="' + escapeHtml(q.img) + '">' : '');
     if (q.kind === 'text') mid += q.lines === 'one' ? '<input class="sv-pvt" placeholder="여기에 적어요">' : '<textarea class="sv-pvt" rows="4" placeholder="여기에 적어요"></textarea>';
     else {
       const ops = q.ops.filter(function (o) { return o.label || o.img; }).concat(q.other ? [{ id: SV_OTHER, label: '기타 (직접 쓰기)' }] : []);
       const anyImg = ops.some(function (o) { return o.img; });
       mid += '<div class="sv-cards' + (anyImg ? '' : ' txt') + '">' + ops.map(function (o) {
-        return '<button type="button" class="sv-card' + (a.p.indexOf(o.id) >= 0 ? ' on' : '') + '" data-svpvp="' + escapeHtml(o.id) + '">' + (anyImg ? (o.img ? '<img alt="" data-svsrc="' + escapeHtml(o.img) + '">' : '<span class="noimg">' + (o.id === SV_OTHER ? '✎' : '') + '</span>') : '') + '<span>' + escapeHtml(o.label || ' ') + '</span></button>';
+        return '<button type="button" class="sv-card' + (a.p.indexOf(o.id) >= 0 ? ' on' : '') + '" data-svpvp="' + escapeHtml(o.id) + '">' + (anyImg ? (o.img ? '<img alt="" data-svsrc="' + escapeHtml(o.img) + '">' : '<span class="noimg">' + (o.id === SV_OTHER ? '✎' : '') + '</span>') : '') + '<span>' + (d.opNum !== false && o.id !== SV_OTHER ? '<b class="sv-on">' + (ops.indexOf(o) + 1) + '.</b> ' : '') + escapeHtml(o.label || ' ') + '</span></button>';
       }).join('') + '</div>' + (a.p.indexOf(SV_OTHER) >= 0 ? '<input class="sv-pvt" placeholder="기타 — 직접 적어요">' : '');
     }
     mid += '</div>';
@@ -4282,7 +4287,7 @@ async function svResult_(body, v) {
     return '<div class="sv-bar' + (img ? '' : ' nt') + '">' + (img ? '<img class="th" alt="" data-svsrc="' + escapeHtml(img) + '">' : '') + '<span class="nm" title="' + escapeHtml(name) + '">' + escapeHtml(name) + '</span><span class="tr"><i class="' + (top ? 'w' : '') + '" style="width:' + (tot ? Math.round(n / tot * 100) : 0) + '%"></i></span><span class="v">' + n + '명 <small>' + (tot ? Math.round(n / tot * 100) : 0) + '%</small></span></div>';
   };
   const cards = tal.map(function (t, i) {
-    const q = t.q, head = '<div class="vstep" style="margin-bottom:6px;">' + (i + 1) + '. ' + escapeHtml(q.text || '(그림 문항)') + '<small>' + SV_KIND[q.kind].slice(2) + ' · ' + t.n + '명</small></div>';
+    const q = t.q, head = '<div class="vstep" style="margin-bottom:6px;">' + (i + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text || '(그림 문항)') + '</span>' + '<small>' + SV_KIND[q.kind].slice(2) + ' · ' + t.n + '명</small></div>';
     if (q.kind === 'text') {
       const lim = state.svMore && state.svMore[q.id] ? t.texts.length : 8;
       return '<div class="card sv-rc sv-wide">' + head + (t.texts.length ? t.texts.slice(0, lim).map(function (x) { return '<div class="sv-ans">' + (sv.anonymous ? '' : '<small>' + escapeHtml(x.who) + '</small>') + escapeHtml(x.t) + '</div>'; }).join('') +
