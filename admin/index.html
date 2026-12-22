@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v97.1</title>
+<title>혜원포털 v98.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -469,6 +469,7 @@
   .sv-pvdesc.sv-pvqd { margin: 6px 0 8px; background: #fff; border-color: #E3EBE6; color: #33443F; }
   .sv-qd { background: #fff; border: 1px solid #E3EBE6; border-radius: 14px; padding: 10px 12px; margin: 8px 0; } .sv-qdh { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; } .sv-qdh small { color: #61716C; } .sv-qdh .x { margin-left: auto; border: 0; background: none; color: #61716C; font-size: 15px; cursor: pointer; min-width: 32px; min-height: 32px; }
   .sv-qd textarea { width: 100%; font: inherit; font-size: 14.5px; min-height: 0; resize: none; overflow: hidden; line-height: 1.6; margin: 0 0 8px; }
+  .sv-qdsz { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 9px; font-size: 12px; font-weight: 800; color: #5F6F6B; }
   .sv-qdadd { border: 1.5px dashed #F3B48E; background: #FFF9F4; color: #B5420A; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 800; padding: 6px 12px; cursor: pointer; } @media (pointer: coarse) { .sv-qdadd { min-height: 42px; } }
   .sv-dtl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: #5F6F6B; margin-top: -2px; } .sv-dtl span { margin: 0 2px 0 6px; } .sv-dtl span:first-child { margin-left: 0; }
   .sv-dtl button { border: 1px solid #DCE6E0; background: #fff; border-radius: 9px; min-width: 32px; height: 30px; padding: 0 7px; font: inherit; font-size: 14px; cursor: pointer; } .sv-dtl button:hover { border-color: #FB923C; background: #FFF6EE; }
@@ -3790,7 +3791,7 @@ function portalStatsHtml_(st) {
     '</div>';
 }
 // 웹 화면이 기대하는 서버 버전 — 서버 배포(GitHub Actions)가 실패해 서버가 뒤처지면 현황 맨 위에 알려요
-const WEB_EXPECTS_SERVER = 97;
+const WEB_EXPECTS_SERVER = 98;
 function serverBehindHtml_(v) {
   v = Number(v) || 0;
   if (!v || v >= WEB_EXPECTS_SERVER) return '';
@@ -4140,7 +4141,8 @@ function svQs_() {
         (d.qs.length > 1 ? '<button type="button" class="x" data-svqdel title="이 문항 지우기">✕</button>' : '') + '</div>' +
       '<div class="sv-kind">' + kinds + '<span class="req"><label class="vtog"><input type="checkbox" data-svreq' + (q.req ? ' checked' : '') + '><span class="vsw"></span>꼭 답하기</label></span></div>' +
       (dop ? '<div class="sv-qd"><div class="sv-qdh"><b>문항 설명</b><small>질문 바로 아래에 보여요</small><button type="button" class="x" data-svqdrm title="설명 빼기">✕</button></div>' +
-          '<textarea rows="2" maxlength="600" data-svqd placeholder="이 문항에만 붙는 설명 (예: 1학기에 받은 사람은 빼고 골라요)">' + escapeHtml(svIndent_(q.desc)) + '</textarea><div class="sv-dtl" data-svqdt>' + svDToolsHtml_() + '</div></div>' : '') +
+          '<textarea rows="2" maxlength="600" data-svqd placeholder="이 문항에만 붙는 설명 (예: 1학기에 받은 사람은 빼고 골라요)">' + escapeHtml(svIndent_(q.desc)) + '</textarea><div class="sv-dtl" data-svqdt>' + svDToolsHtml_() + '</div>' +
+          '<div class="sv-qdsz"><span>글자 크기</span><div class="vseg sv-dsz"><button type="button" data-svqds="0" class="' + (q.descSize ? '' : 'on') + '" title="위 «글자 크기»에서 고른 크기를 따라가요">설문과 같게</button>' + [1, 2, 3, 4, 5].map(function (k) { return '<button type="button" data-svqds="' + k + '" class="' + (q.descSize === k ? 'on' : '') + '" style="font-size:' + (11 + k * 1.3) + 'px">' + k + ({ 1: ' <small>작게</small>', 3: ' <small>보통</small>', 5: ' <small>크게</small>' }[k] || '') + '</button>'; }).join('') + '</div></div></div>' : '') +
       (q.img ? '<div class="sv-qimgrow">' + dbtn + '<div class="sv-img sv-qimg has" tabindex="0" data-svimg="q" title="다른 그림으로 바꾸려면 누르고 Ctrl+V"><img alt="" data-svsrc="' + escapeHtml(q.img) + '"><button type="button" class="rm" data-svqimgrm title="그림 빼기">✕</button></div></div>'
         : '<div class="sv-qimgrow">' + dbtn + '<span class="sv-chip sv-chipw" tabindex="0" data-svimg="q" title="문항에 그림 넣기 — 누르고 Ctrl+V · 두 번 눌러 파일">🖼 문항 그림 넣기 <small>' + (UI_COARSE ? '눌러서 사진 고르기' : '누르고 Ctrl+V') + '</small></span></div>') +
       inner + '</div>';
@@ -4163,6 +4165,7 @@ function svQs_() {
     const qdel = qel.querySelector('[data-svqdel]'); if (qdel) qdel.onclick = function () { if ((q.text || (q.ops || []).some(function (o) { return o.label || o.img; })) && !confirm('문항 ' + (qi + 1) + '을 지울까요?')) return; d.qs.splice(qi, 1); state.svPv = Math.min(state.svPv, d.qs.length - 1); rerender(); };
     const qda = qel.querySelector('[data-svqdadd]'); if (qda) qda.onclick = function () { state.svQd = state.svQd || {}; state.svQd[q.id] = 1; svQs_(); const t = document.querySelector('[data-svq="' + qi + '"] [data-svqd]'); if (t) t.focus(); };
     const qdt = qel.querySelector('[data-svqd]'); if (qdt) svDescBox_(qdt, qel.querySelector('[data-svqdt]'), 52, function (x) { q.desc = x; });
+    qel.querySelectorAll('[data-svqds]').forEach(function (b) { b.onclick = function () { q.descSize = +b.getAttribute('data-svqds'); state.svPv = qi; qel.querySelectorAll('[data-svqds]').forEach(function (x) { x.classList.toggle('on', x === b); }); svTouch_(); }; });
     const qdr = qel.querySelector('[data-svqdrm]'); if (qdr) qdr.onclick = function () { if (q.desc && !confirm('문항 ' + (qi + 1) + '의 설명을 지울까요?')) return; q.desc = ''; if (state.svQd) delete state.svQd[q.id]; rerender(); };
     const qrm = qel.querySelector('[data-svqimgrm]'); if (qrm) qrm.onclick = function (e) { e.stopPropagation(); q.img = ''; rerender(); };
     svImgSlot_(qel.querySelector('[data-svimg="q"]'), function (ids) { q.img = ids[0]; rerender(); });
@@ -4362,7 +4365,7 @@ function svPreview_() {
   else {
     const q = d.qs[pv], a = P[q.id] = P[q.id] || { p: [], t: '' };
     const rule = q.kind === 'one' ? '하나만 골라요' : q.kind === 'multi' ? (q.pickExact ? '꼭 ' : '최대 ') + q.pick + '개 골라요' : '글로 적어요';
-    mid = '<div class="sv-body">' + (pv === 0 && d.desc ? '<div class="sv-pvdesc" style="font-size:' + SV_DSZ[(d.descSize || 3) - 1] * 0.8 + 'px">' + svDescHtml_(d.desc) + '</div>' : '') + '<h4>' + (pv + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text || '물어볼 내용') + '</span>' + (q.req ? '' : ' <em class="sv-opt">(안 해도 돼요)</em>') + '</h4>' + (q.desc ? '<div class="sv-pvdesc sv-pvqd" style="font-size:' + SV_DSZ[(d.descSize || 3) - 1] * 0.8 + 'px">' + svDescHtml_(q.desc) + '</div>' : '') + '<p>' + rule + ' · ' + (pv + 1) + '/' + n + '</p>' +
+    mid = '<div class="sv-body">' + (pv === 0 && d.desc ? '<div class="sv-pvdesc" style="font-size:' + SV_DSZ[(d.descSize || 3) - 1] * 0.8 + 'px">' + svDescHtml_(d.desc) + '</div>' : '') + '<h4>' + (pv + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text || '물어볼 내용') + '</span>' + (q.req ? '' : ' <em class="sv-opt">(안 해도 돼요)</em>') + '</h4>' + (q.desc ? '<div class="sv-pvdesc sv-pvqd" style="font-size:' + SV_DSZ[(q.descSize || d.descSize || 3) - 1] * 0.8 + 'px">' + svDescHtml_(q.desc) + '</div>' : '') + '<p>' + rule + ' · ' + (pv + 1) + '/' + n + '</p>' +
       (q.img ? '<img class="sv-pvq" alt="" data-svsrc="' + escapeHtml(q.img) + '">' : '');
     if (q.kind === 'text') mid += q.lines === 'one' ? '<input class="sv-pvt" placeholder="여기에 적어요">' : '<textarea class="sv-pvt" rows="4" placeholder="여기에 적어요"></textarea>';
     else {

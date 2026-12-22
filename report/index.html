@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v97.1</title>
+<title>혜원포털 v98.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <meta name="description" content="혜원포털 · 과제를 확인하고 제출해요">
 <meta property="og:type" content="website">
@@ -2487,7 +2487,7 @@ function paintSurvey_() {
       '<div class="sv-prog"><div class="sv-pgt"><b>' + (i + 1) + '</b> / ' + n + '<span>' + (v.closeAt ? '⏰ ' + escapeHtml(voteWhen_(v.closeAt)) + ' 마감' : '') + '</span></div><div class="sv-pgb"><i style="width:' + Math.round((i + 1) / n * 100) + '%"></i></div></div>' +
       (i === 0 && v.desc ? '<div class="v-memo sv-memo" style="font-size:' + ([12, 13.5, 15.5, 18, 21][(Number(v.descSize) || 3) - 1] || 13.5) + 'px">' + svDescHtml_(v.desc) + '</div>' : '') +
       (i === 0 && v.doneAt ? '<div class="v-prev sv-prev">✏️ ' + escapeHtml(String(v.doneAt).slice(5)) + '에 제출한 답이에요. 고쳐서 다시 제출할 수 있어요.</div>' : '') +
-      '<div class="card sv-qc"><h2>' + (i + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text) + '</span>' + (q.req ? '' : ' <em>(안 해도 돼요)</em>') + '</h2>' + (q.desc ? '<div class="sv-qdesc" style="font-size:' + ([12, 13.5, 15.5, 18, 21][(Number(v.descSize) || 3) - 1] || 13.5) + 'px">' + svDescHtml_(q.desc) + '</div>' : '') + '<p class="hint" style="margin:2px 0 12px;">' + svRule_(q) + '</p>' +
+      '<div class="card sv-qc"><h2>' + (i + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text) + '</span>' + (q.req ? '' : ' <em>(안 해도 돼요)</em>') + '</h2>' + (q.desc ? '<div class="sv-qdesc" style="font-size:' + ([12, 13.5, 15.5, 18, 21][(Number(q.descSize) || Number(v.descSize) || 3) - 1] || 13.5) + 'px">' + svDescHtml_(q.desc) + '</div>' : '') + '<p class="hint" style="margin:2px 0 12px;">' + svRule_(q) + '</p>' +
         (img(q.img) ? '<img class="sv-qimg" alt="" src="' + escapeHtml(img(q.img)) + '">' : '') + field + '</div>' +
       '<div class="v-msg" id="svMsg"></div>' +
       '<div class="sv-nav"><button type="button" class="btn-outline" id="svPrev"' + (i ? '' : ' disabled') + '>‹ 이전</button>' +
