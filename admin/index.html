@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v96.1</title>
+<title>혜원포털 v97.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -292,8 +292,6 @@
   .sv-text { border: 1.5px dashed #DCE6E0; border-radius: 12px; padding: 12px; color: #61716C; font-size: 13px; margin-top: 10px; background: #fff; }
   .sv-num { width: 80px; border: 1.5px solid #DCE6E0; border-radius: 9px; padding: 6px 8px; font: inherit; font-size: 13px; }
   .sv-pick { margin: 10px 0 2px; font-size: 13px; font-weight: 800; color: #3B4A46; }
-  .sv-add { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
-  .sv-add button { border: 1.5px dashed #F4B58C; background: #FFFAF6; color: #C2410C; border-radius: 12px; padding: 10px; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; }
   .sv-pvtabs { display: flex; gap: 5px; justify-content: center; margin-bottom: 10px; flex-wrap: wrap; }
   .sv-pvtabs button { border: 1px solid #DCE6E0; background: #fff; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 11.5px; font-weight: 800; color: #3B4A46; cursor: pointer; }
   .sv-pvtabs button.on { background: #14231F; border-color: #14231F; color: #fff; }
@@ -462,6 +460,16 @@
   .pv-note { font-size: 10px; color: #61716C; text-align: center; margin: 4px 0 0; }
   .pv-sel { display: flex; justify-content: space-between; align-items: center; gap: 6px; border: 1.5px solid #E3E8E6; background: #fff; border-radius: 10px; padding: 9px 10px; font-size: 12.5px; font-weight: 800; color: #61716C; } .pv-sel.has { border-color: #E8590C; background: #FFF6EE; color: #14231F; } .pv-sel small { color: #E8590C; font-weight: 900; white-space: nowrap; }
   .pv-sheet { margin-top: 8px; border-radius: 12px 12px 0 0; box-shadow: 0 -4px 14px rgba(0,0,0,.1); background: #fff; padding: 8px 8px 4px; display: grid; } .pv-sheet b { font-size: 10.5px; color: #61716C; margin: 0 2px 2px; } .pv-sheet button { border: 0; border-bottom: 1px solid #F1ECE4; background: none; font: inherit; font-size: 12px; font-weight: 700; text-align: left; padding: 7px 4px; cursor: pointer; } .pv-sheet button.on { color: #E8590C; font-weight: 900; }
+  .sv-new2 { margin-top: 12px; } .sv-newb { width: 100%; min-height: 52px; border: 0; border-radius: 14px; background: #E8590C; color: #fff; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; } .sv-newb[aria-expanded="true"] { background: #EEF2EF; color: #4A5A55; min-height: 42px; font-size: 14px; }
+  .sv-newl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; } .sv-newl[hidden] { display: none; } .sv-newl p { grid-column: 1 / -1; margin: 0; font-size: 13.5px; font-weight: 800; color: #4A5A55; }
+  .sv-newl button { display: grid; grid-template-columns: auto 1fr; column-gap: 9px; align-items: center; text-align: left; border: 1.5px solid #F3B48E; background: #FFF9F4; border-radius: 13px; padding: 12px; font: inherit; color: #14231F; cursor: pointer; } .sv-newl button:hover { border-color: #E8590C; background: #FFF1E6; }
+  .sv-newl i { grid-row: span 2; font-style: normal; font-size: 17px; color: #E8590C; } .sv-newl b { font-size: 14.5px; } .sv-newl small { font-size: 12px; color: #61716C; line-height: 1.4; }
+  @media (max-width: 760px) { .sv-newl { grid-template-columns: 1fr; } }
+  .sv-qimgrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .sv-pvdesc.sv-pvqd { margin: 6px 0 8px; background: #fff; border-color: #E3EBE6; color: #33443F; }
+  .sv-qd { background: #fff; border: 1px solid #E3EBE6; border-radius: 14px; padding: 10px 12px; margin: 8px 0; } .sv-qdh { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; } .sv-qdh small { color: #61716C; } .sv-qdh .x { margin-left: auto; border: 0; background: none; color: #61716C; font-size: 15px; cursor: pointer; min-width: 32px; min-height: 32px; }
+  .sv-qd textarea { width: 100%; font: inherit; font-size: 14.5px; min-height: 0; resize: none; overflow: hidden; line-height: 1.6; margin: 0 0 8px; }
+  .sv-qdadd { border: 1.5px dashed #F3B48E; background: #FFF9F4; color: #B5420A; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 800; padding: 6px 12px; cursor: pointer; } @media (pointer: coarse) { .sv-qdadd { min-height: 42px; } }
   .sv-dtl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: #5F6F6B; margin-top: -2px; } .sv-dtl span { margin: 0 2px 0 6px; } .sv-dtl span:first-child { margin-left: 0; }
   .sv-dtl button { border: 1px solid #DCE6E0; background: #fff; border-radius: 9px; min-width: 32px; height: 30px; padding: 0 7px; font: inherit; font-size: 14px; cursor: pointer; } .sv-dtl button:hover { border-color: #FB923C; background: #FFF6EE; }
   @media (pointer: coarse) { .sv-dtl { gap: 6px; } .sv-dtl button { min-width: 42px; height: 42px; font-size: 17px; border-radius: 11px; } .sv-chipw { min-height: 42px; } }
@@ -496,7 +504,7 @@
   .sv-bar .tr { height: 14px; background: #F3EEE9; border-radius: 7px; overflow: hidden; } .sv-bar .tr i { display: block; height: 100%; background: #FB923C; border-radius: 7px; } .sv-bar .tr i.w { background: #E8590C; }
   .sv-bar .v { text-align: right; font-weight: 900; font-variant-numeric: tabular-nums; } .sv-bar .v small { color: #61716C; font-weight: 700; }
   .sv-ans { border-top: 1px solid #F1F5F3; padding: 9px 0; font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; } .sv-ans small { color: #61716C; font-weight: 700; margin-right: 8px; }
-  @media (max-width: 900px) { .sv-add { grid-template-columns: 1fr; } .sv-res { grid-template-columns: 1fr; } .sv-bar { grid-template-columns: 40px minmax(60px, 1fr) 1fr 64px; } .sv-bar .th { width: 40px; height: 30px; } }
+  @media (max-width: 900px) { .sv-res { grid-template-columns: 1fr; } .sv-bar { grid-template-columns: 40px minmax(60px, 1fr) 1fr 64px; } .sv-bar .th { width: 40px; height: 30px; } }
   /* 학생 알림 현황 */
   .ps-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
   .ps-top .dk2 { background: #fff; border: 1px solid #E3EBE6; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
@@ -3782,7 +3790,7 @@ function portalStatsHtml_(st) {
     '</div>';
 }
 // 웹 화면이 기대하는 서버 버전 — 서버 배포(GitHub Actions)가 실패해 서버가 뒤처지면 현황 맨 위에 알려요
-const WEB_EXPECTS_SERVER = 96;
+const WEB_EXPECTS_SERVER = 97;
 function serverBehindHtml_(v) {
   v = Number(v) || 0;
   if (!v || v >= WEB_EXPECTS_SERVER) return '';
@@ -4012,6 +4020,20 @@ async function renderSurveyDetail(id, tab) {
 }
 
 // ---- ✏️ 만들기 ----
+// 설명 꾸미기 단추(설문 설명·문항 설명이 함께 써요)
+function svDToolsHtml_() { return '<span>번호</span>' + SV_KEYCAPS.slice(0, 5).map(function (e, k) { return '<button type="button" data-svdn="' + k + '" title="' + (k + 1) + '번 — 고른 줄 앞에(여러 줄이면 차례로)">' + e + '</button>'; }).join('') + '<button type="button" data-svdn="-1" title="번호 빼기">빼기</button>' +
+        '<span>기호</span>' + [['\u2705', '1단계'], ['\u2611\uFE0F', '2단계(한 칸 들여쓰기)'], ['\u2714\uFE0F', '3단계(두 칸 들여쓰기)']].map(function (x) { return '<button type="button" data-svdl="' + x[0] + '" title="' + x[1] + '">' + x[0] + '</button>'; }).join('') + '<button type="button" data-svdl="" title="기호 빼기">빼기</button>'; }
+// 설명 칸 하나에 높이 맞춤·들여쓰기·꾸미기 단추를 붙여요
+function svDescBox_(ta, tools, min, set) {
+  const fit = function () { ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight + 3, min) + 'px'; }; requestAnimationFrame(fit);
+  const put = function () { set(ta.value); fit(); svTouch_(); };
+  ta.oninput = put;
+  ta.addEventListener('blur', function () { const x = svIndent_(ta.value); if (x !== ta.value) { ta.value = x; put(); } });
+  tools.querySelectorAll('button').forEach(function (b) {
+    b.onmousedown = function (e) { e.preventDefault(); };
+    b.onclick = function () { if (b.hasAttribute('data-svdn')) svApplyNum_(ta, +b.getAttribute('data-svdn')); else svApplyLevel_(ta, b.getAttribute('data-svdl')); put(); };
+  });
+}
 // 저장 단추 밑 한 줄: 고친 게 있는지 + 마지막으로 저장한 날짜·시간
 function svSaved_() {
   const x = (state.surveys || []).find(function (s) { return state.svEdit && s.id === state.svEdit._for; }), raw = x && (x.savedAt || x.updatedAt);
@@ -4031,9 +4053,8 @@ async function svEdit_(body, v) {
   body.innerHTML = '<div class="vg"><div>' +
     '<div class="card vcard"><div class="vstep"><i>1</i>어떤 설문인가요?</div>' +
       '<div class="vf"><label>설문 이름</label><input id="svTitle" type="text" maxlength="80" value="' + escapeHtml(d.title) + '" placeholder="예) 3학년 졸업여행 설문"></div>' +
-      '<div class="vf"><label>설명</label><textarea id="svDesc" rows="2" maxlength="600" style="resize:vertical;overflow:hidden" placeholder="학생 화면 맨 위에 보여요 (안 써도 돼요)">' + escapeHtml(d.desc) + '</textarea></div>' +
-      '<div class="vf"><label></label><div class="sv-dtl" id="svDTools"><span>번호</span>' + SV_KEYCAPS.slice(0, 5).map(function (e, k) { return '<button type="button" data-svdn="' + k + '" title="' + (k + 1) + '번 — 고른 줄 앞에(여러 줄이면 차례로)">' + e + '</button>'; }).join('') + '<button type="button" data-svdn="-1" title="번호 빼기">빼기</button>' +
-        '<span>기호</span>' + [['\u2705', '1단계'], ['\u2611\uFE0F', '2단계(한 칸 들여쓰기)'], ['\u2714\uFE0F', '3단계(두 칸 들여쓰기)']].map(function (x) { return '<button type="button" data-svdl="' + x[0] + '" title="' + x[1] + '">' + x[0] + '</button>'; }).join('') + '<button type="button" data-svdl="" title="기호 빼기">빼기</button></div></div>' +
+      '<div class="vf"><label>설명</label><textarea id="svDesc" rows="2" maxlength="600" style="resize:vertical;overflow:hidden" placeholder="학생 화면 맨 위에 보여요 (안 써도 돼요)">' + escapeHtml(svIndent_(d.desc)) + '</textarea></div>' +
+      '<div class="vf"><label></label><div class="sv-dtl" id="svDTools">' + svDToolsHtml_() + '</div></div>' +
       '<div class="vf"><label>글자 크기</label><div class="vseg sv-dsz" id="svDsz">' + [1, 2, 3, 4, 5].map(function (k) { return '<button type="button" data-val="' + k + '" class="' + ((d.descSize || 3) === k ? 'on' : '') + '" style="font-size:' + (10 + k * 1.5) + 'px">' + k + (k === 1 ? ' <small>작게</small>' : k === 3 ? ' <small>보통</small>' : k === 5 ? ' <small>크게</small>' : '') + '</button>'; }).join('') + '</div></div>' +
       '<div class="vf"><label>기간</label><div class="vrow"><input type="datetime-local" id="svOpen" value="' + escapeHtml(d.openAt) + '" title="비우면 «열기»를 누를 때 바로 열려요"><span>~</span><input type="datetime-local" id="svClose" value="' + escapeHtml(d.closeAt) + '" title="비우면 «지금 닫기»를 누를 때까지 열려 있어요"></div></div>' +
       '<div class="vf"><label></label><span class="hint">여는 시각을 비우면 «열기»를 누르는 순간 열리고, 닫는 시각을 비우면 «지금 닫기»를 누를 때까지 열려 있어요.</span></div></div>' +
@@ -4041,7 +4062,8 @@ async function svEdit_(body, v) {
       '<div class="vf" style="margin-top:8px;"><label>이름</label><div class="vseg" id="svAnon"><button type="button" data-val="0" class="' + (!d.anonymous ? 'on' : '') + '">이름 보이기 <small>누가 뭐라고 답했는지 봐요</small></button><button type="button" data-val="1" class="' + (d.anonymous ? 'on' : '') + '">익명 <small>결과만 봐요</small></button></div></div>' +
       '<div class="vf vf-top"><label>그 밖에</label><div class="vtogs">' + tog('opNum', '보기 앞에 번호 보이기', '1. 2. 3.') + tog('titleFlow', '긴 제목은 띠로 흐르게', '끄면 줄바꿈해서 다 보여요') + tog('allowEdit', '기간 안에는 다시 들어와 고칠 수 있어요') + tog('showResult', '끝나면 학생도 결과 보기', '고르기 문항만') + tog('notifyOpen', '열릴 때 학생에게 알림', '알림을 켠 학생만') + '</div></div></div>' +
     '<div class="card vcard"><div class="vstep"><i>3</i>무엇을 물어볼까요?<small id="svQCount"></small></div><div id="svQs"></div>' +
-      '<div class="sv-add"><button type="button" data-svaddq="one">＋ 하나 고르기</button><button type="button" data-svaddq="multi">＋ 여러 개 고르기</button><button type="button" data-svaddq="text">＋ 글로 답하기</button></div></div>' +
+      '<div class="sv-new2" id="svAddBox"><button type="button" class="sv-newb" id="svAddBtn" aria-expanded="false">＋ 새 문항 추가</button><div class="sv-newl" hidden><p>어떤 문항을 넣을까요?</p>' +
+        [['one', '●', '하나 고르기', '보기 중 1개 · 점수 척도와 스크롤 휠도 여기서'], ['multi', '☑', '여러 개 고르기', '보기를 2개 이상'], ['text', '✎', '글로 답하기', '짧은 한 줄이나 긴 글']].map(function (x) { return '<button type="button" data-svaddq="' + x[0] + '"><i>' + x[1] + '</i><b>' + x[2] + '</b><small>' + x[3] + '</small></button>'; }).join('') + '</div></div></div>' +
     '</div><div class="vside">' +
       '<div class="card"><div class="vstep" style="margin-bottom:10px;">👁 학생 화면 미리보기<small>고치면 바로 바뀌어요 · 저장 안 됨</small></div><div class="sv-pvtabs" id="svPvTabs"></div><div id="svPhone"></div></div>' +
       '<div class="card vsum sv-sum"><h3>요약</h3><p id="svSum"></p></div>' +
@@ -4050,19 +4072,15 @@ async function svEdit_(body, v) {
       '<div class="sv-stamp" id="svDirty" role="status">' + svSaved_() + '</div><div class="msg error" id="svErr" style="display:none;margin-top:8px;"></div>' +
     '</div></div>';
   document.getElementById('svTitle').oninput = function () { d.title = this.value; svTouch_(); };
-  const sdta = document.getElementById('svDesc'), sdfit = function () { sdta.style.height = 'auto'; sdta.style.height = Math.max(sdta.scrollHeight + 3, 56) + 'px'; }; requestAnimationFrame(sdfit);
-  sdta.oninput = function () { d.desc = this.value; sdfit(); svTouch_(); };
-  sdta.addEventListener('blur', function () { const x = svIndent_(sdta.value); if (x !== sdta.value) { sdta.value = x; d.desc = x; sdfit(); svTouch_(); } });
-  document.querySelectorAll('#svDTools button').forEach(function (b) {
-    b.onmousedown = function (e) { e.preventDefault(); };
-    b.onclick = function () { if (b.hasAttribute('data-svdn')) svApplyNum_(sdta, +b.getAttribute('data-svdn')); else svApplyLevel_(sdta, b.getAttribute('data-svdl')); d.desc = sdta.value; sdfit(); svTouch_(); };
-  });
+  svDescBox_(document.getElementById('svDesc'), document.getElementById('svDTools'), 56, function (x) { d.desc = x; });
   document.querySelectorAll('#svDsz button').forEach(function (b) { b.onclick = function () { d.descSize = Number(b.getAttribute('data-val')); document.querySelectorAll('#svDsz button').forEach(function (x) { x.classList.toggle('on', x === b); }); svTouch_(); }; });
   document.getElementById('svOpen').onchange = function () { d.openAt = this.value; svTouch_(); };
   document.getElementById('svClose').onchange = function () { d.closeAt = this.value; svTouch_(); };
   document.querySelectorAll('#svAnon button').forEach(function (b) { b.onclick = function () { d.anonymous = b.getAttribute('data-val') === '1'; document.querySelectorAll('#svAnon button').forEach(function (x) { x.classList.toggle('on', x === b); }); svTouch_(); }; });
   body.querySelectorAll('[data-svtog]').forEach(function (c) { c.onchange = function () { d[c.getAttribute('data-svtog')] = c.checked; svTouch_(); }; });
-  body.querySelectorAll('[data-svaddq]').forEach(function (b) { b.onclick = function () { d.qs.push(svNewQ_(b.getAttribute('data-svaddq'))); state.svPv = d.qs.length - 1; svTouch_(); svQs_(); setTimeout(function () { const ins = document.querySelectorAll('[data-svqt]'); if (ins.length) ins[ins.length - 1].focus(); }, 30); }; });
+  const nb = document.getElementById('svAddBtn'), nl = nb.nextElementSibling, nopen = function (on) { nl.hidden = !on; nb.setAttribute('aria-expanded', on ? 'true' : 'false'); nb.textContent = on ? '✕ 닫기' : '＋ 새 문항 추가'; };
+  nb.onclick = function () { nopen(nl.hidden); if (!nl.hidden) nl.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+  body.querySelectorAll('[data-svaddq]').forEach(function (b) { b.onclick = function () { nopen(false); d.qs.push(svNewQ_(b.getAttribute('data-svaddq'))); state.svPv = d.qs.length - 1; svTouch_(); svQs_(); setTimeout(function () { const ins = document.querySelectorAll('[data-svqt]'); if (ins.length) ins[ins.length - 1].focus(); }, 30); }; });
   document.getElementById('svSave').onclick = function () { svSave_(v, ''); };
   const sl = document.getElementById('svSaveLive'); if (sl) sl.onclick = function () { svSave_(v, 'live'); };
   svQs_(); svPreview_();
@@ -4115,13 +4133,16 @@ function svQs_() {
         '<div class="sv-row"><button type="button" class="btn-outline btn-sm" data-svopadd' + (q.ops.length >= 30 ? ' disabled' : '') + '>＋ 글 보기 추가</button><span class="sv-hint">' + (UI_COARSE ? '그림: 칸을 누르면 사진을 고를 수 있어요' : '그림: 칸을 누르고 Ctrl+V · 끌어다 놓기 · 두 번 눌러 파일 고르기') + '</span><span style="flex:1"></span>' +
           '<label class="vtog"><input type="checkbox" data-svother' + (q.other ? ' checked' : '') + '><span class="vsw"></span>«기타(직접 쓰기)» 보기 넣기</label></div>';
     }
+    const dop = !!q.desc || (state.svQd || {})[q.id], dbtn = dop ? '' : '<button type="button" class="sv-qdadd" data-svqdadd>📝 문항 설명 넣기</button>';
     return '<div class="sv-q' + (state.svPv === qi ? ' on' : '') + '" data-svq="' + qi + '"><div class="sv-qh"><span class="qn">문항 ' + (qi + 1) + '</span>' +
         '<textarea rows="1" maxlength="300" data-svqt placeholder="물어볼 내용 (예: 졸업여행으로 가고 싶은 곳은?) · Enter로 줄바꿈">' + escapeHtml(q.text) + '</textarea>' +
         '<button type="button" class="x" data-svqmv="-1"' + (qi ? '' : ' disabled') + ' title="위로">↑</button><button type="button" class="x" data-svqmv="1"' + (qi < d.qs.length - 1 ? '' : ' disabled') + ' title="아래로">↓</button>' +
         (d.qs.length > 1 ? '<button type="button" class="x" data-svqdel title="이 문항 지우기">✕</button>' : '') + '</div>' +
       '<div class="sv-kind">' + kinds + '<span class="req"><label class="vtog"><input type="checkbox" data-svreq' + (q.req ? ' checked' : '') + '><span class="vsw"></span>꼭 답하기</label></span></div>' +
-      (q.img ? '<div class="sv-qimgrow"><div class="sv-img sv-qimg has" tabindex="0" data-svimg="q" title="다른 그림으로 바꾸려면 누르고 Ctrl+V"><img alt="" data-svsrc="' + escapeHtml(q.img) + '"><button type="button" class="rm" data-svqimgrm title="그림 빼기">✕</button></div></div>'
-        : '<div class="sv-qimgrow"><span class="sv-chip sv-chipw" tabindex="0" data-svimg="q" title="문항에 그림 넣기 — 누르고 Ctrl+V · 두 번 눌러 파일">🖼 문항 그림 넣기 <small>' + (UI_COARSE ? '눌러서 사진 고르기' : '누르고 Ctrl+V') + '</small></span></div>') +
+      (dop ? '<div class="sv-qd"><div class="sv-qdh"><b>문항 설명</b><small>질문 바로 아래에 보여요</small><button type="button" class="x" data-svqdrm title="설명 빼기">✕</button></div>' +
+          '<textarea rows="2" maxlength="600" data-svqd placeholder="이 문항에만 붙는 설명 (예: 1학기에 받은 사람은 빼고 골라요)">' + escapeHtml(svIndent_(q.desc)) + '</textarea><div class="sv-dtl" data-svqdt>' + svDToolsHtml_() + '</div></div>' : '') +
+      (q.img ? '<div class="sv-qimgrow">' + dbtn + '<div class="sv-img sv-qimg has" tabindex="0" data-svimg="q" title="다른 그림으로 바꾸려면 누르고 Ctrl+V"><img alt="" data-svsrc="' + escapeHtml(q.img) + '"><button type="button" class="rm" data-svqimgrm title="그림 빼기">✕</button></div></div>'
+        : '<div class="sv-qimgrow">' + dbtn + '<span class="sv-chip sv-chipw" tabindex="0" data-svimg="q" title="문항에 그림 넣기 — 누르고 Ctrl+V · 두 번 눌러 파일">🖼 문항 그림 넣기 <small>' + (UI_COARSE ? '눌러서 사진 고르기' : '누르고 Ctrl+V') + '</small></span></div>') +
       inner + '</div>';
   }).join('');
   box.querySelectorAll('img[data-svsrc]').forEach(function (im) { svImgLoad_(im.getAttribute('data-svsrc'), im); });
@@ -4140,6 +4161,9 @@ function svQs_() {
     qel.querySelector('[data-svreq]').onchange = function () { q.req = this.checked; svTouch_(); };
     qel.querySelectorAll('[data-svqmv]').forEach(function (b) { b.onclick = function () { const j = qi + +b.getAttribute('data-svqmv'); if (j < 0 || j >= d.qs.length) return; d.qs.splice(j, 0, d.qs.splice(qi, 1)[0]); state.svPv = j; rerender(); }; });
     const qdel = qel.querySelector('[data-svqdel]'); if (qdel) qdel.onclick = function () { if ((q.text || (q.ops || []).some(function (o) { return o.label || o.img; })) && !confirm('문항 ' + (qi + 1) + '을 지울까요?')) return; d.qs.splice(qi, 1); state.svPv = Math.min(state.svPv, d.qs.length - 1); rerender(); };
+    const qda = qel.querySelector('[data-svqdadd]'); if (qda) qda.onclick = function () { state.svQd = state.svQd || {}; state.svQd[q.id] = 1; svQs_(); const t = document.querySelector('[data-svq="' + qi + '"] [data-svqd]'); if (t) t.focus(); };
+    const qdt = qel.querySelector('[data-svqd]'); if (qdt) svDescBox_(qdt, qel.querySelector('[data-svqdt]'), 52, function (x) { q.desc = x; });
+    const qdr = qel.querySelector('[data-svqdrm]'); if (qdr) qdr.onclick = function () { if (q.desc && !confirm('문항 ' + (qi + 1) + '의 설명을 지울까요?')) return; q.desc = ''; if (state.svQd) delete state.svQd[q.id]; rerender(); };
     const qrm = qel.querySelector('[data-svqimgrm]'); if (qrm) qrm.onclick = function (e) { e.stopPropagation(); q.img = ''; rerender(); };
     svImgSlot_(qel.querySelector('[data-svimg="q"]'), function (ids) { q.img = ids[0]; rerender(); });
     if (q.kind === 'text') {
@@ -4299,10 +4323,11 @@ function svIndent_(v) {
 function svDescHtml_(v) {
   const s = svIndent_(v);
   if (!s.split('\n').some(function (l) { return SV_NUM_RE.test(l) || SV_LEVEL_RE.test(l); })) return escapeHtml(s);
+  const lo = Math.min.apply(null, s.split('\n').filter(function (l) { return l.trim(); }).map(function (l) { return svLineLevel_(l.replace(/^\s+/, '')); }));   // 번호 줄 없이 ✅만 쓰면 맨 앞에 붙여요
   return s.split('\n').map(function (l) {
     if (!l.trim()) return '<div class="dl">&nbsp;</div>';
     const m = SV_NUM_RE.exec(l) || SV_LEVEL_RE.exec(l), t = l.replace(/^\s+/, '');
-    return '<div class="dl" style="padding-left:' + svLineLevel_(t) + 'em">' + (m ? '<span class="dm">' + m[0].trim() + '</span>' : '') + '<span class="dt">' + escapeHtml(m ? l.slice(m[0].length) : t) + '</span></div>';
+    return '<div class="dl" style="padding-left:' + (svLineLevel_(t) - lo) + 'em">' + (m ? '<span class="dm">' + m[0].trim() + '</span>' : '') + '<span class="dt">' + escapeHtml(m ? l.slice(m[0].length) : t) + '</span></div>';
   }).join('');
 }
 function svSetLines_(ta, v, ls, le, out, caret) {
@@ -4337,7 +4362,7 @@ function svPreview_() {
   else {
     const q = d.qs[pv], a = P[q.id] = P[q.id] || { p: [], t: '' };
     const rule = q.kind === 'one' ? '하나만 골라요' : q.kind === 'multi' ? (q.pickExact ? '꼭 ' : '최대 ') + q.pick + '개 골라요' : '글로 적어요';
-    mid = '<div class="sv-body">' + (pv === 0 && d.desc ? '<div class="sv-pvdesc" style="font-size:' + SV_DSZ[(d.descSize || 3) - 1] * 0.8 + 'px">' + svDescHtml_(d.desc) + '</div>' : '') + '<h4>' + (pv + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text || '물어볼 내용') + '</span>' + (q.req ? '' : ' <em class="sv-opt">(안 해도 돼요)</em>') + '</h4><p>' + rule + ' · ' + (pv + 1) + '/' + n + '</p>' +
+    mid = '<div class="sv-body">' + (pv === 0 && d.desc ? '<div class="sv-pvdesc" style="font-size:' + SV_DSZ[(d.descSize || 3) - 1] * 0.8 + 'px">' + svDescHtml_(d.desc) + '</div>' : '') + '<h4>' + (pv + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text || '물어볼 내용') + '</span>' + (q.req ? '' : ' <em class="sv-opt">(안 해도 돼요)</em>') + '</h4>' + (q.desc ? '<div class="sv-pvdesc sv-pvqd" style="font-size:' + SV_DSZ[(d.descSize || 3) - 1] * 0.8 + 'px">' + svDescHtml_(q.desc) + '</div>' : '') + '<p>' + rule + ' · ' + (pv + 1) + '/' + n + '</p>' +
       (q.img ? '<img class="sv-pvq" alt="" data-svsrc="' + escapeHtml(q.img) + '">' : '');
     if (q.kind === 'text') mid += q.lines === 'one' ? '<input class="sv-pvt" placeholder="여기에 적어요">' : '<textarea class="sv-pvt" rows="4" placeholder="여기에 적어요"></textarea>';
     else {

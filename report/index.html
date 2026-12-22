@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v96.1</title>
+<title>혜원포털 v97.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <meta name="description" content="혜원포털 · 과제를 확인하고 제출해요">
 <meta property="og:type" content="website">
@@ -185,6 +185,7 @@
   .v-memo.sv-memo { background: #FFF6EE; border-color: #FCDCC4; color: #5A3B22; margin-bottom: 10px; }
   .v-prev.sv-prev { background: #FFF6EE; border-color: #FCDCC4; color: #8A4B14; margin: 0 0 10px; }
   .nl { white-space: pre-line; }
+  .sv-qdesc { margin: 8px 0 10px; padding: 11px 13px; border-radius: 12px; background: #F4F8F6; color: var(--text); line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; } html[data-theme="dark"] .sv-qdesc { background: rgba(255,255,255,.06); }
   .sv-qc h2 { margin: 0; font-size: 17px; line-height: 1.45; } .sv-qc h2 em { font-style: normal; font-size: 12px; color: var(--text3); font-weight: 600; }
   .sv-qimg { width: 100%; max-height: 260px; object-fit: contain; border-radius: 12px; background: #F4F6F5; margin-bottom: 12px; display: block; }
   .sv-ops { display: flex; flex-direction: column; gap: 8px; } .sv-ops.img { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -2439,10 +2440,11 @@ function svIndent_(v) {
 function svDescHtml_(v) {
   const s = svIndent_(v);
   if (!s.split('\n').some(function (l) { return SV_NUM_RE.test(l) || SV_LEVEL_RE.test(l); })) return escapeHtml(s);
+  const lo = Math.min.apply(null, s.split('\n').filter(function (l) { return l.trim(); }).map(function (l) { return svLineLevel_(l.replace(/^\s+/, '')); }));   // 번호 줄 없이 ✅만 쓰면 맨 앞에 붙여요
   return s.split('\n').map(function (l) {
     if (!l.trim()) return '<div class="dl">&nbsp;</div>';
     const m = SV_NUM_RE.exec(l) || SV_LEVEL_RE.exec(l), t = l.replace(/^\s+/, '');
-    return '<div class="dl" style="padding-left:' + svLineLevel_(t) + 'em">' + (m ? '<span class="dm">' + m[0].trim() + '</span>' : '') + '<span class="dt">' + escapeHtml(m ? l.slice(m[0].length) : t) + '</span></div>';
+    return '<div class="dl" style="padding-left:' + (svLineLevel_(t) - lo) + 'em">' + (m ? '<span class="dm">' + m[0].trim() + '</span>' : '') + '<span class="dt">' + escapeHtml(m ? l.slice(m[0].length) : t) + '</span></div>';
   }).join('');
 }
 function paintSurvey_() {
@@ -2485,7 +2487,7 @@ function paintSurvey_() {
       '<div class="sv-prog"><div class="sv-pgt"><b>' + (i + 1) + '</b> / ' + n + '<span>' + (v.closeAt ? '⏰ ' + escapeHtml(voteWhen_(v.closeAt)) + ' 마감' : '') + '</span></div><div class="sv-pgb"><i style="width:' + Math.round((i + 1) / n * 100) + '%"></i></div></div>' +
       (i === 0 && v.desc ? '<div class="v-memo sv-memo" style="font-size:' + ([12, 13.5, 15.5, 18, 21][(Number(v.descSize) || 3) - 1] || 13.5) + 'px">' + svDescHtml_(v.desc) + '</div>' : '') +
       (i === 0 && v.doneAt ? '<div class="v-prev sv-prev">✏️ ' + escapeHtml(String(v.doneAt).slice(5)) + '에 제출한 답이에요. 고쳐서 다시 제출할 수 있어요.</div>' : '') +
-      '<div class="card sv-qc"><h2>' + (i + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text) + '</span>' + (q.req ? '' : ' <em>(안 해도 돼요)</em>') + '</h2><p class="hint" style="margin:2px 0 12px;">' + svRule_(q) + '</p>' +
+      '<div class="card sv-qc"><h2>' + (i + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text) + '</span>' + (q.req ? '' : ' <em>(안 해도 돼요)</em>') + '</h2>' + (q.desc ? '<div class="sv-qdesc" style="font-size:' + ([12, 13.5, 15.5, 18, 21][(Number(v.descSize) || 3) - 1] || 13.5) + 'px">' + svDescHtml_(q.desc) + '</div>' : '') + '<p class="hint" style="margin:2px 0 12px;">' + svRule_(q) + '</p>' +
         (img(q.img) ? '<img class="sv-qimg" alt="" src="' + escapeHtml(img(q.img)) + '">' : '') + field + '</div>' +
       '<div class="v-msg" id="svMsg"></div>' +
       '<div class="sv-nav"><button type="button" class="btn-outline" id="svPrev"' + (i ? '' : ' disabled') + '>‹ 이전</button>' +
