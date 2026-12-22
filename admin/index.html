@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v95.2</title>
+<title>혜원포털 v96.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -235,6 +235,8 @@
   /* 📋 설문 (v79) */
   .nl { white-space: pre-line; }
   .sv-wrap { --sv: #E8590C; --sv-bg: #FFF4EC; }
+  .sv-save button { min-height: 54px; font-size: 16.5px; font-weight: 800; justify-content: center; text-align: center; }
+  .sv-stamp { display: flex; flex-direction: column; gap: 2px; margin-top: 9px; text-align: center; font-size: 13px; line-height: 1.5; color: #55655F; } .sv-stamp .svd { color: #A35200; }
   .btn.sv-bg, .sv-bg { background: #E8590C; }
   .sv-new { color: #E8590C; border-color: #FDC9A8; background: #FFFAF6; }
   .sv-ic { width: 44px; height: 44px; border-radius: 13px; background: #FFF4EC; display: grid; place-items: center; font-size: 22px; flex: none; }
@@ -462,7 +464,7 @@
   .pv-sheet { margin-top: 8px; border-radius: 12px 12px 0 0; box-shadow: 0 -4px 14px rgba(0,0,0,.1); background: #fff; padding: 8px 8px 4px; display: grid; } .pv-sheet b { font-size: 10.5px; color: #8A9894; margin: 0 2px 2px; } .pv-sheet button { border: 0; border-bottom: 1px solid #F1ECE4; background: none; font: inherit; font-size: 12px; font-weight: 700; text-align: left; padding: 7px 4px; cursor: pointer; } .pv-sheet button.on { color: #E8590C; font-weight: 900; }
   .sv-dtl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: #5F6F6B; margin-top: -2px; } .sv-dtl span { margin: 0 2px 0 6px; } .sv-dtl span:first-child { margin-left: 0; }
   .sv-dtl button { border: 1px solid #DCE6E0; background: #fff; border-radius: 9px; min-width: 32px; height: 30px; padding: 0 7px; font: inherit; font-size: 14px; cursor: pointer; } .sv-dtl button:hover { border-color: #FB923C; background: #FFF6EE; }
-  .sv-pvdesc { margin: 10px 10px 0; background: #FFF6EE; border: 1px solid #FCDCC4; color: #5A3B22; border-radius: 12px; padding: 9px 11px; line-height: 1.6; white-space: pre-wrap; }
+  .sv-pvdesc { margin: 0 0 12px; background: #FFF6EE; border: 1px solid #FCDCC4; color: #5A3B22; border-radius: 12px; padding: 9px 11px; line-height: 1.6; white-space: pre-wrap; }
   .dl { display: flex; gap: .35em; } .dl .dm { flex: none; } .dl .dt { flex: 1; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
   .ttl-wrap { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
   .ttl-flow { display: block; white-space: nowrap !important; overflow: hidden !important; text-overflow: clip !important; min-width: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 92%, transparent); }
@@ -3779,7 +3781,7 @@ function portalStatsHtml_(st) {
     '</div>';
 }
 // 웹 화면이 기대하는 서버 버전 — 서버 배포(GitHub Actions)가 실패해 서버가 뒤처지면 현황 맨 위에 알려요
-const WEB_EXPECTS_SERVER = 95;
+const WEB_EXPECTS_SERVER = 96;
 function serverBehindHtml_(v) {
   v = Number(v) || 0;
   if (!v || v >= WEB_EXPECTS_SERVER) return '';
@@ -4009,7 +4011,17 @@ async function renderSurveyDetail(id, tab) {
 }
 
 // ---- ✏️ 만들기 ----
-function svTouch_() { state.svDirty = true; const n = document.getElementById('svDirty'); if (n) n.textContent = '● 저장하지 않은 변경이 있어요'; svPvSoon_(); svSummary_(); }
+// 저장 단추 밑 한 줄: 고친 게 있는지 + 마지막으로 저장한 날짜·시간
+function svSaved_() {
+  const x = (state.surveys || []).find(function (s) { return state.svEdit && s.id === state.svEdit._for; }), raw = x && (x.savedAt || x.updatedAt);
+  let w = '';
+  if (raw) {
+    const m = /^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(raw), t = m ? Date.parse(m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':00+09:00') : Date.parse(raw);
+    if (t) w = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(t));
+  }
+  return (state.svDirty ? '<b class="svd">● 저장하지 않은 변경이 있어요</b>' : '') + '<span>' + (w ? '🕘 마지막 저장 <b>' + w + '</b>' : '아직 저장한 적이 없어요') + '</span>';
+}
+function svTouch_() { state.svDirty = true; const n = document.getElementById('svDirty'); if (n) n.innerHTML = svSaved_(); svPvSoon_(); svSummary_(); }
 let svPvTimer = 0;
 function svPvSoon_() { clearTimeout(svPvTimer); svPvTimer = setTimeout(svPreview_, 120); }
 async function svEdit_(body, v) {
@@ -4033,8 +4045,8 @@ async function svEdit_(body, v) {
       '<div class="card"><div class="vstep" style="margin-bottom:10px;">👁 학생 화면 미리보기<small>고치면 바로 바뀌어요 · 저장 안 됨</small></div><div class="sv-pvtabs" id="svPvTabs"></div><div id="svPhone"></div></div>' +
       '<div class="card vsum sv-sum"><h3>요약</h3><p id="svSum"></p></div>' +
       (v && v.done ? '<p class="hint" style="margin:0 0 10px;">⚠️ 이미 ' + v.done + '명이 답했어요. 보기를 지우면 그 보기를 고른 답은 결과에서 빠져요.</p>' : '') +
-      '<div class="vbtns"><button type="button" class="btn-outline" id="svSave">저장</button>' + (!v || v.status === 'draft' ? '<button type="button" class="btn sv-bg" id="svSaveLive">저장하고 열기</button>' : '') + '</div>' +
-      '<div class="hint" id="svDirty" style="color:#B26A00;margin-top:6px;text-align:right;">' + (state.svDirty ? '● 저장하지 않은 변경이 있어요' : '') + '</div><div class="msg error" id="svErr" style="display:none;margin-top:8px;"></div>' +
+      '<div class="vbtns sv-save"><button type="button" class="btn-outline" id="svSave">저장</button>' + (!v || v.status === 'draft' ? '<button type="button" class="btn sv-bg" id="svSaveLive">저장하고 열기</button>' : '') + '</div>' +
+      '<div class="sv-stamp" id="svDirty" role="status">' + svSaved_() + '</div><div class="msg error" id="svErr" style="display:none;margin-top:8px;"></div>' +
     '</div></div>';
   document.getElementById('svTitle').oninput = function () { d.title = this.value; svTouch_(); };
   const sdta = document.getElementById('svDesc'), sdfit = function () { sdta.style.height = 'auto'; sdta.style.height = Math.max(sdta.scrollHeight + 3, 56) + 'px'; }; requestAnimationFrame(sdfit);
@@ -4323,7 +4335,7 @@ function svPreview_() {
   else {
     const q = d.qs[pv], a = P[q.id] = P[q.id] || { p: [], t: '' };
     const rule = q.kind === 'one' ? '하나만 골라요' : q.kind === 'multi' ? (q.pickExact ? '꼭 ' : '최대 ') + q.pick + '개 골라요' : '글로 적어요';
-    mid = (pv === 0 && d.desc ? '<div class="sv-pvdesc" style="font-size:' + SV_DSZ[(d.descSize || 3) - 1] * 0.8 + 'px">' + svDescHtml_(d.desc) + '</div>' : '') + '<div class="sv-body"><h4>' + (pv + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text || '물어볼 내용') + '</span>' + (q.req ? '' : ' <em class="sv-opt">(안 해도 돼요)</em>') + '</h4><p>' + rule + ' · ' + (pv + 1) + '/' + n + '</p>' +
+    mid = '<div class="sv-body">' + (pv === 0 && d.desc ? '<div class="sv-pvdesc" style="font-size:' + SV_DSZ[(d.descSize || 3) - 1] * 0.8 + 'px">' + svDescHtml_(d.desc) + '</div>' : '') + '<h4>' + (pv + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text || '물어볼 내용') + '</span>' + (q.req ? '' : ' <em class="sv-opt">(안 해도 돼요)</em>') + '</h4><p>' + rule + ' · ' + (pv + 1) + '/' + n + '</p>' +
       (q.img ? '<img class="sv-pvq" alt="" data-svsrc="' + escapeHtml(q.img) + '">' : '');
     if (q.kind === 'text') mid += q.lines === 'one' ? '<input class="sv-pvt" placeholder="여기에 적어요">' : '<textarea class="sv-pvt" rows="4" placeholder="여기에 적어요"></textarea>';
     else {
@@ -4341,8 +4353,10 @@ function svPreview_() {
     }
     mid += '</div>';
   }
+  const ob = box.querySelector('.sv-body'), keep = ob && box._pv === pv ? ob.scrollTop : 0; box._pv = pv;   // 고칠 때마다 다시 그려도 보던 자리 그대로
   box.innerHTML = '<div class="sv-phone"><div class="sv-scr">' + top + mid + '<div class="sv-foot"><button type="button" class="b1" data-svpvgo="-1"' + (pv ? '' : ' disabled') + '>‹ 이전</button><button type="button" class="b2" data-svpvgo="1"' + (pv >= n ? ' disabled' : '') + '>' + (pv === n - 1 ? '제출하기' : '다음 ›') + '</button></div></div></div>';
   box.querySelectorAll('img[data-svsrc]').forEach(function (im) { svImgLoad_(im.getAttribute('data-svsrc'), im); });
+  { const nb = box.querySelector('.sv-body'); if (nb && keep) nb.scrollTop = keep; }
   ttlFlow_(box.querySelector('.sv-top b'), d.titleFlow);
   box.querySelectorAll('[data-svpvgo]').forEach(function (b) { b.onclick = function () { state.svPv = Math.max(0, Math.min(n, pv + +b.getAttribute('data-svpvgo'))); svPreview_(); }; });
   box.querySelectorAll('[data-svpvp]').forEach(function (b) { b.onclick = function () {
