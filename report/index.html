@@ -2351,7 +2351,7 @@ function renderVoteDone_(v) {
 }
 
 // ---------- 📋 설문 (v79) ----------
-// 첫 화면 «진행 중인 설문» 카드 → 한 문항씩 답하고(이전·다음) 마지막에 «답 내기». 기간 안에는 다시 들어와 고칠 수 있어요(선생님이 막지 않았다면).
+// 첫 화면 «진행 중인 설문» 카드 → 한 문항씩 답하고(이전·다음) 마지막에 «제출하기». 기간 안에는 다시 들어와 고칠 수 있어요(선생님이 막지 않았다면).
 const SV_OTHER = '__o';
 function canSurvey_() { return !!(state.login && state.login.code && Number(state.config && state.config.serverVersion) >= 79); }
 async function loadMySurveys_(force) {
@@ -2444,12 +2444,12 @@ function paintSurvey_() {
     '<div class="main sv-main" style="padding-top:14px;">' +
       '<div class="sv-prog"><div class="sv-pgt"><b>' + (i + 1) + '</b> / ' + n + '<span>' + (v.closeAt ? '⏰ ' + escapeHtml(voteWhen_(v.closeAt)) + ' 마감' : '') + '</span></div><div class="sv-pgb"><i style="width:' + Math.round((i + 1) / n * 100) + '%"></i></div></div>' +
       (i === 0 && v.desc ? '<div class="v-memo sv-memo" style="font-size:' + ([12, 13.5, 15.5, 18, 21][(Number(v.descSize) || 3) - 1] || 13.5) + 'px">' + escapeHtml(v.desc) + '</div>' : '') +
-      (i === 0 && v.doneAt ? '<div class="v-prev sv-prev">✏️ ' + escapeHtml(String(v.doneAt).slice(5)) + '에 낸 답이에요. 고쳐서 다시 낼 수 있어요.</div>' : '') +
+      (i === 0 && v.doneAt ? '<div class="v-prev sv-prev">✏️ ' + escapeHtml(String(v.doneAt).slice(5)) + '에 제출한 답이에요. 고쳐서 다시 제출할 수 있어요.</div>' : '') +
       '<div class="card sv-qc"><h2>' + (i + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text) + '</span>' + (q.req ? '' : ' <em>(안 해도 돼요)</em>') + '</h2><p class="hint" style="margin:2px 0 12px;">' + svRule_(q) + '</p>' +
         (img(q.img) ? '<img class="sv-qimg" alt="" src="' + escapeHtml(img(q.img)) + '">' : '') + field + '</div>' +
       '<div class="v-msg" id="svMsg"></div>' +
       '<div class="sv-nav"><button type="button" class="btn-outline" id="svPrev"' + (i ? '' : ' disabled') + '>‹ 이전</button>' +
-        '<button type="button" class="btn sv-next" id="svNext"' + (last && peek ? ' disabled' : '') + '>' + (last ? (peek ? (state.login && state.login.preview ? '미리보기라 낼 수 없어요' : '마스터코드로는 볼 수만 있어요') : (v.doneAt ? '다시 내기' : '답 내기')) : '다음 ›') + '</button></div>' +
+        '<button type="button" class="btn sv-next" id="svNext"' + (last && peek ? ' disabled' : '') + '>' + (last ? (peek ? (state.login && state.login.preview ? '미리보기라 제출할 수 없어요' : '마스터코드로는 볼 수만 있어요') : (v.doneAt ? '다시 제출하기' : '제출하기')) : '다음 ›') + '</button></div>' +
       (v.anonymous ? '<p class="hint" style="text-align:center;margin:12px 0 0;">🔒 이름 없이(익명) 모아요.</p>' : '') +
     '</div>' + footerHtml_() + bottombarHtml_('home')
   );
@@ -2497,11 +2497,11 @@ function paintSurvey_() {
     const bad = svProblem_(q, a); if (bad) return msg(bad);
     if (!last) { S.i++; S.sheet = false; paintSurvey_(); window.scrollTo(0, 0); return; }
     for (let k = 0; k < n; k++) { const b2 = svProblem_(v.qs[k], S.ans[v.qs[k].id]); if (b2) { S.i = k; paintSurvey_(); window.scrollTo(0, 0); const m = document.getElementById('svMsg'); m.textContent = (k + 1) + '번: ' + b2; m.classList.add('on'); return; } }
-    const btn = this; btn.disabled = true; btn.innerHTML = '<span class="lspin"></span> 내는 중…';
+    const btn = this; btn.disabled = true; btn.innerHTML = '<span class="lspin"></span> 제출하는 중…';
     const out = {};
     v.qs.forEach(function (q2) { const x = S.ans[q2.id]; if (q2.kind === 'text') { if (String(x.t || '').trim()) out[q2.id] = { t: x.t }; } else if (x.p.length) { out[q2.id] = { p: x.p.slice() }; if (x.p.indexOf(SV_OTHER) >= 0) out[q2.id].o = x.o; } });
     let r; try { r = await api('submitSurvey', { studentId: state.login.studentId, code: state.login.code, surveyId: v.id, answers: out }); } catch (e) { r = null; }
-    if (!r || !r.success) { btn.disabled = false; btn.textContent = '다시 내기'; msg((r && r.message) || '내지 못했어요. 잠시 뒤 다시 해 주세요.'); return; }
+    if (!r || !r.success) { btn.disabled = false; btn.textContent = '다시 제출하기'; msg((r && r.message) || '제출하지 못했어요. 잠시 뒤 다시 해 주세요.'); return; }
     v.doneAt = r.at; v.myAns = out;
     if (state.mySurveys) state.mySurveys.forEach(function (x) { if (x.id === v.id) { x.done = true; x.doneAt = r.at; } });
     renderSurveyDone_('done');
