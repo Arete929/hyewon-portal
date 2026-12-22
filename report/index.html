@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v95.1</title>
+<title>혜원포털 v95.2</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <meta name="description" content="혜원포털 · 과제를 확인하고 제출해요">
 <meta property="og:type" content="website">
@@ -193,6 +193,7 @@
   .sv-o.on { border-color: #E8590C; background: #FFF6EE; } .sv-o.on .vo-c { background: #E8590C; border-color: #E8590C; }
   .sv-ops.img .sv-o { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; }
   .sv-ops.img .sv-o img, .sv-ops.img .sv-noimg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: grid; place-items: center; background: #F1F5F3; color: #9AA8A4; font-size: 26px; }
+  .dl { display: flex; gap: .35em; } .dl .dm { flex: none; } .dl .dt { flex: 1; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
   .ttl-wrap { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
   .ttl-flow { display: block; white-space: nowrap !important; overflow: hidden !important; text-overflow: clip !important; min-width: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 92%, transparent); }
   .ttl-flow i { display: inline-block; font-style: normal; padding-right: 48px; animation: ttlmq var(--ttl-d, 9s) linear infinite; }
@@ -2433,6 +2434,16 @@ function svIndent_(v) {
   if (!L.some(function (l) { return SV_NUM_RE.test(l) || SV_LEVEL_RE.test(l); })) return String(v || '');
   return L.map(function (l) { if (!l.trim()) return l; const t = l.replace(/^\s+/, ''); return new Array(svLineLevel_(t) + 1).join('\u2003') + t; }).join('\n');
 }
+// 설명 그리기 — 번호·기호 줄은 표시와 글을 나눠, 줄이 넘어가면 글 첫 글자 아래에 맞춰요
+function svDescHtml_(v) {
+  const s = svIndent_(v);
+  if (!s.split('\n').some(function (l) { return SV_NUM_RE.test(l) || SV_LEVEL_RE.test(l); })) return escapeHtml(s);
+  return s.split('\n').map(function (l) {
+    if (!l.trim()) return '<div class="dl">&nbsp;</div>';
+    const m = SV_NUM_RE.exec(l) || SV_LEVEL_RE.exec(l), t = l.replace(/^\s+/, '');
+    return '<div class="dl" style="padding-left:' + svLineLevel_(t) + 'em">' + (m ? '<span class="dm">' + m[0].trim() + '</span>' : '') + '<span class="dt">' + escapeHtml(m ? l.slice(m[0].length) : t) + '</span></div>';
+  }).join('');
+}
 function paintSurvey_() {
   const S = state.survey, v = S.v, n = v.qs.length, i = S.i, q = v.qs[i], a = S.ans[q.id], peek = isPeek_();
   const img = function (id) { return id && v.imgs && v.imgs[id] ? v.imgs[id] : ''; };
@@ -2471,7 +2482,7 @@ function paintSurvey_() {
     appbarHtml_(v.title, true) +
     '<div class="main sv-main" style="padding-top:14px;">' +
       '<div class="sv-prog"><div class="sv-pgt"><b>' + (i + 1) + '</b> / ' + n + '<span>' + (v.closeAt ? '⏰ ' + escapeHtml(voteWhen_(v.closeAt)) + ' 마감' : '') + '</span></div><div class="sv-pgb"><i style="width:' + Math.round((i + 1) / n * 100) + '%"></i></div></div>' +
-      (i === 0 && v.desc ? '<div class="v-memo sv-memo" style="font-size:' + ([12, 13.5, 15.5, 18, 21][(Number(v.descSize) || 3) - 1] || 13.5) + 'px">' + escapeHtml(svIndent_(v.desc)) + '</div>' : '') +
+      (i === 0 && v.desc ? '<div class="v-memo sv-memo" style="font-size:' + ([12, 13.5, 15.5, 18, 21][(Number(v.descSize) || 3) - 1] || 13.5) + 'px">' + svDescHtml_(v.desc) + '</div>' : '') +
       (i === 0 && v.doneAt ? '<div class="v-prev sv-prev">✏️ ' + escapeHtml(String(v.doneAt).slice(5)) + '에 제출한 답이에요. 고쳐서 다시 제출할 수 있어요.</div>' : '') +
       '<div class="card sv-qc"><h2>' + (i + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text) + '</span>' + (q.req ? '' : ' <em>(안 해도 돼요)</em>') + '</h2><p class="hint" style="margin:2px 0 12px;">' + svRule_(q) + '</p>' +
         (img(q.img) ? '<img class="sv-qimg" alt="" src="' + escapeHtml(img(q.img)) + '">' : '') + field + '</div>' +
@@ -2483,6 +2494,7 @@ function paintSurvey_() {
   );
   const back = wireChrome_(); if (back) back.onclick = function (e) { e.preventDefault(); renderToday(); };
   ttlFlow_(document.querySelector('#backBtn2 span'), v.titleFlow);
+  const fab = document.querySelector('.inq-fab'); if (fab) fab.remove();   // «제출하기»를 가리지 않게 — 문의는 더보기에서
   const msg = function (t) { const m = document.getElementById('svMsg'); m.textContent = t; m.classList.toggle('on', !!t); };
   const repaint = function () { const y = window.scrollY; paintSurvey_(); window.scrollTo(0, y); };
   document.querySelectorAll('[data-svp]').forEach(function (b) {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v95.1</title>
+<title>혜원포털 v95.2</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -463,6 +463,7 @@
   .sv-dtl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: #5F6F6B; margin-top: -2px; } .sv-dtl span { margin: 0 2px 0 6px; } .sv-dtl span:first-child { margin-left: 0; }
   .sv-dtl button { border: 1px solid #DCE6E0; background: #fff; border-radius: 9px; min-width: 32px; height: 30px; padding: 0 7px; font: inherit; font-size: 14px; cursor: pointer; } .sv-dtl button:hover { border-color: #FB923C; background: #FFF6EE; }
   .sv-pvdesc { margin: 10px 10px 0; background: #FFF6EE; border: 1px solid #FCDCC4; color: #5A3B22; border-radius: 12px; padding: 9px 11px; line-height: 1.6; white-space: pre-wrap; }
+  .dl { display: flex; gap: .35em; } .dl .dm { flex: none; } .dl .dt { flex: 1; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
   .ttl-wrap { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
   .ttl-flow { display: block; white-space: nowrap !important; overflow: hidden !important; text-overflow: clip !important; min-width: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 92%, transparent); }
   .ttl-flow i { display: inline-block; font-style: normal; padding-right: 48px; animation: ttlmq var(--ttl-d, 9s) linear infinite; }
@@ -4280,6 +4281,16 @@ function svIndent_(v) {
   if (!L.some(function (l) { return SV_NUM_RE.test(l) || SV_LEVEL_RE.test(l); })) return String(v || '');
   return L.map(function (l) { if (!l.trim()) return l; const t = l.replace(/^\s+/, ''); return new Array(svLineLevel_(t) + 1).join('\u2003') + t; }).join('\n');
 }
+// 설명 그리기 — 번호·기호 줄은 표시와 글을 나눠, 줄이 넘어가면 글 첫 글자 아래에 맞춰요
+function svDescHtml_(v) {
+  const s = svIndent_(v);
+  if (!s.split('\n').some(function (l) { return SV_NUM_RE.test(l) || SV_LEVEL_RE.test(l); })) return escapeHtml(s);
+  return s.split('\n').map(function (l) {
+    if (!l.trim()) return '<div class="dl">&nbsp;</div>';
+    const m = SV_NUM_RE.exec(l) || SV_LEVEL_RE.exec(l), t = l.replace(/^\s+/, '');
+    return '<div class="dl" style="padding-left:' + svLineLevel_(t) + 'em">' + (m ? '<span class="dm">' + m[0].trim() + '</span>' : '') + '<span class="dt">' + escapeHtml(m ? l.slice(m[0].length) : t) + '</span></div>';
+  }).join('');
+}
 function svSetLines_(ta, v, ls, le, out, caret) {
   const head = v.slice(0, ls), before = head ? head.split('\n').length - 1 : 0;
   const L = svIndent_(head + out.join('\n') + v.slice(le)).split('\n'); let st = 0;
@@ -4312,7 +4323,7 @@ function svPreview_() {
   else {
     const q = d.qs[pv], a = P[q.id] = P[q.id] || { p: [], t: '' };
     const rule = q.kind === 'one' ? '하나만 골라요' : q.kind === 'multi' ? (q.pickExact ? '꼭 ' : '최대 ') + q.pick + '개 골라요' : '글로 적어요';
-    mid = (pv === 0 && d.desc ? '<div class="sv-pvdesc" style="font-size:' + SV_DSZ[(d.descSize || 3) - 1] * 0.8 + 'px">' + escapeHtml(svIndent_(d.desc)) + '</div>' : '') + '<div class="sv-body"><h4>' + (pv + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text || '물어볼 내용') + '</span>' + (q.req ? '' : ' <em class="sv-opt">(안 해도 돼요)</em>') + '</h4><p>' + rule + ' · ' + (pv + 1) + '/' + n + '</p>' +
+    mid = (pv === 0 && d.desc ? '<div class="sv-pvdesc" style="font-size:' + SV_DSZ[(d.descSize || 3) - 1] * 0.8 + 'px">' + svDescHtml_(d.desc) + '</div>' : '') + '<div class="sv-body"><h4>' + (pv + 1) + '. ' + '<span class="nl">' + escapeHtml(q.text || '물어볼 내용') + '</span>' + (q.req ? '' : ' <em class="sv-opt">(안 해도 돼요)</em>') + '</h4><p>' + rule + ' · ' + (pv + 1) + '/' + n + '</p>' +
       (q.img ? '<img class="sv-pvq" alt="" data-svsrc="' + escapeHtml(q.img) + '">' : '');
     if (q.kind === 'text') mid += q.lines === 'one' ? '<input class="sv-pvt" placeholder="여기에 적어요">' : '<textarea class="sv-pvt" rows="4" placeholder="여기에 적어요"></textarea>';
     else {
