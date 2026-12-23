@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v98.1</title>
+<title>혜원포털 v98.2</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=2">
@@ -4401,7 +4401,12 @@ function svPreview_() {
 async function svLoadRes_(v, force) {
   if (!force && state.svRes && state.svRes.id === v.id) return state.svRes.r;
   let r; try { r = await api('getSurveyResult', { id: v.id }); } catch (e) { r = null; }
-  if (r && r.success) state.svRes = { id: v.id, r: r };
+  if (r && r.success) {
+    // 결과는 학번순(반 → 번호). 익명 설문은 서버가 섞어 준 순서 그대로 둬요.
+    if (!r.survey.anonymous) r.answers.sort(function (a, b) { return (Number(a.sid) || 0) - (Number(b.sid) || 0); });
+    r.roster.sort(function (a, b) { return (Number(a.id) || 0) - (Number(b.id) || 0); });
+    state.svRes = { id: v.id, r: r };
+  }
   return r;
 }
 function svTally_(sv, r) {
