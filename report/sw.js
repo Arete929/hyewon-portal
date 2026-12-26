@@ -12,7 +12,7 @@ try {
   }
 } catch (e) {}
 
-var SHELL = ['./', './index.html', '../assets/logo.png', '../assets/favicon-192.png?v=3', './manifest.webmanifest'];
+var SHELL = ['./', './index.html', '../assets/logo.png', '../assets/favicon-192.png?v=4', './manifest.webmanifest'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

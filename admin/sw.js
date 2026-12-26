@@ -9,7 +9,7 @@ try {
   firebase.messaging();   // 앱이 닫혀 있을 때 알림 표시 · 눌렀을 때 과제 화면 열기
 } catch (e) {}
 var SHELL = ['./', './index.html', './manifest.webmanifest', './qrcode.js', '../routes.json',
-  '../assets/admin-192.png', '../assets/admin-512.png', '../assets/admin-maskable-512.png', '../assets/logo.png', '../assets/login-bg.webp'];
+  '../assets/admin-192.png?v=4', '../assets/admin-512.png?v=4', '../assets/admin-maskable-512.png?v=4', '../assets/logo.png', '../assets/login-bg.webp'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
