@@ -33,6 +33,7 @@ self.addEventListener('fetch', function (e) {
   // 과제 서버(Apps Script) 호출은 절대 캐시하지 않습니다.
   if (url.hostname.indexOf('script.google') >= 0 || url.hostname.indexOf('googleusercontent') >= 0) return;
   if (url.origin !== location.origin) return;
+  if (/\.mp4$/.test(url.pathname)) return;   // 영상은 나눠 받기(Range)가 필요해서 브라우저에 맡겨요
 
   var isHTML = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') >= 0;
   // 화면과 설정(routes.json 등 .json)은 «네트워크 먼저» — 서버 주소가 바뀌어도 바로 따라가요.
