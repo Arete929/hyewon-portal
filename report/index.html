@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v98.6</title>
+<title>혜원포털 v98.7</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <meta name="description" content="혜원포털 · 과제를 확인하고 제출해요">
 <meta property="og:type" content="website">
@@ -670,6 +670,8 @@
   #splash.out { opacity: 0; pointer-events: none; }
   #splash video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
   @media (min-aspect-ratio: 9/16) { #splash video { width: auto; height: 100%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); } }
+  #splash video, #splash button { opacity: 0; }
+  #splash.on video, #splash.on button { opacity: 1; }   /* 영상이 실제로 움직일 때부터 보여요(멈춘 로고가 먼저 보이지 않게) */
   #splash button { position: absolute; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.45); background: rgba(0,0,0,.55); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   /* 디자인 점검(12월) */
   .login-logo { display: block; width: 104px; height: 104px; object-fit: contain; margin: -84px auto 2px; filter: drop-shadow(0 6px 12px rgba(0,0,0,.25)); }
@@ -679,24 +681,24 @@
 </head>
 <body>
 <div id="splash" hidden>
-  <video id="splashV" muted playsinline preload="auto" poster="../assets/splash-v5.webp" aria-hidden="true"></video>
+  <video id="splashV" muted playsinline preload="auto" aria-hidden="true"></video>
   <button type="button" id="splashX">건너뛰기</button>
 </div>
 <script>
 // 여는 영상(스플래시): 새로 열 때 한 번만, 불러오는 동안 위에 덮어 보여줘요. 누르면 바로 넘어가요.
 (function () {
-  var el = document.getElementById('splash'), v = document.getElementById('splashV'), done = false, seen = false, still = false;
+  var el = document.getElementById('splash'), v = document.getElementById('splashV'), done = false, seen = false, still = false, tc = document.querySelector('meta[name="theme-color"]'), tc0 = tc && tc.getAttribute('content');
   try { seen = sessionStorage.getItem('hp_splash') === '1'; } catch (e) {}
   try { still = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   if (seen || still || window.top !== window.self || /[?&]v?preview=1/.test(location.search)) { el.remove(); return; }
   try { sessionStorage.setItem('hp_splash', '1'); } catch (e) {}
-  function end() { if (done) return; done = true; el.classList.add('out'); setTimeout(function () { try { v.pause(); } catch (e) {} el.remove(); }, 260); }
-  el.hidden = false;
+  function end() { if (done) return; done = true; if (tc && tc.getAttribute('content') === '#000000') tc.setAttribute('content', tc0); el.classList.add('out'); setTimeout(function () { try { v.pause(); } catch (e) {} el.remove(); }, 260); }
+  el.hidden = false; if (tc) tc.setAttribute('content', '#000000');
   el.addEventListener('click', end);
   v.addEventListener('ended', end); v.addEventListener('error', end);
   // 인터넷이 느리거나 자동 재생이 막히면 오래 기다리게 하지 않아요
   var slow = setTimeout(end, 2000);
-  v.addEventListener('playing', function () { clearTimeout(slow); });
+  v.addEventListener('playing', function () { clearTimeout(slow); el.classList.add('on'); });
   setTimeout(end, 4500);
   // 아이폰은 나눠 받기(Range)를 못 하는 서버의 영상을 재생하지 않아서, 통째로 받은 다음 틀어요
   fetch('../assets/splash-v6.mp4').then(function (r) { if (!r.ok) throw new Error('splash'); return r.blob(); }).then(function (b) {
