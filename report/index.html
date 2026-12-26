@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v98.3</title>
+<title>혜원포털 v98.4</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <meta name="description" content="혜원포털 · 과제를 확인하고 제출해요">
 <meta property="og:type" content="website">
@@ -695,11 +695,15 @@
   el.addEventListener('click', end);
   v.addEventListener('ended', end); v.addEventListener('error', end);
   // 인터넷이 느리거나 자동 재생이 막히면 오래 기다리게 하지 않아요
-  var slow = setTimeout(end, 2500);
+  var slow = setTimeout(end, 3000);
   v.addEventListener('playing', function () { clearTimeout(slow); });
-  setTimeout(end, 7000);
-  v.src = '../assets/splash-v5.mp4';
-  var p = v.play(); if (p && p.catch) p.catch(end);
+  setTimeout(end, 8000);
+  // 아이폰은 나눠 받기(Range)를 못 하는 서버의 영상을 재생하지 않아서, 통째로 받은 다음 틀어요
+  fetch('../assets/splash-v5.mp4').then(function (r) { if (!r.ok) throw new Error('splash'); return r.blob(); }).then(function (b) {
+    if (done) return;
+    v.src = URL.createObjectURL(new Blob([b], { type: 'video/mp4' }));
+    var p = v.play(); if (p && p.catch) p.catch(end);
+  }).catch(end);
 })();
 </script>
 <div id="app"><div class="loading">불러오는 중…</div></div>
