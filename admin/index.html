@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>혜원포털 v98.7</title>
+<title>혜원포털 v99.1</title>
 <!-- 탭 제목 «혜원포털 v서버버전.화면번호» — 화면을 고쳐 올릴 때마다 화면번호(.2 → .3)를 올려요. 서버 버전이 바뀌면 .1부터. 선생님이 새 화면이 떴는지 탭에서 바로 알 수 있게. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/admin-32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/admin-180.png?v=4">
@@ -23,7 +23,7 @@
     --warn-bg:#FFF4E0; --warn-text:#9A6400;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Noto Sans KR', sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; }
   .serif { font-family: 'Gugi', 'Noto Sans KR', sans-serif; font-weight: 400; letter-spacing: .01em; }
   #app { min-height: calc(100vh / var(--uiz, 1)); }
   .shell { display: flex; min-height: calc(100vh / var(--uiz, 1)); }
@@ -1200,6 +1200,73 @@
   @media (max-width: 480px) { .dc-h > .hint, .dc-h > span.hint { display: none; } }
   @media (max-width: 640px) { .ds-r { grid-template-columns: auto minmax(0, 1fr); } .ds-c { grid-column: 2; } }
   @media (max-width: 760px) { .rp-pick, .rp-row:has(.rp-mini) { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; } .rp-pick > *, .rp-row > * { flex: none; } }
+  /* ===== v99 로그인 · 과제 관리 · 채점 (Codex 시안 2026-12-29) ===== */
+  :root { --nx:#00765B; --nxd:#123F39; --nxs:#E8F5EF; --nxl:#DDE8E4; }
+  .nbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--nx); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .nbtn:hover { background: #00634D; } .nbtn:disabled { opacity: .5; cursor: default; }
+  .nbtn.line { background: #fff; color: #0F4F43; border: 1px solid #BFD5CD; } .nbtn.line:hover { background: var(--nxs); }
+  .nbtn.txt { background: none; color: #A63A1B; padding: 0 4px; } .nbtn.txt.calm { color: var(--text2); } .nbtn.txt:hover { text-decoration: underline; background: none; }
+  .nchip { display: inline-flex; align-items: center; gap: 5px; border-radius: 8px; padding: 4px 9px; font-size: 13px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+  .nchip svg { flex: none; } .nchip.hot { background: #FFEAE0; color: #A63A1B; } .nchip.ok { background: #DFF3E9; color: #0B6B4F; } .nchip.wait { background: #E6EEFF; color: #2A50A8; } .nchip.re { background: #FFF0CC; color: #7A5200; } .nchip.off { background: #EDF1F0; color: #52625E; }
+  .nlg { position: relative; z-index: 1; min-height: calc(100vh / var(--uiz, 1)); display: flex; flex-direction: column; background: #fff; }
+  .nlg-h { display: flex; align-items: center; gap: 8px; padding: calc(12px + env(safe-area-inset-top, 0px)) 18px 12px; background: #fff; }
+  .nlg-h img { width: 36px; height: 36px; object-fit: contain; } .nlg-h b { font-size: 20px; font-weight: 800; letter-spacing: -.03em; color: #142B27; } .nlg-v { font-size: 12px; font-weight: 700; color: #0B6B4F; background: var(--nxs); border-radius: 999px; padding: 3px 9px; }
+  .nlg-h .zctl { margin: 0 0 0 auto; width: 124px; background: #fff; border: 1px solid var(--nxl); } .nlg-h .zctl button { color: #142B27; } .nlg-h .zctl button:hover { background: var(--nxs); color: #142B27; } .nlg-h .zctl .zv { color: #142B27; border-color: transparent; }
+  .nlg-pic { height: 206px; background: url(../assets/gym-land.webp) 40% 42% / cover no-repeat #0F3B34; flex: none; }
+  .nlg-sheet { position: relative; margin-top: -26px; background: #fff; border-radius: 28px 28px 0 0; padding: 30px 26px 24px; flex: 1; display: flex; flex-direction: column; }
+  .nlg-sheet h1 { margin: 0 0 24px; font-size: 25px; font-weight: 800; letter-spacing: -.03em; color: #142B27; }
+  .nlg-sheet label.k { display: block; font-size: 15px; font-weight: 700; color: #142B27; margin-bottom: 9px; }
+  .nin { position: relative; } .nin input { width: 100%; height: 53px; border: 1px solid #C5D8D2; border-radius: 13px; background: #fff; padding: 0 66px 0 16px; font: inherit; font-size: 16px; color: #142B27; } .nin input:focus { outline: none; border-color: var(--nx); box-shadow: 0 0 0 3px rgba(0,118,91,.15); } .nin.bad input { border-color: #C2410C; }
+  .nin button { position: absolute; right: 5px; top: 4px; height: 45px; min-width: 52px; border: 0; background: none; color: var(--nx); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .nerr { display: flex; gap: 6px; margin: 9px 0 0; font-size: 14px; font-weight: 600; line-height: 1.45; color: #A63A1B; } .nerr:empty { display: none; }
+  .nkeep { display: flex; align-items: center; gap: 9px; margin: 18px 0 16px; font-size: 15px; font-weight: 500; color: #142B27; cursor: pointer; min-height: 30px; } .nkeep input { width: 20px; height: 20px; accent-color: var(--nx); flex: none; margin: 0; }
+  .nlg-sheet .nbtn { width: 100%; min-height: 52px; font-size: 17px; } .nlg-note { margin: 14px 0 0; text-align: center; font-size: 13.5px; color: #52625E; } .nlg-sheet .installBtn { margin-top: 14px; font-size: 15px; }
+  .nlg-ver { margin-top: auto; padding-top: 28px; text-align: center; font-size: 12px; line-height: 1.6; color: #64736C; }
+  @media (min-width: 900px) { .nlg { display: grid; grid-template: auto 1fr / 1.35fr minmax(420px, 1fr); } .nlg-h { grid-column: 1 / -1; padding: 14px 28px; border-bottom: 1px solid var(--nxl); } .nlg-pic { height: auto; background-position: 50% 50%; } .nlg-sheet { margin: 0; border-radius: 0; justify-content: center; padding: 40px 56px; } .nlg-ver { margin-top: 32px; padding: 0; } }
+  .nlg ~ .verfoot { display: none !important; }
+  /* 과제 관리 */
+  .tk-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; } .tk-head h1 { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: -.03em; } .tk-head p { margin: 5px 0 0; font-size: 14px; color: var(--text2); } .tk-head .nbtn { margin-left: auto; }
+  .tk-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; } .tk-f { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tk-f button { min-height: 40px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--nxl); background: #fff; font: inherit; font-size: 14px; font-weight: 700; color: #2E433E; cursor: pointer; } .tk-f button.on { background: var(--nxd); border-color: var(--nxd); color: #fff; }
+  .tk-q { position: relative; margin-left: auto; width: 230px; } .tk-q svg { position: absolute; left: 13px; top: 11px; color: #52625E; } .tk-q input { width: 100%; height: 40px; border: 1px solid var(--nxl); border-radius: 11px; background: #fff; padding: 0 12px 0 40px; font: inherit; font-size: 14px; color: var(--text); }
+  .tk-t { background: #fff; border: 1px solid var(--nxl); border-radius: 18px; overflow: hidden; }
+  .tk-r { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(0, 1.2fr) minmax(0, 1.25fr) minmax(0, 1.5fr) minmax(0, .9fr) 24px; gap: 14px; align-items: center; padding: 15px 20px; text-decoration: none; color: var(--text); }
+  #tkList > .tk-r { border-top: 1px solid #E8EFEC; } #tkList > .tk-r:first-child { border-top: 0; } a.tk-r:hover { background: #F7FBF9; } a.tk-r:focus-visible { outline: 3px solid rgba(0,118,91,.35); outline-offset: -3px; }
+  .tk-r.h { padding: 12px 20px; background: #F7FAF9; font-size: 13px; font-weight: 700; color: #52625E; }
+  .tk-n { display: flex; align-items: center; gap: 13px; min-width: 0; } .tk-th { width: 44px; height: 44px; border-radius: 13px; background: var(--nxs); display: grid; place-items: center; flex: none; overflow: hidden; }
+  .tk-n b { display: block; font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; overflow-wrap: anywhere; line-height: 1.35; } .tk-n small { display: block; margin-top: 3px; font-size: 13px; color: var(--text2); }
+  .tk-c { font-size: 14.5px; min-width: 0; } .tk-c .m { display: none; } .tk-p b { font-size: 16px; } .tk-p span { color: var(--text2); font-size: 14px; } .tk-p .tb { display: block; height: 6px; border-radius: 3px; background: #E3EBE8; overflow: hidden; margin-top: 7px; max-width: 150px; } .tk-p .tb i { display: block; height: 100%; background: #009470; border-radius: 3px; } .tk-p .td { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 700; color: #7A5200; }
+  .tk-m { font-weight: 800; color: #A63A1B; } .tk-go { color: #52625E; display: flex; } .tk-none { padding: 34px 20px; text-align: center; color: var(--text2); font-size: 14.5px; }
+  @media (max-width: 860px) {
+    .tk-head h1 { font-size: 25px; } .tk-q { width: 100%; margin: 0; } .tk-r.h { display: none; }
+    .tk-r { grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; padding: 15px; } .tk-n { grid-column: 1; align-items: flex-start; } .tk-go { grid-column: 2; grid-row: 1; align-self: start; justify-self: end; padding-top: 3px; } .tk-c.tg { margin-top: -19px !important; }
+    .tk-c { padding-left: 57px; } .tk-c .m { display: inline; } .tk-c.tg, .tk-c.dl { grid-column: 1 / -1; font-size: 13.5px; color: var(--text2); margin-top: 3px; } .tk-c.tk-p { grid-column: 1; margin-top: 10px; } .tk-p .tb { max-width: none; } .tk-c.ms { grid-column: 2; padding: 0; margin-top: 10px; align-self: start; }
+    .tk-c.ms .tk-m { display: inline-block; font-size: 13px; background: #FFEAE0; border-radius: 8px; padding: 4px 9px; }
+  }
+  /* 채점 기준 */
+  .rb { max-width: 720px; background: #fff; border: 1px solid var(--nxl); border-radius: 18px; overflow: hidden; margin-bottom: 14px; }
+  .rb-top, .rb-foot { display: flex; align-items: center; gap: 12px; padding: 16px 20px; flex-wrap: wrap; } .rb-top h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.02em; } .rb-top .nchip { margin-left: auto; }
+  .rb-row { display: flex; align-items: center; gap: 12px; padding: 13px 0; margin: 0 20px; border-top: 1px solid #E8EFEC; } .rb-row.max { border: 0; padding-top: 4px; } .rb-row > .t { color: var(--text); flex: 1; min-width: 0; font-size: 16px; font-weight: 700; } .rb-row .t small { display: block; margin-top: 3px; font-size: 13px; font-weight: 500; color: var(--text2); }
+  .rb-band { display: flex; justify-content: space-between; background: #EAF4F0; padding: 11px 20px; font-size: 13.5px; font-weight: 700; color: #2E433E; } .rb-band + .rb-row, .rb-band + div > .rb-row:first-child { border-top: 0; }
+  .rb-pt { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; flex: none; } .rb-pt input { width: 72px; height: 46px; border: 1px solid #A9C9BE; border-radius: 12px; background: #fff; text-align: center; font: inherit; font-size: 18px; font-weight: 700; color: #0F4F43; padding: 0 6px; } .rb-pt input:focus, .rb-nm input:focus { outline: none; border-color: var(--nx); box-shadow: 0 0 0 3px rgba(0,118,91,.15); } .rb-pt input.bad { border-color: #C2410C; color: #A63A1B; background: #FFF6F1; }
+  .rb-nm { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; } .rb-nm input { width: 100%; border: 1px solid #DDE8E4; border-radius: 9px; padding: 8px 10px; font: inherit; font-size: 14px; color: var(--text2); background: #fff; } .rb-nm input:first-child { font-size: 15.5px; font-weight: 700; color: var(--text); }
+  .rb-x { width: 34px; height: 44px; border: 0; background: none; color: #7A8985; font-size: 15px; cursor: pointer; flex: none; margin: 0 -8px 0 -4px; } .rb-x:hover { color: #A63A1B; }
+  .rb-sum { margin-left: auto; font-size: 15.5px; font-weight: 700; color: #0B6B4F; } .rb-sum.no { color: #A63A1B; }
+  .rb-foot { border-top: 1px solid #E8EFEC; } .rb-foot .st { flex: 1; min-width: 180px; font-size: 13px; line-height: 1.5; color: var(--text2); } .rb-help { margin: 0 20px 14px; font-size: 13px; line-height: 1.55; color: var(--text2); }
+  /* 채점 창 */
+  .rv-panel.nv { max-width: 660px; background: #F4F7F6; padding: 0 20px 24px; } .nv-h { position: sticky; top: 0; z-index: 3; background: #F4F7F6; display: flex; align-items: center; gap: 8px; margin: 0 -20px; padding: 16px 20px 10px; } .nv-h h2 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.03em; } .nv-h .rv-x { background: #fff; border: 1px solid var(--nxl); }
+  .nv .rv-head { flex-wrap: wrap; margin-bottom: 12px; } .nv .rv-head b { font-size: 17px; } .nv-when { margin-left: auto; font-size: 13.5px; font-weight: 600; color: var(--text2); }
+  .nv-card { background: #fff; border: 1px solid var(--nxl); border-radius: 18px; overflow: hidden; } .nv-sec { padding: 16px 18px; } .nv-sec h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; } .nv .rv-content { background: none; padding: 0; } .nv .rv-text { border: 0; padding: 0; }
+  .nv .rb-row { margin: 0 18px; } .nv .rb-pt span { min-width: 48px; color: #2E433E; }
+  .nv-tot { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 4px 18px 0; padding: 12px 16px; border-radius: 12px; background: #E3F5EC; color: #0B5B45; font-weight: 700; } .nv-tot b { font-size: 26px; } .nv-tot span { font-size: 17px; } .nv-prev { margin: 8px 18px 0; font-size: 13px; color: #7A5200; }
+  .nv textarea { width: 100%; min-height: 84px; border: 1px solid #C5D8D2; border-radius: 12px; padding: 12px 14px; font: inherit; font-size: 15px; line-height: 1.6; background: #fff; color: var(--text); resize: vertical; } .nv textarea:focus { outline: none; border-color: var(--nx); box-shadow: 0 0 0 3px rgba(0,118,91,.15); }
+  .nv-act { display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; } .nv-act .sp { flex: 1; } .nv-tip { margin: 8px 0 0; text-align: right; font-size: 13px; color: var(--text2); }
+  .nv-msg { margin-top: 12px; border-radius: 12px; padding: 11px 14px; font-size: 14px; font-weight: 600; line-height: 1.5; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .nv-msg:empty { display: none; } .nv-msg.ok { background: #E3F5EC; color: #0B5B45; } .nv-msg.err { background: #FFEFE7; color: #8F3216; border: 1px solid #F3C9B5; } .nv-msg.ing { background: #EDF1F0; color: #2E433E; } .nv-msg .nbtn { min-height: 38px; font-size: 14px; margin-left: auto; }
+  ol.tl { display: block; background: none; padding: 0; border-radius: 0; } .nv-sec h3 label { font-size: 15px; font-weight: 700; color: var(--text); } .nv-hist { margin-top: 18px; } .nv-hist h3 { font-size: 15px; margin: 0 0 10px; }
+  .nv-item { white-space: nowrap; }
+  @media (max-width: 760px) { .rvsheet:has(.nv) { align-items: stretch; } .rv-panel.nv { max-height: none; border-radius: 0; padding: 0 16px calc(24px + env(safe-area-inset-bottom, 0px)); } .nv-h { margin: 0 -16px; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 10px; } .nv .rb-row { margin: 0 14px; gap: 10px; } .nv-sec { padding: 14px; } .nv-tot { margin: 4px 14px 0; } .nv-when { margin-left: 0; } .nv-act .nbtn:not(.txt) { flex: 1; } .nv-act .nbtn.txt { order: 3; } .nv-act .sp { display: none; } .nv-tip { text-align: left; } .rb-row { margin: 0 16px; } .rb-top, .rb-foot { padding: 14px 16px; } .rb-band { padding: 11px 16px; } .rb-help { margin: 0 16px 14px; } .rb-pt input { width: 62px; } .rb-foot .nbtn { width: 100%; } }
+  /* 화면 안 물어보기 창 */
+  .nask { position: fixed; inset: 0; z-index: 200; background: rgba(12,30,26,.45); display: grid; place-items: center; padding: 20px; } .nask > div { width: 100%; max-width: 360px; background: #fff; color: var(--text); border-radius: 20px; padding: 22px 20px 18px; box-shadow: 0 20px 50px rgba(0,0,0,.25); } .nask h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; letter-spacing: -.02em; } .nask p { margin: 0 0 18px; font-size: 14.5px; line-height: 1.6; color: var(--text2); white-space: pre-line; } .nask .b { display: flex; gap: 8px; } .nask .b .nbtn { flex: 1; }
 </style>
 </head>
 <body>
@@ -1512,7 +1579,7 @@ const SAVE_LABELS = {
   regenerateStudentCode: '학생코드', publishSharePage: '썸네일 페이지', notifyTask: '과제 알림 발송', ensureShortCode: '짧은 주소',
   deleteTab: '과제 삭제', addTab: '새 과제', addRosterStudent: '명단 학생 추가', changePassword: '비밀번호',
   setUploadFolder: '저장 위치', createUploadFolder: '새 저장 폴더', setPerTaskFolders: '과제별 폴더', updateHeaders: '과제 항목',
-  renameTab: '과제 이름', setScoreSource: '성적 시트 연결', setTaskIcon: '과제 이모지', addIcon: '이모지 올리기', deleteIcon: '이모지 삭제', setTestStudent: '테스트 계정', setLateOk: '늦은 제출', setScoreMax: '점수 만점', setOpenMode: 'QR 제출자', saveTargetGroup: '대상 묶음', deleteTargetGroup: '대상 묶음 삭제', saveSurvey: '설문', setSurveyStatus: '설문 상태', deleteSurvey: '설문 삭제', saveScoreSheet: '성적표', setScoreSheetStatus: '성적표 공개', deleteScoreSheet: '성적표 삭제', replyScoreComment: '성적 코멘트 답'
+  renameTab: '과제 이름', setScoreSource: '성적 시트 연결', setTaskIcon: '과제 이모지', addIcon: '이모지 올리기', deleteIcon: '이모지 삭제', setTestStudent: '테스트 계정', setLateOk: '늦은 제출', setScoreMax: '점수 만점', setRubric: '채점 기준', setOpenMode: 'QR 제출자', saveTargetGroup: '대상 묶음', deleteTargetGroup: '대상 묶음 삭제', saveSurvey: '설문', setSurveyStatus: '설문 상태', deleteSurvey: '설문 삭제', saveScoreSheet: '성적표', setScoreSheetStatus: '성적표 공개', deleteScoreSheet: '성적표 삭제', replyScoreComment: '성적 코멘트 답'
 };
 const SAVED_KEY = 'hyewon_admin_saved';
 function stampNow_() {
@@ -1694,38 +1761,63 @@ function openStart_() {
 
 // ---------- 로그인 ----------
 
+function webVer_() { return (/v[\d.]+/.exec(document.title) || [''])[0]; }
+const ARROW_ = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
+const CLOCK_ = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+// 화면 안에서 물어보기(브라우저 창 대신). 누른 답을 true/false 로 돌려줘요.
+function ask_(title, text, okLabel, noLabel) {
+  return new Promise(function (resolve) {
+    const el = document.createElement('div'); el.className = 'nask'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', title);
+    el.innerHTML = '<div><h3>' + escapeHtml(title) + '</h3><p>' + escapeHtml(text || '') + '</p><div class="b"><button type="button" class="nbtn line" data-no>' + escapeHtml(noLabel || '취소') + '</button><button type="button" class="nbtn" data-ok>' + escapeHtml(okLabel || '확인') + '</button></div></div>';
+    const back = document.activeElement;
+    const end = function (v) { document.removeEventListener('keydown', key, true); el.remove(); try { if (back) back.focus(); } catch (e) {} resolve(v); };
+    const key = function (e) { if (e.key === 'Escape') { e.stopPropagation(); end(false); } };
+    document.addEventListener('keydown', key, true);
+    el.querySelector('[data-no]').onclick = function () { end(false); }; el.querySelector('[data-ok]').onclick = function () { end(true); };
+    document.body.appendChild(el); el.querySelector('[data-ok]').focus();
+  });
+}
 function renderLogin(errorMsg) {
   render(
-    '<div class="lg-bg" aria-hidden="true"></div><div class="center-pad lg-pad"><div class="card lg-card">' +
-      '<img class="lg-logo" src="../assets/school-logo-v2-320.webp" alt="혜원여자중학교">' +
-      '<div class="lg-brand"><span class="gugi hwb">혜원포털</span><small>관리자</small></div>' +
-      '<button type="button" class="lg-google" id="gLoginBtn" disabled><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Google 계정으로 로그인</span><em>준비 중</em></button>' +
-      '<div class="lg-or"><span>또는 비밀번호</span></div>' +
-      (errorMsg ? '<div class="msg error">' + escapeHtml(errorMsg) + '</div>' : '') +
-      '<div class="field"><label for="pw">비밀번호</label><input id="pw" type="password"></div>' +
-      '<div class="field" style="flex-direction:row;align-items:center;gap:8px;">' +
-        '<input type="checkbox" id="remember" style="width:auto;"><label for="remember" style="margin:0;">이 기기 기억하기 (30일)</label>' +
-      '</div>' +
-      '<button class="btn" id="loginBtn" style="width:100%;justify-content:center;">로그인</button>' +
-      '<button class="btn-outline installBtn" type="button" style="display:none;width:100%;justify-content:center;margin-top:10px;">📲 관리자 앱으로 설치</button>' +
-    '</div><div class="lg-ver" id="verFootLg"></div></div>'
+    '<div class="nlg"><header class="nlg-h"><img src="../assets/school-logo-v2-160.webp" alt="혜원여자중학교"><b>혜원포털</b><span class="nlg-v">' + escapeHtml(webVer_()) + '</span>' + zoomCtlHtml_() + '</header>' +
+    '<div class="nlg-pic" aria-hidden="true"></div>' +
+    '<div class="nlg-sheet"><h1>교사 로그인</h1>' +
+      '<form id="lgForm" novalidate><label class="k" for="pw">관리자 비밀번호</label>' +
+      '<div class="nin" id="pwBox"><input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호를 입력하세요" aria-describedby="pwErr"><button type="button" id="pwEye" aria-pressed="false">보기</button></div>' +
+      '<div class="nerr" id="pwErr" role="alert">' + escapeHtml(errorMsg || '') + '</div>' +
+      '<label class="nkeep"><input type="checkbox" id="remember"> 이 기기에서 30일간 로그인 유지</label>' +
+      '<button class="nbtn" id="loginBtn" type="submit">로그인하기 ' + ARROW_ + '</button></form>' +
+      '<p class="nlg-note">여럿이 쓰는 기기에서는 로그인 유지를 꺼 두세요.</p>' +
+      '<button class="nbtn line installBtn" type="button" style="display:none;">📲 관리자 앱으로 설치</button>' +
+      '<div class="nlg-ver" id="verFootLg"></div>' +
+    '</div></div>'
   );
-  document.getElementById('loginBtn').onclick = doLogin;
+  document.getElementById('lgForm').onsubmit = function (e) { e.preventDefault(); doLogin(); };
+  document.getElementById('pwEye').onclick = function () {
+    const i = document.getElementById('pw'), show = i.type === 'password';
+    i.type = show ? 'text' : 'password'; this.textContent = show ? '숨기기' : '보기'; this.setAttribute('aria-pressed', show ? 'true' : 'false'); i.focus();
+  };
+  document.getElementById('pw').addEventListener('input', function () { loginErr_(''); });
   document.querySelectorAll('.installBtn').forEach(function (b) { b.onclick = doInstall_; });
   paintInstall_();
-  document.getElementById('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
 }
-
+// 틀려도 화면을 다시 그리지 않아요 — 적은 비밀번호가 그대로 남아 고쳐 쓸 수 있게
+function loginErr_(msg) {
+  const e = document.getElementById('pwErr'), b = document.getElementById('pwBox'); if (!e) return;
+  e.textContent = msg; b.classList.toggle('bad', !!msg);
+}
 async function doLogin() {
-  const pw = document.getElementById('pw').value;
+  const inp = document.getElementById('pw'), pw = inp.value;
   const remember = document.getElementById('remember').checked;
-  if (!pw) return;
-  const btn = document.getElementById('loginBtn');
-  btn.disabled = true; btn.textContent = '확인 중…';
+  if (!pw) { loginErr_('비밀번호를 입력해 주세요.'); inp.focus(); return; }
+  const btn = document.getElementById('loginBtn'), old = btn.innerHTML;
+  if (btn.disabled) return;
+  btn.disabled = true; btn.textContent = '확인 중…'; loginErr_('');
+  const fail = function (m) { btn.disabled = false; btn.innerHTML = old; loginErr_(m); inp.focus(); };
   let res;
   try { res = await api('login', { password: pw, remember: remember }, { noToken: true }); }
-  catch (e) { return renderLogin('서버에 연결할 수 없습니다.'); }
-  if (!res.success) { return renderLogin(res.message || '로그인에 실패했습니다.'); }
+  catch (e) { return fail('서버에 연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'); }
+  if (!res || !res.success) { return fail((res && res.message) || '로그인하지 못했어요.'); }
   state.token = res.token;
   if (remember) { try { localStorage.setItem(TOKEN_KEY, res.token); } catch (e) {} }
   openStart_();
@@ -1748,43 +1840,64 @@ async function renderDashboard() {
   try { cfg = await apiGet('getConfig'); } catch (e) { return render('<div class="wrap"><div class="msg error">서버에 연결할 수 없습니다.</div></div>'); }
   state.config = cfg;
 
-  const items = (cfg.tabs || []).map(function (t) {
-    const s = effStatus_(t);
-    const o = openAtInfo_(t);
-    const label = s === 'open' ? '진행중' : s === 'wait' ? (o ? '예약 ' + o.text : '대기') : '마감';
-    const tg = (t.meta && t.meta.targets) || [];
-    return '<a class="item" href="#" data-tab="' + escapeHtml(t.sheetName) + '"><span class="item-name">' + taskIconHtml_(t.sheetName, 26) + '<span class="task-ttl">' + escapeHtml(t.sheetName) + '</span>' +
-      (tg.length ? ' <span class="hint" style="font-weight:500;">· ' + escapeHtml(targetsLabel_(tg)) + '</span>' : '') + '</span>' +
-      (s === 'open' ? '<span class="iprog" data-prog="' + escapeHtml(t.sheetName) + '"></span>' : '') + '<span class="pill ' + s + '">' + label + '</span></a>';
-  }).join('');
+  const list = (cfg.tabs || []).map(function (t) { return { t: t, name: t.sheetName, s: effStatus_(t), dl: dlShort_(t.meta && t.meta.deadline) }; });
+  // 마감이 가까운 순: 기한이 남은 과제 → 기한 없는 과제 → 기한 지난 과제 → 예약·대기 → 마감한 과제
+  const rank = function (x) { return x.s === 'closed' ? 4 : x.s === 'wait' ? 3 : !x.dl ? 1 : x.dl.over ? 2 : 0; };
+  const key = function (x) { return x.s === 'wait' ? String((x.t.meta && x.t.meta.openAt) || '9') : x.dl ? x.dl.v : ''; };
+  list.sort(function (a, b) { const r = rank(a) - rank(b); if (r) return r; const p = key(a), q = key(b); return (p < q ? -1 : p > q ? 1 : 0) * (rank(a) === 2 || rank(a) === 4 ? -1 : 1); });
+  const n = { all: list.length, open: 0, wait: 0, closed: 0 }; list.forEach(function (x) { n[x.s] = (n[x.s] || 0) + 1; });
+  const todayN = list.filter(function (x) { return x.s === 'open' && x.dl && x.dl.today && !x.dl.over; }).length;
+  const now = new Date(Date.now() + 9 * 3600000), subject = (cfg.teacher && cfg.teacher.subject) || '';
+  if (['all', 'open', 'wait', 'closed'].indexOf(state.tkF) < 0) state.tkF = 'all';
+  state.tkQ = state.tkQ || '';
 
   render(
-    '<div class="wrap">' +
-      '<h1 class="serif">과제 관리</h1>' +
-      '<p class="lead">' + escapeHtml(cfg.title || '') + '</p>' +
-      '<div class="list">' + (items || '<p class="hint">아직 과제가 없습니다.</p>') + '</div>' +
-      '<button class="btn" id="newTabBtn">+ 새 과제 만들기</button>' +
+    '<div class="wrap wide">' +
+      '<div class="tk-head"><div><h1>과제 관리</h1><p>' + (now.getUTCMonth() + 1) + '월 ' + now.getUTCDate() + '일 ' + '일월화수목금토'.charAt(now.getUTCDay()) + '요일 · 오늘 마감 ' + todayN + '개</p></div>' +
+        '<button class="nbtn" id="newTabBtn" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> 새 과제 만들기</button></div>' +
+      '<div class="tk-bar"><div class="tk-f" role="group" aria-label="과제 상태로 고르기">' + [['all', '전체'], ['open', '진행 중'], ['wait', '예약·대기'], ['closed', '마감']].map(function (f) { return '<button type="button" data-tkf="' + f[0] + '">' + f[1] + ' ' + n[f[0]] + '</button>'; }).join('') + '</div>' +
+        '<label class="tk-q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="tkQ" type="search" placeholder="과제명 검색" aria-label="과제명 검색" value="' + escapeHtml(state.tkQ) + '"></label></div>' +
+      '<div class="tk-t"><div class="tk-r h"><span>과제명</span><span>대상</span><span>제출 기한 ↑</span><span>제출 / 대상</span><span>미제출</span><span></span></div><div id="tkList" style="display:contents;"></div></div>' +
     '</div>'
   );
-  document.querySelectorAll('[data-tab]').forEach(function (a) {
-    a.onclick = function (e) { e.preventDefault(); renderDetail(a.getAttribute('data-tab')); };
-  });
+  let prog = state.progLast || null;
+  function rowHtml(x) {
+    const m = x.t.meta || {}, tg = m.targets || [], o = openAtInfo_(x.t), p = prog && prog.tabs && prog.tabs[x.name];
+    const tgT = tg.length ? targetsLabel_(tg) : m.openAccess && m.openMode === 'anyone' ? '누구나' : '전체';
+    const dl = !x.dl ? '<span>기한 없음</span>' : x.s === 'open' && x.dl.today && !x.dl.over ? '<span class="nchip hot">' + CLOCK_ + x.dl.text + '</span>' : '<span>' + x.dl.text + (x.s === 'open' && x.dl.over ? ' <span class="nchip off">기한 지남</span>' : '') + '</span>';
+    let pr, ms;
+    if (x.s === 'wait') { pr = '<span>' + (o ? o.text + ' 공개' : '시작 전') + '</span>'; ms = '<span class="nchip off">' + (o ? '예약' : '대기') + '</span>'; }
+    else if (x.s === 'closed') { pr = '<span>제출 끝남</span>'; ms = '<span class="nchip off">마감</span>'; }
+    else if (!p) { pr = '<span>' + (prog ? '—' : '세는 중…') + '</span>'; ms = '<span class="nchip off">진행 중</span>'; }
+    else {
+      const left = Math.max(0, p.total - p.done);
+      pr = '<b>' + p.done + '</b><span>' + (p.total ? ' / ' + p.total + '명' : '명 제출') + '</span>' + (p.total ? '<i class="tb"><i style="width:' + Math.min(100, Math.round(p.done / p.total * 100)) + '%"></i></i>' : '') + (p.todo ? '<span class="td">검토 전 ' + p.todo + '명</span>' : '');
+      ms = !p.total ? '<span class="nchip ok">진행 중</span>' : left ? '<span class="tk-m"><span class="m">미제출 </span>' + left + '명</span>' : '<span class="nchip ok">전원 제출</span>';
+    }
+    return '<a class="tk-r" href="#" data-tab="' + escapeHtml(x.name) + '"><span class="tk-n"><span class="tk-th">' + taskIconHtml_(x.name, 32, true) + '</span><span style="min-width:0;"><b>' + escapeHtml(x.name) + '</b>' + (subject || m.openAccess ? '<small>' + escapeHtml(subject) + (m.openAccess ? (subject ? ' · ' : '') + 'QR 과제' : '') + '</small>' : '') + '</span></span>' +
+      '<span class="tk-c tg">' + escapeHtml(tgT) + '</span><span class="tk-c dl">' + dl + '</span><span class="tk-c tk-p">' + pr + '</span><span class="tk-c ms">' + ms + '</span>' +
+      '<span class="tk-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>';
+  }
+  function paint() {
+    const box = document.getElementById('tkList'); if (!box) return;
+    const q = state.tkQ.replace(/\s+/g, '').toLowerCase();
+    const show = list.filter(function (x) { return (state.tkF === 'all' || x.s === state.tkF) && (!q || x.name.replace(/\s+/g, '').toLowerCase().indexOf(q) >= 0); });
+    box.innerHTML = show.map(rowHtml).join('') || '<div class="tk-none">' + (!list.length ? '아직 과제가 없어요. «새 과제 만들기»로 시작해 주세요.' : q ? '«' + escapeHtml(state.tkQ) + '»가 들어간 과제가 없어요.' : '여기에 해당하는 과제가 없어요.') + '</div>';
+    box.querySelectorAll('[data-tab]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); renderDetail(a.getAttribute('data-tab')); }; });
+    document.querySelectorAll('[data-tkf]').forEach(function (b) { const on = b.getAttribute('data-tkf') === state.tkF; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  document.querySelectorAll('[data-tkf]').forEach(function (b) { b.onclick = function () { state.tkF = b.getAttribute('data-tkf'); paint(); }; });
+  document.getElementById('tkQ').oninput = function () { state.tkQ = this.value; paint(); };
   document.getElementById('newTabBtn').onclick = function () { renderNewTab(); };
-  // 진행중 과제의 제출 현황(냄/대상) — 목록을 먼저 보여 주고 나중에 채워요
-  function paintProg(r) {
-      if (!r || !r.success) return;
-      document.querySelectorAll('[data-prog]').forEach(function (el) {
-        const p = (r.tabs || {})[el.getAttribute('data-prog')]; if (!p) return;
-        const pct = p.total ? Math.round(p.done / p.total * 100) : 0;
-        el.innerHTML = '<span class="ip-t">제출 <b>' + p.done + '</b>' + (p.total ? '/' + p.total : '명') + '</span>' +
-          (p.total ? '<span class="ip-bar"><i style="width:' + pct + '%"></i></span>' : '') +
-          (p.todo ? '<span class="ip-todo">검토 전 ' + p.todo + '</span>' : '');
-      });
-  }
-  if (document.querySelector('[data-prog]')) {
-    if (state.progLast) paintProg(state.progLast);   // 지난번 값 먼저
-    pProg.then(function (r) { if (r && r.success) { state.progLast = r; if (state.nav === 'tasks') paintProg(r); } });
-  }
+  paint();
+  // 제출 현황(냄/대상)은 목록을 먼저 보여 주고 나중에 채워요
+  pProg.then(function (r) { if (r && r.success) state.progLast = r; prog = (r && r.success) ? r : (prog || { tabs: {} }); if (state.nav === 'tasks') paint(); });
+}
+// «오늘 17:00» · «내일 16:00» · «12.30 16:00» (한국 시각)
+function dlShort_(v) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})$/.exec(String(v || '')); if (!m) return null;
+  const day = m[0].slice(0, 10), t = kstDayKey_(Date.now()), t2 = kstDayKey_(Date.now() + 86400000);
+  return { v: m[0], today: day === t, over: Date.now() > new Date(m[0] + ':59+09:00').getTime(), text: (day === t ? '오늘' : day === t2 ? '내일' : (m[1] !== t.slice(0, 4) && m[1] < t.slice(0, 4) ? m[1] + '.' : '') + m[2] + '.' + m[3]) + ' ' + m[4] };
 }
 
 // 과제 QR 을 화면 가득 크게 보여줘요(교실 TV·폴드 펼친 화면·폰을 학생에게 보여줄 때). 바깥을 누르거나 ✕·Esc 로 닫아요.
@@ -1866,9 +1979,10 @@ function lateMinText_(min) {
   const d = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = min % 60;
   return (d ? d + '일 ' : '') + (h ? h + '시간 ' : '') + m + '분';
 }
+function txt0_(v) { return v == null ? '' : String(v).trim(); }   // 숫자 0도 «0»으로(빈칸 = 아직 안 매김)
 function scoreHtml_(v, max) {
-  v = String(v || '').trim();
-  if (!v) return '<div class="t-score none">점수 없음</div>';
+  v = txt0_(v);
+  if (v === '') return '<div class="t-score none">점수 없음</div>';
   const num = /^\d+(\.\d+)?$/.test(v);
   return '<div class="t-score">' + escapeHtml(v) + '<small>' + (num ? (max ? '/' + max + '점' : '점') : '글자 점수') + '</small></div>';
 }
@@ -1883,7 +1997,7 @@ function fileChipsHtml_(label, v, compact) {
 // 답 칸(학번·이름·시각·검토·피드백 말고)
 function answerCols_(fields) {
   return fields.map(function (f, i) { return { f: f, i: i }; }).filter(function (x) {
-    return x.i >= 2 && ['submittedAt', 'reviewStatus', 'feedback', 'confirm', 'score'].indexOf(x.f.type) < 0;
+    return x.i >= 2 && ['submittedAt', 'reviewStatus', 'feedback', 'confirm', 'score', 'itemScore'].indexOf(x.f.type) < 0;
   });
 }
 // 카드용 — 파일 칩(없으면 «없음»)과 글 답 앞부분
@@ -2028,84 +2142,197 @@ function dotHtml_(sid, nm) {
   const a = (state.avatars || {})[idKey_(sid)];
   return a ? '<div class="dot av"><img src="' + escapeHtml(a) + '" alt=""></div>' : '<div class="dot">' + escapeHtml(String(nm || sid || '?').slice(-2)) + '</div>';
 }
+function parseItems_(v) { try { const o = JSON.parse(txt0_(v) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+function round2_(n) { return Math.round(n * 100) / 100; }
+function kstStamp_() { const d = new Date(Date.now() + 9 * 3600000).toISOString(); return d.slice(0, 10).replace(/-/g, '.') + ' ' + d.slice(11, 19) + ' (KST)'; }
+function reviewChip_(v) {
+  return v === '검토완료' ? '<span class="nchip ok" data-rvst>✓ 검토 완료</span>' : v === '반려' ? '<span class="nchip re" data-rvst>↺ 다시 제출 요청함</span>' : '<span class="nchip wait" data-rvst>검토 중</span>';
+}
 function openReviewSheet_(tabName, sid, name, status, feedback, onSaved, contentHtml, opt) {
   opt = opt || {};
-  const scoreTxt = String(opt.score || ''), isNum = !scoreTxt || /^\d+(\.\d+)?$/.test(scoreTxt);
+  let curSt = status || '검토중';   // 이 창에서 바꾼 상태를 따라가요 — «점수만 저장»이 처음 상태로 되돌리지 않게
+  const rubric = opt.rubric || [], hasR = rubric.length > 0, items0 = opt.items || {};
+  let hadItems = rubric.some(function (it) { return txt0_(items0[it.id]) !== ''; });
+  const scoreTxt = txt0_(opt.score), isNum = scoreTxt === '' || /^\d+(\.\d+)?$/.test(scoreTxt);
   const el = document.createElement('div');
   el.className = 'rvsheet';
-  const av = (state.avatars || {})[idKey_(sid)];
-  el.innerHTML = '<div class="rv-panel"><div class="rv-head">' + (av ? '<img class="rv-av" src="' + escapeHtml(av) + '" alt="" title="학생이 올린 프로필 사진">' : '') + '<b>' + escapeHtml(sid + (name ? ' ' + name : '')) + '</b> ' + reviewPill_(status) +
+  const av = (state.avatars || {})[idKey_(sid)], late = opt.late && opt.late.days ? opt.late : null;
+  const when = /^\d{4}-(\d{2})-(\d{2})[ T](\d{2}:\d{2})/.exec(String(opt.submittedAt || ''));
+  el.innerHTML = '<div class="rv-panel nv" role="dialog" aria-modal="true" aria-label="제출물 채점"><div class="nv-h"><h2>제출물 채점</h2><button class="rv-x" type="button" aria-label="닫기">✕</button></div>' +
+    '<div class="rv-head">' + (av ? '<img class="rv-av" src="' + escapeHtml(av) + '" alt="" title="학생이 올린 프로필 사진">' : '') + '<b>' + escapeHtml(sid + (name ? ' ' + name : '')) + '</b>' + reviewChip_(curSt) +
       (av ? '<button type="button" class="btn-outline btn-sm rv-avdel" data-avdel>사진 지우기</button>' : '') +
-      (opt.late && opt.late.days ? '<span class="pill late-p">⏰ ' + opt.late.days + '일 초과</span>' : '') +
-      '<button class="rv-x" type="button" aria-label="닫기">✕</button></div>' +
-    (opt.late && opt.late.days ? '<div class="late-box">⏰ <span>기한 <b>' + escapeHtml(histTime_(String(opt.deadline || '').replace('T', ' '))) + '</b> → 제출 <b>' + escapeHtml(histTime_(opt.submittedAt)) + '</b><br><b>' + opt.late.days + '일 초과</b> · ' + lateMinText_(opt.late.minutes) + ' 늦음 (자동 계산)</span></div>' : '') +
-    (contentHtml ? '<h3 style="font-size:14px;margin:14px 0 8px;">낸 내용</h3>' + contentHtml : '') +
-    '<label style="display:block;margin:12px 0 6px;">점수 ' + tipHtml_('«숫자»는 점수(예: 18), «글자»는 A·통과·다시 해 보기처럼 자유롭게 적어요. 검토 완료·반려·검토중 버튼을 누를 때 함께 저장되고, «점수만 저장»으로 따로 저장할 수도 있어요. 학생에게는 «검토 완료»일 때만 보여요.') + '</label>' +
-    '<div class="seg2"><button type="button" data-sm="num"' + (isNum ? ' class="on"' : '') + '>숫자</button><button type="button" data-sm="txt"' + (isNum ? '' : ' class="on"') + '>글자</button></div>' +
-    '<div class="row" style="gap:8px;align-items:center;margin-top:6px;"><input id="rvScore" type="' + (isNum ? 'number' : 'text') + '" step="0.5" min="0" maxlength="20" value="' + escapeHtml(scoreTxt) + '" placeholder="' + (isNum ? '예: 18' : '예: A, 통과') + '" style="flex:1;">' +
-      '<span class="hint" id="rvMax">' + (opt.scoreMax ? '/ ' + opt.scoreMax + '점' : '') + '</span><button class="btn-outline btn-sm" type="button" id="rvScoreSave">점수만 저장</button></div>' +
-    '<label style="display:block;margin:12px 0 6px;">피드백 <span class="hint">(반려할 땐 이유를 꼭 적어 주세요 · 학생 화면에 보여요)</span></label>' +
-    '<textarea id="rvFb" style="min-height:90px;font-family:inherit;font-size:14px;">' + escapeHtml(feedback || '') + '</textarea>' +
-    '<div class="rv-btns"><button class="btn" data-st="검토완료" type="button">✅ 검토 완료</button>' +
-      '<button class="btn" data-st="반려" type="button" style="background:#E5484D;">⛔ 반려</button>' +
-      '<button class="btn-outline" data-st="검토중" type="button">⏳ 검토중</button></div>' +
-    '<p class="hint" id="rvMsg" style="margin:8px 0 0;"></p>' +
-    '<h3 style="font-size:14px;margin:18px 0 10px;">제출 기록</h3><div id="rvHist"><span class="hint">불러오는 중…</span></div></div>';
+      (when ? '<span class="nv-when">' + when[1] + '.' + when[2] + ' ' + when[3] + ' 제출</span>' : '') +
+      (late ? '<span class="nchip hot">' + CLOCK_ + late.days + '일 초과</span>' : '') + '</div>' +
+    '<div class="nv-card">' +
+      '<div class="nv-sec"><h3>' + escapeHtml(tabName) + '</h3>' + (contentHtml || '<span class="hint">낸 내용이 없어요.</span>') +
+        (late ? '<p class="hint" style="margin:10px 0 0;">기한 ' + escapeHtml(histTime_(String(opt.deadline || '').replace('T', ' '))) + ' → 제출 ' + escapeHtml(histTime_(opt.submittedAt)) + ' · ' + lateMinText_(late.minutes) + ' 늦음 · 점수는 저절로 깎이지 않아요</p>' : '') + '</div>' +
+      (hasR
+        ? '<div class="rb-band"><span>평가 항목</span><span>받은 점수 / 배점</span></div>' + rubric.map(function (it) {
+            return '<div class="rb-row"><label class="t" for="rvI_' + it.id + '">' + escapeHtml(it.name) + (it.desc ? '<small>' + escapeHtml(it.desc) + '</small>' : '') + '</label>' +
+              '<div class="rb-pt"><input id="rvI_' + it.id + '" data-item="' + it.id + '" data-max="' + it.max + '" type="text" inputmode="decimal" autocomplete="off" maxlength="6" value="' + escapeHtml(txt0_(items0[it.id])) + '" placeholder="–"><span>/ ' + it.max + '점</span></div></div>'; }).join('') +
+          '<div class="nv-tot" aria-live="polite"><span>합계</span><span><b id="rvSum">–</b> / ' + (opt.scoreMax || 0) + '점</span></div>' +
+          (!hadItems && scoreTxt !== '' ? '<p class="nv-prev">전에 매긴 점수는 «' + escapeHtml(scoreTxt) + '»예요. 항목 점수를 넣고 저장하면 합계로 바뀌어요.</p>' : '')
+        : '<div class="rb-band"><span>점수</span><span>' + (opt.scoreMax ? '만점 ' + opt.scoreMax + '점' : '만점 없음') + '</span></div><div class="nv-sec" style="padding-bottom:0;"><div class="row" style="gap:10px;align-items:center;flex-wrap:wrap;"><div class="seg2"><button type="button" data-sm="num"' + (isNum ? ' class="on"' : '') + '>숫자</button><button type="button" data-sm="txt"' + (isNum ? '' : ' class="on"') + '>글자</button></div>' +
+            '<div class="rb-pt" style="flex:1;"><input id="rvScore" type="text"' + (isNum ? ' inputmode="decimal"' : '') + ' autocomplete="off" maxlength="20" value="' + escapeHtml(scoreTxt) + '" placeholder="' + (isNum ? '예: 18' : '예: A, 통과') + '" aria-label="점수" style="width:auto;flex:1;min-width:0;max-width:200px;"><span id="rvMax">' + (opt.scoreMax && isNum ? '/ ' + opt.scoreMax + '점' : '') + '</span></div></div>' +
+            '<p class="hint" style="margin:8px 0 0;">항목별로 매기려면 «과제 정보 → 채점 기준»에서 항목을 만들어 주세요.</p></div>') +
+      '<div class="nv-sec"><h3><label for="rvFb">선생님 피드백</label></h3><textarea id="rvFb" placeholder="학생 화면에 보여요. 다시 제출을 요청할 땐 이유를 적어 주세요.">' + escapeHtml(feedback || '') + '</textarea></div>' +
+    '</div>' +
+    '<div class="nv-act"><button class="nbtn txt" data-act="반려" type="button">다시 제출 요청</button><button class="nbtn txt calm" data-act="검토중" type="button">검토 중으로 되돌리기</button><span class="sp"></span>' +
+      '<button class="nbtn line" type="button" id="rvScoreSave" data-act="score">점수만 저장</button><button class="nbtn" data-act="검토완료" type="button">검토 완료 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button></div>' +
+    '<div class="nv-msg" id="rvMsg" role="status"></div>' +
+    '<p class="nv-tip">검토를 완료하면 학생에게 점수와 피드백이 보여요.</p>' +
+    '<div class="nv-hist"><h3>제출 기록</h3><div id="rvHist"><span class="hint">불러오는 중…</span></div></div></div>';
   document.body.appendChild(el);
+  const $ = function (q) { return el.querySelector(q); }, msgEl = $('#rvMsg'), fbEl = $('#rvFb'), inputs = Array.prototype.slice.call(el.querySelectorAll('[data-item]'));
   loadReviewFiles_(tabName, sid, el);
-  const avd = el.querySelector('[data-avdel]');
+  const avd = $('[data-avdel]');
   if (avd) avd.onclick = async function () {
-    if (!confirm(sid + ' 학생의 프로필 사진을 지울까요? (학생은 다시 올릴 수 있어요)')) return;
-    let r; try { r = await api('clearStudentAvatar', { studentId: sid }); } catch (e) { return; }
-    if (!r || r.success !== true) { alert((r && r.message) || '지우지 못했어요. 서버(Code.gs)가 버전 60 이상인지 확인해주세요.'); return; }
+    if (!await ask_('프로필 사진을 지울까요?', sid + ' 학생이 올린 사진이에요. 학생은 다시 올릴 수 있어요.', '지우기')) return;
+    let r = null; try { r = await api('clearStudentAvatar', { studentId: sid }); } catch (e) {}
+    if (!r || r.success !== true) { say('err', (r && r.message) || '사진을 지우지 못했어요. 잠시 뒤 다시 해 주세요.'); return; }
     delete (state.avatars || {})[idKey_(sid)];
-    const im = el.querySelector('.rv-av'); if (im) im.remove(); avd.remove();
+    const im = $('.rv-av'); if (im) im.remove(); avd.remove();
   };
-  let changed = false;
-  function close() { el.remove(); if (changed && onSaved) onSaved(); }
-  el.onclick = function (e) { if (e.target === el) close(); };
-  el.querySelector('.rv-x').onclick = close;
-  el.querySelectorAll('[data-st]').forEach(function (b) {
-    b.onclick = async function () {
-      const st = b.getAttribute('data-st'), fb = document.getElementById('rvFb').value.trim();
-      if (st === '반려' && !fb) { document.getElementById('rvMsg').innerHTML = '<span style="color:var(--error-text);">반려하려면 피드백에 이유를 적어 주세요.</span>'; document.getElementById('rvFb').focus(); return; }
-      if (st === '반려' && !confirm(sid + ' 학생의 제출을 반려할까요?\\n학생 화면에 «반려 · 다시 제출해 주세요»와 피드백이 보여요.')) return;
-      document.getElementById('rvMsg').textContent = '저장 중…';
-      let r;
-      try { r = await api('setReview', { tabName: tabName, studentId: sid, reviewStatus: st, feedback: fb, score: document.getElementById('rvScore').value.trim() }); } catch (e) { return; }
-      if (!r || !r.success) { document.getElementById('rvMsg').innerHTML = '<span style="color:var(--error-text);">' + escapeHtml((r && r.message) || '저장 실패 — 서버(Code.gs)가 버전 35 이상인지 확인해주세요.') + '</span>'; return; }
-      changed = true;
-      el.querySelector('.rv-head .pill').outerHTML = reviewPill_(st);
-      document.getElementById('rvMsg').textContent = '저장했어요.';
-      loadHist();
-    };
+  function say(kind, text, retry) {
+    msgEl.className = 'nv-msg ' + kind; msgEl.textContent = text;
+    if (retry) { const b = document.createElement('button'); b.type = 'button'; b.className = 'nbtn line'; b.textContent = '다시 시도'; b.onclick = retry; msgEl.appendChild(b); }
+  }
+  // 지금 칸에 적힌 것 — 항목 점수(합계는 서버가 한 번 더 내요) 또는 총점·글자 점수
+  function read() {
+    if (!hasR) return { score: $('#rvScore').value.trim(), bad: !$('[data-sm="txt"]').classList.contains('on') && $('#rvScore').value.trim() !== '' && !/^\d+(\.\d{1,2})?$/.test($('#rvScore').value.trim()) ? $('#rvScore') : null, blank: 0 };
+    const o = {}; let sum = 0, n = 0, bad = null;
+    inputs.forEach(function (i) {
+      const v = i.value.trim(), ok = v === '' || (/^\d+(\.\d{1,2})?$/.test(v) && Number(v) <= Number(i.dataset.max));
+      i.classList.toggle('bad', !ok); if (!ok) { bad = bad || i; return; }
+      o[i.dataset.item] = v; if (v !== '') { sum += Number(v); n++; }
+    });
+    return { items: o, sum: n ? round2_(sum) : null, n: n, blank: inputs.length - n, bad: bad };
+  }
+  function sumUp() { if (hasR) { const r = read(); $('#rvSum').textContent = r.bad ? '?' : r.sum == null ? '–' : r.sum; } }
+  const snap = function () { return JSON.stringify([fbEl.value.trim(), hasR ? inputs.map(function (i) { return i.value.trim(); }) : $('#rvScore').value.trim()]); };
+  let saved = snap(), changed = false, busy = false;
+  inputs.forEach(function (i, k) {
+    i.addEventListener('input', sumUp);
+    i.addEventListener('focus', function () { i.select(); });
+    i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); (inputs[k + 1] || fbEl).focus(); } });
   });
+  function paintSt() {
+    $('[data-rvst]').outerHTML = reviewChip_(curSt);
+    $('[data-act="검토중"]').style.display = curSt === '검토완료' || curSt === '반려' ? '' : 'none';
+  }
+  paintSt(); sumUp();
+  async function close() {
+    if (busy) return;
+    if (snap() !== saved && !await ask_('저장하지 않고 닫을까요?', '방금 적은 점수나 피드백이 아직 저장되지 않았어요.', '닫기', '계속 채점')) return;
+    document.removeEventListener('keydown', onKey); el.remove(); if (changed && onSaved) onSaved();
+  }
+  function onKey(e) { if (e.key === 'Escape' && !document.querySelector('.nask')) close(); }
+  document.addEventListener('keydown', onKey);
+  el.onclick = function (e) { if (e.target === el) close(); };
+  $('.rv-x').onclick = close;
+  async function save(act, sure) {
+    if (busy) return;
+    const v = read(), fb = fbEl.value.trim(), keep = act === 'score';
+    if (v.bad) { say('err', hasR ? '점수는 0부터 배점까지 숫자로 적어 주세요.' : '숫자로 적거나, «글자»로 바꿔 적어 주세요.'); v.bad.focus(); return; }
+    if (act === '반려' && !fb) { say('err', '다시 제출을 요청하려면 피드백에 이유를 적어 주세요.'); fbEl.focus(); return; }
+    if (!sure && act === '반려' && !await ask_('다시 제출을 요청할까요?', sid + (name ? ' ' + name : '') + ' 학생 화면에 «다시 제출»과 피드백이 보여요.', '요청하기')) return;
+    if (!sure && act === '검토완료' && hasR && (v.n || hadItems) && v.blank && !await ask_('점수를 안 넣은 항목이 있어요', '빈 항목 ' + v.blank + '개는 합계에 들어가지 않아요. 0점이면 0을 적어 주세요. 그대로 검토를 완료할까요?', '그대로 완료')) return;
+    const data = { tabName: tabName, studentId: sid, reviewStatus: keep ? curSt : act, keepStatus: keep, feedback: fb };
+    if (hasR) { if (v.n || hadItems) data.items = v.items; }   // 항목을 하나도 안 넣었으면 전에 매긴 총점을 건드리지 않아요
+    else data.score = v.score;
+    const at = snap(), btns = el.querySelectorAll('[data-act]');
+    busy = true; btns.forEach(function (b) { b.disabled = true; }); say('ing', '저장 중…');
+    let r = null, lost = false;
+    try { r = await api('setReview', data); } catch (e) { lost = true; }
+    busy = false; if (!document.body.contains(el)) return;
+    btns.forEach(function (b) { b.disabled = false; });
+    if (!r || !r.success) { say('err', lost ? '저장하지 못했어요. 인터넷을 확인해 주세요. 적은 점수와 피드백은 그대로 있어요.' : (r && r.message) || '저장하지 못했어요. 적은 내용은 그대로 있어요.', function () { save(act, true); }); return; }
+    changed = true; saved = at; if (data.items) hadItems = v.n > 0;
+    curSt = keep ? (r.reviewStatus || curSt) : act; paintSt();
+    say('ok', '✓ ' + (keep ? '점수를 저장했어요' : act === '검토완료' ? '검토를 완료했어요' : act === '반려' ? '다시 제출을 요청했어요' : '검토 중으로 되돌렸어요') + ' · 마지막 저장 ' + kstStamp_());
+    loadHist();
+  }
+  el.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { save(b.getAttribute('data-act')); }; });
   el.querySelectorAll('[data-sm]').forEach(function (b) {
     b.onclick = function () {
       el.querySelectorAll('[data-sm]').forEach(function (x) { x.classList.toggle('on', x === b); });
-      const inp = document.getElementById('rvScore'), num = b.getAttribute('data-sm') === 'num';
+      const inp = $('#rvScore'), num = b.getAttribute('data-sm') === 'num';
       if (num && inp.value && !/^\d+(\.\d+)?$/.test(inp.value)) inp.value = '';
-      inp.type = num ? 'number' : 'text'; inp.placeholder = num ? '예: 18' : '예: A, 통과';
-      document.getElementById('rvMax').textContent = num && opt.scoreMax ? '/ ' + opt.scoreMax + '점' : '';
+      inp.inputMode = num ? 'decimal' : 'text'; inp.placeholder = num ? '예: 18' : '예: A, 통과';
+      $('#rvMax').textContent = num && opt.scoreMax ? '/ ' + opt.scoreMax + '점' : '';
       inp.focus();
     };
   });
-  document.getElementById('rvScoreSave').onclick = async function () {
-    const cur = el.querySelector('.rv-head .pill');
-    const st = status || '검토중';
-    document.getElementById('rvMsg').textContent = '저장 중…';
-    let r;
-    try { r = await api('setReview', { tabName: tabName, studentId: sid, reviewStatus: st, feedback: document.getElementById('rvFb').value.trim(), score: document.getElementById('rvScore').value.trim() }); } catch (e) { return; }
-    if (!r || !r.success) { document.getElementById('rvMsg').textContent = (r && r.message) || '저장하지 못했어요.'; return; }
-    changed = true; document.getElementById('rvMsg').textContent = '점수를 저장했어요.'; loadHist();
-  };
   async function loadHist() {
-    let r;
-    try { r = await api('getSubmissionHistory', { tabName: tabName, studentId: sid }); } catch (e) { return; }
-    const box = document.getElementById('rvHist'); if (!box) return;
-    box.innerHTML = (r && r.success) ? historyHtml_(r.items) : '<span class="hint">' + escapeHtml((r && r.message) || '기록을 불러오지 못했어요. 서버(Code.gs)가 버전 35 이상인지 확인해주세요.') + '</span>';
+    let r = null;
+    try { r = await api('getSubmissionHistory', { tabName: tabName, studentId: sid }); } catch (e) {}
+    const box = $('#rvHist'); if (!box) return;
+    box.innerHTML = (r && r.success) ? historyHtml_(r.items) : '<span class="hint">' + escapeHtml((r && r.message) || '기록을 불러오지 못했어요.') + '</span>';
   }
   loadHist();
+}
+// ---------- 채점 기준 (과제 정보): 만점 + 항목별 배점 ----------
+function rubricCardHtml_() {
+  return '<div class="rb" id="rbCard"><div class="rb-top"><h2>채점 기준</h2><span class="nchip off" id="rbState"></span></div>' +
+    '<div class="rb-row max"><div class="t">과제 만점</div><div class="rb-pt"><input id="rbMax" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="예: 20" aria-label="과제 만점"><span>점</span></div></div>' +
+    '<div class="rb-band"><span>평가 항목</span><span>배점</span></div><div id="rbItems"></div>' +
+    '<div class="rb-foot"><button type="button" class="nbtn line" id="rbAdd">＋ 항목 추가</button><span class="rb-sum" id="rbSum" aria-live="polite"></span></div>' +
+    '<p class="rb-help">항목 없이 만점만 저장하면 총점이나 글자 점수(A·통과)로 매겨요. 이미 매긴 학생 점수는 저절로 바뀌지 않아요.</p>' +
+    '<div class="rb-foot"><span class="st" id="rbMsg" role="status"></span><button type="button" class="nbtn" id="rbSave">채점 기준 저장</button></div></div>';
+}
+function wireRubric_(tab) {
+  const m = tab.meta || {}, box = document.getElementById('rbItems'), maxEl = document.getElementById('rbMax'), msg = document.getElementById('rbMsg'), sumEl = document.getElementById('rbSum'), btn = document.getElementById('rbSave');
+  if (!box) return;
+  let list = (m.rubric || []).map(function (x) { return { id: x.id, name: x.name, desc: x.desc || '', max: String(x.max) }; });
+  maxEl.value = m.scoreMax ? String(m.scoreMax) : '';
+  const okPt = function (v) { return /^\d+(\.\d{1,2})?$/.test(v) && Number(v) > 0 && Number(v) <= 1000; };
+  function check() {
+    const mx = maxEl.value.trim(), sum = round2_(list.reduce(function (a, x) { return a + (okPt(x.max.trim()) ? Number(x.max) : 0); }, 0));
+    let bad = '';
+    if (mx !== '' && !okPt(mx)) bad = '만점은 1~1000 사이 숫자로 적어 주세요.';
+    else if (list.length && mx === '') bad = '과제 만점을 적어 주세요.';
+    else if (list.some(function (x) { return !x.name.trim(); })) bad = '항목 이름을 적어 주세요.';
+    else if (list.some(function (x) { return !okPt(x.max.trim()); })) bad = '항목마다 배점을 적어 주세요.';
+    else if (list.length && sum !== Number(mx)) bad = sum < Number(mx) ? '배점이 ' + round2_(Number(mx) - sum) + '점 모자라요.' : '배점이 ' + round2_(sum - Number(mx)) + '점 넘어요.';
+    const same = list.length && okPt(mx) && sum === Number(mx);
+    sumEl.className = 'rb-sum' + (same ? '' : ' no');
+    sumEl.textContent = list.length ? (same ? '✓ ' : '! ') + '배점 합계 ' + sum + ' / ' + (mx || '–') + '점' : '';
+    document.getElementById('rbState').textContent = list.length ? '항목 ' + list.length + '개' : (mx ? '총점으로 매겨요' : '정하지 않음');
+    return bad;
+  }
+  function paint() {
+    box.innerHTML = list.map(function (x, i) {
+      return '<div class="rb-row"><div class="rb-nm"><input type="text" maxlength="40" data-rb="name" data-i="' + i + '" value="' + escapeHtml(x.name) + '" placeholder="항목 이름 (예: 기본자세)" aria-label="' + (i + 1) + '번째 항목 이름"><input type="text" maxlength="200" data-rb="desc" data-i="' + i + '" value="' + escapeHtml(x.desc) + '" placeholder="설명 (예: 두 팔의 높이와 무릎 동작을 설명한다)" aria-label="' + (i + 1) + '번째 항목 설명"></div>' +
+        '<div class="rb-pt"><input type="text" inputmode="decimal" autocomplete="off" maxlength="6" data-rb="max" data-i="' + i + '" value="' + escapeHtml(x.max) + '" aria-label="' + (i + 1) + '번째 항목 배점"><span>점</span></div><button type="button" class="rb-x" data-rbx="' + i + '" aria-label="' + (i + 1) + '번째 항목 지우기">✕</button></div>';
+    }).join('');
+    box.querySelectorAll('[data-rb]').forEach(function (inp) { inp.oninput = function () { list[Number(inp.dataset.i)][inp.dataset.rb] = inp.value; touched(); }; });
+    box.querySelectorAll('[data-rbx]').forEach(function (b) { b.onclick = async function () {
+      const i = Number(b.dataset.rbx), x = list[i];
+      if (x.id && !await ask_('«' + (x.name || '항목') + '»을 지울까요?', '저장하면 이 항목으로 매긴 점수가 학생 화면에서 빠져요. 총점은 그대로예요.', '지우기')) return;
+      list.splice(i, 1); paint(); touched();
+    }; });
+    check();
+  }
+  function touched() { const bad = check(); msg.style.color = ''; msg.textContent = bad || '아직 저장하지 않았어요.'; }
+  maxEl.oninput = touched;
+  document.getElementById('rbAdd').onclick = function () {
+    if (list.length >= 12) { msg.textContent = '항목은 12개까지 만들 수 있어요.'; return; }
+    list.push({ id: '', name: '', desc: '', max: '' }); paint(); touched();
+    const last = box.querySelectorAll('[data-rb="name"]'); last[last.length - 1].focus();
+  };
+  btn.onclick = async function () {
+    const bad = check(); if (bad) { msg.textContent = bad; msg.style.color = '#A63A1B'; return; }
+    btn.disabled = true; msg.style.color = ''; msg.textContent = '저장 중…';
+    let r = null; try { r = await api('setRubric', { tabName: tab.sheetName, max: maxEl.value.trim(), items: list.map(function (x) { return { id: x.id, name: x.name.trim(), desc: x.desc.trim(), max: Number(x.max) }; }) }); } catch (e) {}
+    btn.disabled = false;
+    if (!r || !r.success) { msg.style.color = '#A63A1B'; msg.textContent = (r && r.message) || '저장하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요. 적은 내용은 그대로 있어요.'; return; }
+    m.scoreMax = r.scoreMax; m.rubric = r.rubric; m.rubricAt = r.rubricAt; tab.meta = m;
+    list = r.rubric.map(function (x) { return { id: x.id, name: x.name, desc: x.desc || '', max: String(x.max) }; }); paint();
+    msg.textContent = '✓ 저장했어요 · 마지막 저장 ' + kstStamp_();
+    renderSubmissions(tab, true);
+  };
+  msg.textContent = m.rubricAt ? '마지막 저장 · ' + String(m.rubricAt).replace(/-/g, '.') + ' (KST)' : '';
+  paint();
 }
 
 // ---------- 설정: 제출 파일을 볼 수 있는 계정 ----------
@@ -2984,11 +3211,7 @@ async function renderDetail(tabName, fresh) {
             '<label style="display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;"><input type="checkbox" id="lateOk" style="width:auto;"' + (tab.meta && tab.meta.lateOk === false ? '' : ' checked') + '> 기한이 지나도 받기 (⏰ 초과로 표시)</label>' +
             tipHtml_('켜 두면 기한 뒤에도 학생이 내거나 회수·다시 낼 수 있고, 제출 현황·검토 창·학생 화면에 «⏰ N일 초과»가 붙어요. 초과일은 기한 날의 남은 시간과 다음 날 하루까지 1일, 그 뒤로는 날짜가 바뀔 때마다 1일씩 늘어요(예: 수 22:00 기한 → 수 22:01~목 23:59 = 1일). 끄면 기한 뒤에는 서버가 제출을 받지 않아요.') +
             '<span class="hint" id="lateMsg"></span></div>' +
-          '<div class="sched-row"><b>점수 만점</b>' +
-            '<input id="smIn" type="number" min="1" max="1000" step="1" placeholder="예: 20" value="' + escapeHtml((tab.meta && tab.meta.scoreMax) || '') + '" style="width:110px;">' +
-            '<button class="btn-outline btn-sm" id="smSave" type="button">저장</button>' +
-            '<span class="hint" id="smMsg">' + (tab.meta && tab.meta.scoreMax ? '제출 현황 타일에 «18/' + tab.meta.scoreMax + '점»처럼 보여요.' : '비워 두면 점수만 보여요(글자 점수도 돼요).') + '</span></div>' +
-        '</div>' +
+        '</div>' + rubricCardHtml_() +
         (function () {
           const pick = !!(tab.meta && tab.meta.resubmitPick);
           return '<div class="card wide tile" style="max-width:720px;" id="rsTile">' +
@@ -3184,11 +3407,7 @@ async function renderDetail(tabName, fresh) {
       msg.innerHTML = r.pick ? '✅ 저장했어요. 고른 <b>' + r.ids.length + '명</b>만 다시 낼 수 있어요. 나머지는 다시 내기·회수가 잠겨요.' : '✅ 저장했어요. 낸 학생 누구나 다시 낼 수 있어요.';
     };
   })();
-  document.getElementById('smSave').onclick = async function () {
-    const msg = document.getElementById('smMsg'); msg.textContent = '저장 중…';
-    let r; try { r = await api('setScoreMax', { tabName: tabName, max: document.getElementById('smIn').value.trim() }); } catch (e) { msg.textContent = '서버에 연결하지 못했어요.'; return; }
-    msg.textContent = (r && r.success) ? (r.scoreMax ? '만점 ' + r.scoreMax + '점으로 저장했어요.' : '만점을 지웠어요.') : ((r && r.message) || '저장하지 못했어요. 서버(Code.gs)가 버전 47 이상인지 확인해주세요.');
-  };
+  wireRubric_(tab);
   document.getElementById('dlSave').onclick = function () {
     const v = document.getElementById('dlIn').value;
     if (!v) { document.getElementById('dlMsg').textContent = '날짜와 시각을 골라주세요.'; return; }
@@ -3578,6 +3797,7 @@ function paintSubmissions_(tab, res, body) {
           (v ? escapeHtml(v) : '<span class="hint">없음</span>') + '</div>' +
           '<button class="btn-outline btn-sm fbEditBtn" data-row="' + ri + '">피드백 작성</button></td>';
       }
+      if (fields[ci] && fields[ci].type === 'itemScore') return '<td>' + (itemScoreText_(res.rubric, v).map(function (t) { return '<div class="nv-item">' + escapeHtml(t) + '</div>'; }).join('') || '<span class="hint">—</span>') + '</td>';
       if (fields[ci] && fields[ci].type === 'file') return '<td>' + (fileChipsHtml_(fields[ci].name, v, true) || '<span class="hint">—</span>') + '</td>';
       return '<td>' + escapeHtml(v) + '</td>';
     }).join('') + (showTrace ? traceCellHtml_(traces[traceKey_(sid)], apMin) : '') + '</tr>';
@@ -3601,9 +3821,10 @@ function paintSubmissions_(tab, res, body) {
   const ackBadge = function (sid) { const a = acks[idKey_(sid)]; return a ? '<span class="pill p-ack" title="과제 안내 확인 ' + escapeHtml(a.at) + '">📢 안내 확인</span>' : ''; };
   const ackMissN = missing.filter(function (m) { return acks[idKey_(m.studentId)]; }).length;
   const scoreIdx = fields.findIndex(function (f) { return f.type === 'score'; });
+  const itemIdx = fields.findIndex(function (f) { return f.type === 'itemScore'; });
   const scoreMax = res.scoreMax || null;
   const lateN = lateArr.filter(function (x) { return x && x.days > 0; }).length;
-  const nums = rows.map(function (r) { return scoreIdx >= 0 ? String(r[scoreIdx] || '').trim() : ''; }).filter(function (v) { return /^\d+(\.\d+)?$/.test(v); }).map(Number);
+  const nums = rows.map(function (r) { return scoreIdx >= 0 ? txt0_(r[scoreIdx]) : ''; }).filter(function (v) { return /^\d+(\.\d+)?$/.test(v); }).map(Number);
   const avg = nums.length ? (nums.reduce(function (a, b) { return a + b; }, 0) / nums.length) : null;
   const rejN = rows.filter(function (r) { return reviewIdx >= 0 && r[reviewIdx] === '반려'; }).length;
   const todoN = rows.filter(function (r) { const v = reviewIdx >= 0 ? r[reviewIdx] : ''; return v !== '검토완료' && v !== '반려'; }).length;
@@ -3654,7 +3875,7 @@ function paintSubmissions_(tab, res, body) {
     '<div class="tablewrap" id="subTable" style="display:none;"><table>' + head + (body_ || '<tr><td class="hint">제출된 답변이 없습니다.</td></tr>') + '</table></div>' +
     '<button class="btn-outline" id="csvBtn">CSV 내보내기</button>';
 
-  document.getElementById('csvBtn').onclick = function () { exportCsv(tab.sheetName, fields, rows); };
+  document.getElementById('csvBtn').onclick = function () { exportCsv(tab.sheetName, fields, rows.map(function (r) { return r.map(function (v, ci) { return fields[ci] && fields[ci].type === 'itemScore' ? itemScoreText_(res.rubric, v).join(' / ') : v; }); })); };
   document.querySelectorAll('#subChips button').forEach(function (b) {
     b.onclick = function () {
       document.querySelectorAll('#subChips button').forEach(function (x) { x.classList.toggle('on', x === b); });
@@ -3668,7 +3889,7 @@ function paintSubmissions_(tab, res, body) {
   function openRev_(ri) {
     const r = rows[ri];
     openReviewSheet_(tab.sheetName, r[0], nameIdx >= 0 ? r[nameIdx] : '', reviewIdx >= 0 ? r[reviewIdx] : '', feedbackIdx >= 0 ? r[feedbackIdx] : '', function () { renderSubmissions(tab, true); }, submissionContentHtml_(fields, r),
-      { score: scoreIdx >= 0 ? r[scoreIdx] : '', scoreMax: scoreMax, late: lateArr[ri], deadline: res.deadline, submittedAt: timeIdx >= 0 ? r[timeIdx] : '' });
+      { score: scoreIdx >= 0 ? r[scoreIdx] : '', scoreMax: scoreMax, rubric: res.rubric || [], items: itemIdx >= 0 ? parseItems_(r[itemIdx]) : {}, late: lateArr[ri], deadline: res.deadline, submittedAt: timeIdx >= 0 ? r[timeIdx] : '' });
   }
   document.querySelectorAll('.revOpen').forEach(function (b) { b.onclick = function () { openRev_(Number(b.getAttribute('data-row'))); }; });
   document.querySelectorAll('#subCards .stile').forEach(function (el) { el.onclick = function () { openRev_(Number(el.getAttribute('data-ri'))); }; });
@@ -3711,14 +3932,19 @@ function paintSubmissions_(tab, res, body) {
         const curStatus = (reviewIdx >= 0 && rows[ri][reviewIdx]) || '검토중';
         let res2;
         try { res2 = await api('setReview', { tabName: tab.sheetName, studentId: sid, reviewStatus: curStatus, feedback: text }); }
-        catch (e) { return; }
+        catch (e) { svToast_('저장하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'); return; }
         if (res2.success) renderSubmissions(tab, true);
-        else alert(res2.message || '저장 실패');
+        else svToast_(res2.message || '저장하지 못했어요.');
       };
     };
   });
 }
 
+// 표·CSV 에서는 «기본자세 7/8점»처럼 읽을 수 있게
+function itemScoreText_(rubric, v) {
+  const o = parseItems_(v);
+  return (rubric || []).filter(function (it) { return txt0_(o[it.id]) !== ''; }).map(function (it) { return it.name + ' ' + o[it.id] + '/' + it.max + '점'; });
+}
 function exportCsv(name, fields, rows) {
   function q(v) { v = String(v == null ? '' : v); return '"' + v.replace(/"/g, '""') + '"'; }
   let csv = fields.map(function (f) { return q(f.name); }).join(',') + '\n';
@@ -3791,7 +4017,7 @@ function portalStatsHtml_(st) {
     '</div>';
 }
 // 웹 화면이 기대하는 서버 버전 — 서버 배포(GitHub Actions)가 실패해 서버가 뒤처지면 현황 맨 위에 알려요
-const WEB_EXPECTS_SERVER = 98;
+const WEB_EXPECTS_SERVER = 99;
 function serverBehindHtml_(v) {
   v = Number(v) || 0;
   if (!v || v >= WEB_EXPECTS_SERVER) return '';
